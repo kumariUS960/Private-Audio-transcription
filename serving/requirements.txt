@@ -1,0 +1,2 @@
+# GPU machine only (Linux + NVIDIA). Pin the version the model card recommends.
+vllm

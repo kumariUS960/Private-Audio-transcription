@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Audio and model files – never commit these
+samples/*
+!samples/.gitkeep
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.safetensors
+*.bin
+models/
+
+# Exception: the small synthetic test meeting (computer-generated, no real people)
+# is committed so anyone can reproduce the tests.
+!samples/team_meeting.wav
+!samples/team_meeting_expected.txt
+
+# Outputs
+outputs/
+*.log

@@ -1,0 +1,16 @@
+Expected transcript for team_meeting.wav (~58 s, 16 kHz mono, generated with Windows text-to-speech)
+Use it to compare against the REAL model's output. The mock backend always returns fixed fake text.
+
+Suggested hotwords: Acme Corp, DGX Spark, VibeVoice, LiteLLM, Raj
+
+S1 (male voice):        Good morning everyone. Let's start the weekly review of the Acme Corp project.
+S2 (female voice):      Thanks. The DGX Spark server is now running VibeVoice in our London lab.
+S1:                     Great. How is the transcription speed looking on long recordings?
+S2:                     It processes about one minute of audio per minute, so roughly real time.
+S3 (male voice, slower):Hi, this is Raj from the infrastructure team. The LiteLLM gateway is limited to thirty requests per minute.
+S2:                     Perfect. Raj, can you share the runbook with the team by Friday?
+S3:                     Yes, I will send it on Teams by Thursday evening.
+S1:                     Excellent. Let's close the meeting there. Thank you all.
+
+Note: S1 and S3 use the same Windows voice at different speeds, so a real model may merge them into one speaker.
+That is a limit of this test file, not necessarily of the model. For a proper test, also record a real call.

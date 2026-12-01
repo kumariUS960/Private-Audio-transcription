@@ -1,0 +1,8 @@
+# Client, mock backend, gateway and demo app (runs on any laptop).
+# The GPU serving side has its own: serving/requirements.txt
+openai>=1.40
+python-dotenv>=1.0
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.35
+litellm[proxy]>=1.50

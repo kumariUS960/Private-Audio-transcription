@@ -1,0 +1,5 @@
+# Normalise line endings in the repo
+* text=auto
+# Shell scripts run on the Linux GPU machine: must keep LF or bash fails
+*.sh text eol=lf
+*.wav binary

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TranscriptSegment",
+  "description": "One segment of a transcript. The service returns a list of these, in time order.",
+  "type": "object",
+  "required": ["speaker", "start", "end", "text"],
+  "properties": {
+    "speaker": { "type": "string", "description": "Speaker ID, e.g. S1, S2" },
+    "start":   { "type": "number", "minimum": 0, "description": "Start time in seconds" },
+    "end":     { "type": "number", "minimum": 0, "description": "End time in seconds" },
+    "text":    { "type": "string", "description": "What was said" }
+  },
+  "additionalProperties": false
+}
