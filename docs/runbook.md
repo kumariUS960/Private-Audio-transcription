@@ -4,7 +4,7 @@ Fill this in as you measure things. Target numbers come from the case study.
 
 ## Start-up order
 
-1. vLLM on the GPU machine: `bash serving/start_vllm.sh` (wait for "Application startup complete")
+1. vLLM on the GPU machine: `bash serving/start_vllm.sh` (Docker + Microsoft plugin; returns when `/v1/models` answers)
 2. Gateway: `litellm --config gateway/litellm_config.yaml --port 4000`
 3. App: `streamlit run app/streamlit_app.py`
 
@@ -56,7 +56,7 @@ Note: the CLI prints full Python tracebacks for these; the app shows them as a r
 
 ## Troubleshooting
 
-- **Out of memory on start:** lower `MAX_MODEL_LEN` or `GPU_MEM_UTIL` in `serving/start_vllm.sh`.
+- **Out of memory on start:** `GPU_MEM_UTIL=0.7 MAX_MODEL_LEN=32768 bash serving/start_vllm.sh` (shorter max audio).
 - **429 from gateway:** you hit the rate limit (only once DB + virtual keys are set up); wait a minute.
 - **400 "No connected db":** you used a key other than the master key; virtual keys need the database.
 - **"File does not exist" / "No such file":** your terminal is in the wrong folder; `cd private-audio-transcription` first.
