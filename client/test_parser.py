@@ -102,4 +102,75 @@ assert audio_part["audio_url"]["url"].startswith("data:audio/wav;base64,")
 assert base64.b64decode(audio_part["audio_url"]["url"].split(",", 1)[1]) == wav
 assert text_part == {"type": "text", "text": build_prompt(2.5, ["Acme Corp"])}
 
+
+# ---- exports ------------------------------------------------------------------
+from exports import to_srt, to_txt, to_vtt  # noqa: E402
+
+segs = [{"speaker": "S1", "start": 0.0, "end": 3.21, "text": "Hi <all> & welcome."},
+        {"speaker": "S1", "start": 3.21, "end": 3.21, "text": "Second line."},
+        {"speaker": "S2", "start": 3725.5, "end": 3727.0, "text": "Late reply."}]
+srt = to_srt(segs)
+assert srt.startswith("1\n00:00:00,000 --> 00:00:03,210\n[S1] Hi <all> & welcome.\n")
+assert "00:00:03,210 --> 00:00:03,710" in srt          # zero-length cue padded to 0.5 s
+assert "3\n01:02:05,500 --> 01:02:07,000\n[S2] Late reply." in srt
+vtt = to_vtt(segs)
+assert vtt.startswith("WEBVTT\n\n00:00:00.000 --> 00:00:03.210\n<v S1>Hi &lt;all&gt; &amp; welcome.\n")
+assert to_txt(segs) == "[00:00:00] S1: Hi <all> & welcome. Second line.\n\n[01:02:05] S2: Late reply.\n"
+
+# ---- repetition-loop recovery -----------------------------------------------
+from transcribe import TranscriptionLoopError, is_looping, segments_with_recovery  # noqa: E402
+
+assert not is_looping(json.dumps(REAL) * 1)
+assert is_looping('[{"Content": "' + "thank you very much " * 15)
+assert is_looping("x" * 50 + "ab cd " * 30)                    # word-level phrase
+assert not is_looping("short " * 5)
+
+
+def seg_json(i):
+    return json.dumps({"Start time": i * 2.0, "End time": i * 2.0 + 1.5,
+                       "Speaker ID": i % 2, "Content": f"Sentence number {i} is here."})
+
+
+GOOD = [seg_json(i) for i in range(12)]
+LOOPED = "[" + ", ".join(GOOD[:8]) + ', {"Start time": 16.0, "End time": 17.0, "Speaker ID": 0, "Content": "' \
+         + "so so so so so so " * 40
+calls = []
+
+
+def fake_open(prefix, temperature, top_p):
+    calls.append((prefix, temperature, top_p))
+    if len(calls) == 1:
+        text = LOOPED
+    else:  # continuation: the model reopens the array and uses the broken '{"16.0,' key
+        assert prefix.endswith("},") and not is_looping(prefix)
+        done = prefix.count('"Content"')
+        text = "[" + ", ".join(GOOD[done:]).replace('{"Start time": ', '{"', 1) + "]"
+    rnd = random.Random(len(calls))
+    i, out = 0, []
+    while i < len(text):
+        n = rnd.randint(1, 9)
+        out.append(text[i:i + n])
+        i += n
+    return iter(out)
+
+
+recovered = []
+out = list(segments_with_recovery(fake_open, on_recover=lambda a, temperature: recovered.append(temperature)))
+assert [s["text"] for s in out] == [f"Sentence number {i} is here." for i in range(12)], out
+assert recovered == [0.2]
+assert calls[0][1:] == (0.0, 1.0) and calls[1][1:] == (0.2, 0.95)
+assert all("so so" not in s["text"] for s in out)
+
+# a model that never stops looping gives up after 3 restarts, keeping what it had
+calls.clear()
+try:
+    list(segments_with_recovery(lambda p, t, tp: iter(["[", GOOD[0], ", ", "la la " * 200])))
+    raise AssertionError("expected TranscriptionLoopError")
+except TranscriptionLoopError:
+    pass
+
+# no loop: identical result to the plain stream parser
+pieces = ["[", ", ".join(GOOD[:3]), "]"]
+assert list(segments_with_recovery(lambda p, t, tp: iter(pieces))) == list(segments_from_stream(pieces))
+
 print("parser OK")

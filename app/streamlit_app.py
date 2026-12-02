@@ -7,7 +7,6 @@ Run from the repo root:  streamlit run app/streamlit_app.py
 """
 import base64
 import html
-import json
 import os
 import sys
 import time
@@ -19,6 +18,7 @@ APP_DIR = Path(__file__).resolve().parent
 ASSETS = APP_DIR / "assets"
 sys.path.insert(0, str(APP_DIR.parent / "client"))
 from transcribe import AUDIO_FORMATS, transcribe_bytes  # noqa: E402
+from exports import EXPORTERS, MIME as EXPORT_MIME  # noqa: E402
 
 SPEAKER_STYLES = 6  # number of brand speaker tag styles (.gp-spk.c0 to .c5 in brand.css)
 
@@ -120,8 +120,15 @@ with right:
         status.markdown(status_box("info", "Transcribing… segments appear as they're ready."),
                         unsafe_allow_html=True)
         t0 = time.time()
+
+        def on_recover(attempt: int, temperature: float) -> None:
+            status.markdown(status_box("info", f"The model started repeating itself. Resuming from the "
+                                               f"last good segment (retry {attempt} of 3)…"),
+                            unsafe_allow_html=True)
+
         try:
-            for seg in transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model):
+            for seg in transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
+                                        on_recover=on_recover):
                 segments.append(seg)
                 idx = styles.setdefault(seg["speaker"], len(styles) % SPEAKER_STYLES)
                 box.markdown(segment_html(seg, idx), unsafe_allow_html=True)
@@ -133,8 +140,9 @@ with right:
             status.markdown(status_box("error", f"Transcription failed: {e}"), unsafe_allow_html=True)
 
         if segments:
-            st.download_button("Download JSON", json.dumps(segments, indent=2, ensure_ascii=False),
-                               file_name=f"{Path(audio.name).stem}_transcript.json", mime="application/json")
+            for col, fmt in zip(st.columns(len(EXPORTERS)), EXPORTERS):
+                col.download_button(f"{fmt.upper()}", EXPORTERS[fmt](segments), use_container_width=True,
+                                    file_name=f"{Path(audio.name).stem}_transcript.{fmt}", mime=EXPORT_MIME[fmt])
 
 st.markdown("<div class='gp-foot'>GenAI Protos · R&amp;D prototype. "
             "Get started with AI. Experiment fast. Invest with clarity.</div>",

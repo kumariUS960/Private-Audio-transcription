@@ -11,7 +11,13 @@ What it copies from the real thing (github.com/microsoft/VibeVoice, vllm_plugin)
     (LiteLLM raises "Stream ended before a finish_reason was received" without it)
 
 Run:  python gateway/mock_backend.py      (listens on http://localhost:8001)
+      MOCK_LOOP=1 python gateway/mock_backend.py
+          the first answer gets stuck repeating a phrase (like the real model sometimes
+          does on long audio) at temperature 0; retries (temperature > 0 or an assistant
+          prefix) finish normally.
+          Use it to demo the client's loop recovery.
 """
+import os
 import json
 import random
 import re
@@ -115,8 +121,16 @@ async def chat(request: Request):
         return JSONResponse({"error": {"message": problem}}, status_code=400)
 
     prompt = user_text(messages)
-    answer = json.dumps(fake_segments(extract_hotwords(prompt), extract_duration(prompt)),
-                        ensure_ascii=False)
+    segs = fake_segments(extract_hotwords(prompt), extract_duration(prompt))
+    answer = json.dumps(segs, ensure_ascii=False)
+    prefix = next((m["content"] for m in messages if m.get("role") == "assistant"), None)
+    if prefix:  # continuation after a loop: carry on after the segments already given
+        done = prefix.count('"Content"')
+        answer = json.dumps(segs[done:], ensure_ascii=False)
+    elif os.getenv("MOCK_LOOP") == "1" and not body.get("temperature"):  # retries sample, and escape
+        stuck = dict(segs[3], Content="")
+        answer = (answer[:-1].rsplit("}, {", 2)[0] + "}, " + json.dumps(stuck)[:-2]
+                  + "and the numbers are " * 60)
     model = body.get("model", MODEL_NAMES[0])
     cid = f"chatcmpl-{uuid.uuid4().hex[:12]}"
     created = int(time.time())

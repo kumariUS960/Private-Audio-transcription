@@ -33,6 +33,7 @@ Fill this in as you measure things. Target numbers come from the case study.
 | 2026-12-02 | – | – | – | – | LiteLLM passes `audio_url` parts through unchanged (checked on the receiving side). Gateway model changed to `openai/vibevoice` (name served by Microsoft's launcher). |
 | 2026-12-02 | 61-min synthetic wav | 61 min | – | – | Rejected in the client before sending: "Audio is 61.0 min; the model handles up to 60 min". |
 | 2026-12-02 | old `input_audio` request | – | – | – | Mock now rejects it like the real plugin: "VibeVoice expects 'audio_url' with a base64 data URI". |
+| 2026-12-02 | team_meeting.wav (mock, `MOCK_LOOP=1`) | 58 s | 3 | Acme Corp, DGX Spark | **Loop recovery**: first answer loops after 3 segments; client stops it, resumes from segment 1 at temperature 0.2, gets all 5 segments, no duplicates. With `--no-recover` the same stream ends after 3 segments with no error. SRT export checked. Not yet tested on the real model (assistant-prefix continuation is what Microsoft's client does). |
 
 ### Failure cases (2026-12-01, via client → LiteLLM → mock)
 
@@ -62,6 +63,7 @@ Note: the CLI prints full Python tracebacks for these; the app shows them as a r
 - **"File does not exist" / "No such file":** your terminal is in the wrong folder; `cd private-audio-transcription` first.
 - **LiteLLM warns it can't fetch the model cost map:** harmless (no internet access needed).
 - **Timeouts on long audio:** check `timeout` in `gateway/litellm_config.yaml` and the client.
+- **"The model kept repeating itself after 3 restarts":** the loop recovery gave up. Segments up to that point are kept. Try a shorter clip, other hotwords, or `--no-recover` to see the raw output.
 - **Segments not parsed:** print the raw model output. The parser (`SegmentStreamParser` in
   `client/transcribe.py`) expects JSON objects inside VibeVoice's array; key names are mapped in `normalize()`.
 - **"Could not read the length of this file":** convert to WAV or install ffmpeg (needed for m4a).

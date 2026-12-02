@@ -16,7 +16,7 @@ arrives and converts it to our contract (schema.json):
 
 Usage:
     python client/transcribe.py samples/team_meeting.wav --hotwords "Acme Corp,DGX Spark"
-    python client/transcribe.py samples/team_meeting.wav --out outputs/meeting.json
+    python client/transcribe.py samples/team_meeting.wav --out outputs/meeting.json   (.srt .vtt .txt too)
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -217,6 +218,7 @@ class SegmentStreamParser:
         self._last_speaker = "S1"
         self._last_end = 0.0
         self.count = 0
+        self.seg_ends: list[int] = []   # buffer index of each emitted segment's closing brace
 
     def feed(self, piece: str) -> list[dict]:
         self.buf += piece
@@ -246,6 +248,7 @@ class SegmentStreamParser:
                     seg = self._to_segment(raw)
                     if seg:
                         found.append(seg)
+                        self.seg_ends.append(i)
         self._pos = len(self.buf)
         return found
 
@@ -292,6 +295,128 @@ def _deltas(pieces: Iterable[str]) -> Iterator[str]:
 
 
 # --------------------------------------------------------------------------- #
+# Repetition-loop recovery
+# Port of microsoft/VibeVoice vllm_plugin/tests/test_api_auto_recover.py.
+# Long audio sometimes makes the model repeat one phrase until max_tokens. We
+# watch the last 400 characters; on a loop we stop the stream, keep the text up
+# to the last segment already shown, and ask the model to continue from there
+# (assistant prefix) with a little sampling: temperature 0.2, 0.3, 0.4.
+# Segments are shown only once they are 400 characters behind the newest text,
+# so a loop is caught before any looping segment reaches the user.
+# --------------------------------------------------------------------------- #
+LOOP_MIN_PATTERN = 10     # characters
+LOOP_MIN_REPEATS = 10
+LOOP_WINDOW = 400         # characters checked, and how far display lags behind
+MAX_RECOVERIES = 3        # 4 attempts in all, like Microsoft's client
+
+
+class TranscriptionLoopError(RuntimeError):
+    pass
+
+
+def _repeats_at_end(seq, n: int) -> int:
+    """How many times the last n items of seq repeat back to back at its end."""
+    pattern, count, end = seq[-n:], 0, len(seq)
+    while end >= n and seq[end - n:end] == pattern:
+        count, end = count + 1, end - n
+    return count
+
+
+def is_looping(text: str, min_pattern: int = LOOP_MIN_PATTERN,
+               min_repeats: int = LOOP_MIN_REPEATS, window: int = LOOP_WINDOW) -> bool:
+    """True if the end of text is one pattern repeated min_repeats+ times.
+
+    Same two checks as Microsoft's RepetitionDetector: a 10-40 character
+    pattern, then a 2-5 word phrase.
+    """
+    if len(text) < min_pattern * min_repeats:
+        return False
+    w = text[-window:]
+    for n in range(min_pattern, len(w) // min_repeats + 1):
+        if _repeats_at_end(w, n) >= min_repeats:
+            return True
+    words = w.split()
+    for n in range(2, 6):
+        if len(words) >= n * min_repeats and _repeats_at_end(words, n) >= min_repeats:
+            return True
+    return False
+
+
+_BROKEN_START = re.compile(r'^\s*\[?\s*\{"(\d+\.?\d*),')
+
+
+def _fix_continuation(head: str) -> str:
+    """A continuation sometimes opens with '{"12.3,' instead of '{"Start time": 12.3,'."""
+    return _BROKEN_START.sub(r'{"Start time": \1,', head, count=1)
+
+
+def segments_with_recovery(open_stream, max_recoveries: int = MAX_RECOVERIES,
+                           window: int = LOOP_WINDOW, on_recover=None) -> Iterator[dict]:
+    """Yield segments; restart from the last shown segment if the model loops.
+
+    open_stream(assistant_prefix, temperature, top_p) -> iterator of text deltas.
+    on_recover(attempt, temperature) is called before each retry (for logs or UI).
+    """
+    prefix, emitted, attempt = "", 0, 0
+    while True:
+        temperature, top_p = (0.0, 1.0) if attempt == 0 else (round(0.1 + 0.1 * attempt, 2), 0.95)
+        parser = SegmentStreamParser()
+        parser.feed(prefix)                       # segments the user has already seen
+        last_kept = parser.seg_ends[emitted - 1] if emitted else -1
+        pending: list[tuple[dict, int]] = []      # parsed, not yet shown
+        head, head_done = "", not prefix
+        looped = False
+
+        def take(piece: str) -> None:
+            new = parser.feed(piece)
+            if new:
+                pending.extend(zip(new, parser.seg_ends[-len(new):]))
+
+        stream = open_stream(prefix, temperature, top_p)
+        try:
+            for piece in stream:
+                if not head_done:                 # hold the first 40 chars to repair them
+                    head += piece
+                    if len(head) < 40:
+                        continue
+                    piece, head_done = _fix_continuation(head), True
+                take(piece)
+                if is_looping(parser.buf, window=window):
+                    looped = True
+                    break
+                safe = len(parser.buf) - window
+                while pending and pending[0][1] < safe:
+                    seg, last_kept = pending.pop(0)
+                    emitted += 1
+                    yield seg
+        finally:
+            close = getattr(stream, "close", None)
+            if close:
+                close()                           # stop the server generating
+
+        if not looped:
+            if not head_done and head:
+                take(_fix_continuation(head))
+            for seg, _ in pending:
+                yield seg
+            if parser.count == 0:                 # plain "[0.0-4.2] S1: text" output
+                for line in parser.buf.splitlines():
+                    seg = parse_line(line)
+                    if seg:
+                        yield seg
+            return
+
+        attempt += 1
+        if attempt > max_recoveries:
+            raise TranscriptionLoopError(
+                f"The model kept repeating itself after {max_recoveries} restarts. "
+                f"{emitted} segments were transcribed; try a shorter clip or different hotwords.")
+        prefix = parser.buf[:last_kept + 1] + "," if last_kept >= 0 else ""
+        if on_recover:
+            on_recover(attempt, temperature=round(0.1 + 0.1 * attempt, 2))
+
+
+# --------------------------------------------------------------------------- #
 # Public API
 # --------------------------------------------------------------------------- #
 def transcribe(
@@ -300,13 +425,16 @@ def transcribe(
     base_url: str | None = None,
     api_key: str | None = None,
     model: str | None = None,
+    recover: bool = True,
+    on_recover=None,
 ) -> Iterator[dict]:
     """Stream transcript segments for one audio file."""
     path = Path(audio_path)
     fmt = AUDIO_FORMATS.get(path.suffix.lower())
     if not fmt:
         raise ValueError(f"Unsupported audio type {path.suffix}; use one of {list(AUDIO_FORMATS)}")
-    return transcribe_bytes(path.read_bytes(), fmt, hotwords, base_url, api_key, model)
+    return transcribe_bytes(path.read_bytes(), fmt, hotwords, base_url, api_key, model,
+                            recover=recover, on_recover=on_recover)
 
 
 def transcribe_bytes(
@@ -316,7 +444,12 @@ def transcribe_bytes(
     base_url: str | None = None,
     api_key: str | None = None,
     model: str | None = None,
+    recover: bool = True,
+    on_recover=None,
 ) -> Iterator[dict]:
+    """Stream segments. With recover=True (default), repetition loops are detected and
+    the request is resumed from the last good segment; segments then show up about
+    400 characters behind the model. recover=False shows each segment immediately."""
     # Checks run now, before any request is sent, so errors show up immediately.
     duration = get_duration(audio_bytes, audio_format)
     if duration > MAX_AUDIO_SECONDS:
@@ -329,21 +462,30 @@ def transcribe_bytes(
         api_key=api_key or os.getenv("TRANSCRIBE_API_KEY", "sk-local-dev"),
         timeout=3600,  # long audio can take a while
     )
-    stream = client.chat.completions.create(
-        model=model or os.getenv("TRANSCRIBE_MODEL", "vibevoice-asr"),
-        messages=messages,
-        stream=True,
-        temperature=0,
-        top_p=1.0,
-        max_tokens=MAX_TOKENS,
-    )
+    model = model or os.getenv("TRANSCRIBE_MODEL", "vibevoice-asr")
 
-    def text_pieces() -> Iterator[str]:
-        for chunk in stream:
-            if chunk.choices and chunk.choices[0].delta.content:
-                yield chunk.choices[0].delta.content
+    def open_stream(prefix: str = "", temperature: float = 0.0, top_p: float = 1.0) -> Iterator[str]:
+        msgs = messages + ([{"role": "assistant", "content": prefix}] if prefix else [])
+        stream = client.chat.completions.create(
+            model=model, messages=msgs, stream=True,
+            temperature=temperature, top_p=top_p, max_tokens=MAX_TOKENS,
+        )
 
-    return segments_from_stream(_deltas(text_pieces()))
+        def pieces() -> Iterator[str]:
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content:
+                    yield chunk.choices[0].delta.content
+
+        def gen() -> Iterator[str]:
+            try:
+                yield from _deltas(pieces())
+            finally:
+                stream.close()
+        return gen()
+
+    if recover:
+        return segments_with_recovery(open_stream, on_recover=on_recover)
+    return segments_from_stream(open_stream())
 
 
 def main() -> None:
@@ -353,19 +495,32 @@ def main() -> None:
     p.add_argument("--base-url", default=None)
     p.add_argument("--api-key", default=None)
     p.add_argument("--model", default=None)
-    p.add_argument("--out", default=None, help="Write all segments to this JSON file")
+    p.add_argument("--no-recover", action="store_true",
+                   help="Show segments immediately; do not watch for repetition loops")
+    p.add_argument("--out", default=None,
+                   help="Save the transcript; format from the extension: .json, .srt, .vtt or .txt")
     args = p.parse_args()
 
     hotwords = [h.strip() for h in args.hotwords.split(",") if h.strip()]
     segments = []
-    for seg in transcribe(args.audio, hotwords, args.base_url, args.api_key, args.model):
+    def on_recover(attempt: int, temperature: float) -> None:
+        print(f"  (model started repeating itself; resuming, attempt {attempt}, "
+              f"temperature {temperature})", file=sys.stderr, flush=True)
+
+    for seg in transcribe(args.audio, hotwords, args.base_url, args.api_key, args.model,
+                          recover=not args.no_recover, on_recover=on_recover):
         segments.append(seg)
         print(f"[{seg['start']:7.2f}-{seg['end']:7.2f}] {seg['speaker']}: {seg['text']}", flush=True)
 
     if args.out:
-        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.out).write_text(json.dumps(segments, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"\nSaved {len(segments)} segments to {args.out}")
+        from exports import EXPORTERS
+        out = Path(args.out)
+        fmt = out.suffix.lower().lstrip(".")
+        if fmt not in EXPORTERS:
+            raise SystemExit(f"--out must end in one of: {', '.join('.' + f for f in EXPORTERS)}")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(EXPORTERS[fmt](segments), encoding="utf-8")
+        print(f"\nSaved {len(segments)} segments to {out}")
 
 
 if __name__ == "__main__":

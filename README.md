@@ -48,6 +48,15 @@ python client/transcribe.py samples/any.wav --base-url http://localhost:8001/v1 
 streamlit run app/streamlit_app.py
 ```
 
+Save as subtitles or text: `--out outputs/meeting.srt` (also `.vtt`, `.txt`, `.json`).
+The app has the same four download buttons.
+
+**Repetition loops.** On long audio the model can get stuck repeating a phrase. The client
+watches for this (port of Microsoft's `test_api_auto_recover.py`), stops the stream and resumes
+from the last good segment with light sampling (temperature 0.2, 0.3, 0.4; 3 retries). Because of
+this, segments are shown about 400 characters behind the model. `--no-recover` shows them
+immediately. To demo it: `MOCK_LOOP=1 python gateway/mock_backend.py`.
+
 To go through the gateway too: `litellm --config gateway/litellm_config.yaml --port 4000`
 and point the client at `http://localhost:4000/v1` with your `LITELLM_MASTER_KEY`.
 
