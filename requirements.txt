@@ -7,3 +7,4 @@ fastapi>=0.110
 uvicorn>=0.29
 streamlit>=1.35
 litellm[proxy]>=1.50
+prisma>=0.15            # LiteLLM virtual keys (Postgres); run `prisma generate` once, see docs/runbook.md

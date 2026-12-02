@@ -1,5 +1,7 @@
 # LiteLLM gateway (Person B)
-# Run:  litellm --config gateway/litellm_config.yaml --port 4000
+# Run:  litellm --config gateway/litellm_config.yaml --port 4000 --num_workers 1
+#   --num_workers 1 matters: rate-limit counters live in the process. With several
+#   workers each one counts separately and the limit leaks (seen 2026-12-02).
 #
 # Clients call http://localhost:4000/v1 with model "vibevoice-asr".
 # Swap api_base from the mock (8001) to real vLLM (8000) when Person A is ready.
@@ -11,20 +13,20 @@ model_list:
                                            # "vibevoice" = name served by Microsoft's launcher
       api_base: http://localhost:8001/v1   # mock; real vLLM: http://<gpu-host>:8000/v1
       api_key: "not-needed"
-      rpm: 30                              # 30 requests per minute
-      tpm: 30000                           # 30,000 tokens per minute
       timeout: 3600                        # long audio
 
-# NOTE (tested 2026-12-01): rpm/tpm above are routing hints only. With no database,
-# 35 rapid requests all succeeded, so the 30/min limit is NOT enforced.
-# usage-based-routing-v2 was tried: inconsistent (one run hung, one let all 35 through).
-# To enforce limits reliably: add a Postgres DB (DATABASE_URL below), then create
-# virtual keys with rpm_limit=30 and tpm_limit=30000 via POST /key/generate.
+# Rate limits (30 requests/min, 30k tokens/min per key) are enforced by our own hook,
+# gateway/rate_limit.py, registered under litellm_settings.callbacks below. LiteLLM's
+# built-in limiter did not hold the limit in tests (docs/runbook.md, 2026-12-02).
+# Per-key limits need virtual keys, which need Postgres: set DATABASE_URL, then
+# `python gateway/create_key.py --alias <name>`. Without a DB, every caller uses the
+# master key and shares one 30/30k budget.
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
-  # database_url: os.environ/DATABASE_URL   # enable once Postgres is available
+  # Virtual keys: LiteLLM reads DATABASE_URL from the environment when it is set.
 
 litellm_settings:
+  callbacks: rate_limit.limiter            # gateway/rate_limit.py
   drop_params: true
   request_timeout: 3600
