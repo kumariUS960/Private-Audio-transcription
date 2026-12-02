@@ -119,10 +119,11 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 
 /* ---- stats band (navy) ---------------------------------------------------- */
 .gp-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 20px 24px;
   background: var(--gp-navy); border-radius: 2px; padding: 24px 28px; margin: 8px 0 20px;
 }
-.gp-stat .n { color: #fff; font: 700 32px/1.1 var(--gp-font); }
+.gp-stat { min-width: 0; }
+.gp-stat .n { color: #fff; white-space: nowrap; font: 700 32px/1.1 var(--gp-font); }
 .gp-stat .l { color: var(--gp-slate-300); font: 500 13px var(--gp-font); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
 
 /* ---- footer ---------------------------------------------------------------- */
