@@ -28,8 +28,11 @@ Fill this in as you measure things. Target numbers come from the case study.
 | 2026-12-01 | team_meeting.wav (mock) | 58 s | 3 | Acme Corp, DGX Spark | Client → **LiteLLM :4000** → mock: audio + hotwords pass through gateway OK. |
 | 2026-12-01 | – | – | – | – | Gateway auth: master key accepted; wrong key rejected (400 "No connected db"). |
 | 2026-12-01 | test.wav × 35 rapid requests | 1 s | – | – | **Rate limit not enforced**: all 35 returned 200. `usage-based-routing-v2` tried: inconsistent, reverted. |
-
 | 2026-12-01 | gateway_test.wav (mock) | 3 s | 3 | Acme Corp, DGX Spark | **Full chain App → LiteLLM :4000 → mock** OK; gateway log shows `POST /v1/chat/completions 200`. |
+| 2026-12-02 | team_meeting.wav (new mock, real VibeVoice format) | 58 s | 3 | Acme Corp, DGX Spark | **Client fixed for the real model**: official prompt + `audio_url` + JSON-array parser. Client → mock and client → **LiteLLM :4000** → mock: 5 segments, S1/S2/S3, hotwords in text, first segment after 0.8 s. Streamlit app loads and uses the same call path. |
+| 2026-12-02 | – | – | – | – | LiteLLM passes `audio_url` parts through unchanged (checked on the receiving side). Gateway model changed to `openai/vibevoice` (name served by Microsoft's launcher). |
+| 2026-12-02 | 61-min synthetic wav | 61 min | – | – | Rejected in the client before sending: "Audio is 61.0 min; the model handles up to 60 min". |
+| 2026-12-02 | old `input_audio` request | – | – | – | Mock now rejects it like the real plugin: "VibeVoice expects 'audio_url' with a base64 data URI". |
 
 ### Failure cases (2026-12-01, via client → LiteLLM → mock)
 
@@ -59,4 +62,8 @@ Note: the CLI prints full Python tracebacks for these; the app shows them as a r
 - **"File does not exist" / "No such file":** your terminal is in the wrong folder; `cd private-audio-transcription` first.
 - **LiteLLM warns it can't fetch the model cost map:** harmless (no internet access needed).
 - **Timeouts on long audio:** check `timeout` in `gateway/litellm_config.yaml` and the client.
-- **Segments not parsed:** print the raw model output and adjust `parse_line()` in `client/transcribe.py`.
+- **Segments not parsed:** print the raw model output. The parser (`SegmentStreamParser` in
+  `client/transcribe.py`) expects JSON objects inside VibeVoice's array; key names are mapped in `normalize()`.
+- **"Could not read the length of this file":** convert to WAV or install ffmpeg (needed for m4a).
+- **"Stream ended before a finish_reason was received" from LiteLLM:** the backend closed the stream
+  without a final `finish_reason` chunk. Real vLLM sends it; a hand-written mock must too.

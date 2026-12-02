@@ -9,10 +9,10 @@ Runs VibeVoice-ASR on vLLM with an OpenAI-compatible API.
    python -m venv .venv && source .venv/bin/activate
    pip install -r serving/requirements.txt
    ```
-2. Read the VibeVoice-ASR model card. Confirm the model ID, the vLLM version,
-   and **how audio must be sent** (this scaffold assumes the standard
-   `input_audio` content part in a chat message). Update `start_vllm.sh` and,
-   if needed, `client/transcribe.py::build_messages`.
+2. Read the VibeVoice-ASR model card. Confirm the model ID and the vLLM version.
+   Request format is already confirmed against Microsoft's plugin (2026-12-02):
+   audio as an `audio_url` data URI plus VibeVoice's trained prompt; the client
+   does this. Microsoft's launcher serves the model as `vibevoice`.
 3. Start the server:
    ```bash
    bash serving/start_vllm.sh

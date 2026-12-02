@@ -15,6 +15,10 @@ Output is a list of segments (see [schema.json](schema.json)):
 {"speaker": "S1", "start": 0.0, "end": 4.2, "text": "Let's review the Q3 numbers"}
 ```
 
+The model itself answers in VibeVoice's own format (one JSON array with `Start time`, `End time`,
+`Speaker ID` 0/1/2, `Content`). `client/transcribe.py` sends VibeVoice's trained prompt and
+converts each segment to the format above as it streams in. The mock returns the same real format.
+
 ## Folder ownership
 
 | Folder      | Owner                         | What's in it                               |

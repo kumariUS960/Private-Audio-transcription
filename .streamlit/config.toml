@@ -1,0 +1,20 @@
+# GenAI Protos brand theme (see brand-guidelines/BRAND-GUIDELINES.md).
+# Streamlit reads this when you run `streamlit run app/streamlit_app.py` from the repo root.
+# Extra styling the theme can't set lives in app/brand.css.
+
+[theme]
+base = "light"
+primaryColor = "#1F5BF0"              # Primary Blue: buttons, links, focus
+backgroundColor = "#F7FAFF"           # Page Background
+secondaryBackgroundColor = "#FFFFFF"  # White (Card): sidebar, panels
+textColor = "#2B2828"                 # Charcoal
+linkColor = "#1F5BF0"
+borderColor = "#E2E8F0"               # Slate 200, the most used card border
+baseRadius = "2px"                    # brand corners are nearly square
+font = "'Google Sans':https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

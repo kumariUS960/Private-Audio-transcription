@@ -1,0 +1,132 @@
+/* GenAI Protos brand styles for the Streamlit demo.
+   Source: brand-guidelines/BRAND-GUIDELINES.md (colours, type, spacing, UI elements). */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+:root {
+  --gp-blue: #1F5BF0;        /* Primary Blue */
+  --gp-charcoal: #2B2828;    /* Text, logo wordmark */
+  --gp-navy: #0B1B29;        /* Footer, stats band */
+  --gp-bg: #F7FAFF;          /* Page background */
+  --gp-muted-text: #605C5C;  /* Secondary text */
+  --gp-secondary: #D9E6FF;   /* Secondary fill (text in blue) */
+  --gp-muted: #E0ECFF;       /* Light fill, hover */
+  --gp-slate-50: #F8FAFC;
+  --gp-slate-100: #F1F5F9;
+  --gp-slate-200: #E2E8F0;
+  --gp-slate-300: #CBD5E1;
+  --gp-slate-400: #94A3B8;
+  --gp-slate-500: #64748B;
+  --gp-blue-400: #60A5FA;
+  --gp-font: "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- page ---------------------------------------------------------------- */
+.stApp { background: var(--gp-bg); }
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp input, .stApp textarea,
+.stApp button, .gp { font-family: var(--gp-font); }
+[data-testid="stMainBlockContainer"] { max-width: 1280px; padding: 0 32px 64px; }
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+#MainMenu, footer { visibility: hidden; }
+
+/* ---- top bar with logo (navbar style) ------------------------------------ */
+.gp-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.9); border-bottom: 1px solid var(--gp-slate-200);
+  padding: 10px 24px; margin: -16px -32px 48px; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+}
+.gp-nav img { height: 32px; display: block; }
+.gp-pill {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+  background: var(--gp-slate-50); border: 1px solid var(--gp-slate-200);
+  color: var(--gp-blue); font: 500 14px var(--gp-font); padding: 4px 12px;
+}
+.gp-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: #059669; }
+
+/* ---- hero ---------------------------------------------------------------- */
+.gp-eyebrow {
+  color: var(--gp-blue); font: 600 13px var(--gp-font); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.gp-h1 {
+  color: var(--gp-charcoal); font: 700 44px/1.12 var(--gp-font); letter-spacing: -0.02em; margin: 0 0 12px;
+}
+.gp-lead { color: var(--gp-muted-text); font: 400 18px/1.625 var(--gp-font); max-width: 720px; margin: 0 0 40px; }
+.gp-h3 { color: var(--gp-charcoal); font: 700 20px/1.375 var(--gp-font); margin: 0 0 4px; }
+.gp-sub { color: var(--gp-slate-500); font: 400 14px var(--gp-font); margin: 0 0 16px; }
+
+/* ---- form fields ---------------------------------------------------------- */
+.stApp input, .stApp textarea {
+  background: var(--gp-slate-50) !important; color: var(--gp-charcoal) !important; font-size: 16px !important;
+}
+[data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="base-input"] {
+  border-radius: 2px !important; border-color: var(--gp-slate-200) !important; background: var(--gp-slate-50) !important;
+}
+[data-baseweb="input"]:focus-within, [data-baseweb="textarea"]:focus-within {
+  border-color: var(--gp-blue) !important; box-shadow: 0 0 0 3px rgba(31,91,240,0.15) !important;
+}
+.stApp label p { color: var(--gp-charcoal); font-weight: 600; font-size: 14px; }
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--gp-slate-50); border: 1px dashed var(--gp-slate-300); border-radius: 2px;
+}
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--gp-blue); background: var(--gp-muted); }
+
+/* ---- buttons -------------------------------------------------------------- */
+.stButton > button, .stDownloadButton > button {
+  border-radius: 2px; font: 600 16px var(--gp-font); padding: 12px 24px; transition: all .15s ease;
+}
+.stButton > button[kind="primary"] { background: var(--gp-blue); border: 1px solid var(--gp-blue); color: #fff; }
+.stButton > button[kind="primary"]:hover { background: rgba(31,91,240,0.9); border-color: rgba(31,91,240,0.9); }
+.stButton > button p, .stDownloadButton > button p { font: 600 16px var(--gp-font); }
+.stButton > button:active, .stDownloadButton > button:active { transform: translateY(1px); }
+.stButton > button:disabled { opacity: .5; }
+.stDownloadButton > button { background: #fff; border: 1px solid var(--gp-slate-200); color: var(--gp-charcoal); }
+.stDownloadButton > button:hover { background: var(--gp-muted); border-color: var(--gp-blue); color: var(--gp-blue); }
+.stButton > button:focus-visible, .stDownloadButton > button:focus-visible { box-shadow: 0 0 0 3px rgba(31,91,240,0.35); }
+
+/* ---- sidebar -------------------------------------------------------------- */
+[data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid var(--gp-slate-200); }
+[data-testid="stSidebar"] .gp-sub { margin-top: 4px; }
+
+/* ---- status messages (brand status colours) ------------------------------- */
+.gp-status { border-radius: 2px; padding: 12px 16px; font: 500 15px var(--gp-font); margin: 8px 0 16px; border: 1px solid transparent; }
+.gp-status.info { background: var(--gp-muted); color: var(--gp-blue); border-color: #C7DAFF; }
+.gp-status.success { background: #D1FAE5; color: #059669; }
+.gp-status.error { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+
+/* ---- transcript segments -------------------------------------------------- */
+.gp-seg {
+  background: #fff; border: 1px solid var(--gp-slate-200); border-radius: 2px;
+  padding: 14px 18px; margin: 0 0 10px; transition: border-color .15s ease;
+}
+.gp-seg:hover { border-color: rgba(31,91,240,0.35); }
+.gp-seg-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.gp-ts { color: var(--gp-slate-500); font: 500 13px var(--gp-font); font-variant-numeric: tabular-nums; }
+.gp-seg-text { color: var(--gp-charcoal); font: 400 16px/1.625 var(--gp-font); }
+.gp-empty {
+  background: #fff; border: 1px dashed var(--gp-slate-300); border-radius: 2px; padding: 48px 24px;
+  text-align: center; color: var(--gp-slate-500); font: 400 16px/1.6 var(--gp-font);
+}
+
+/* Speaker tags: brand palette, told apart by fill as well as colour. */
+.gp-spk { display: inline-block; border-radius: 999px; padding: 2px 10px; font: 600 13px var(--gp-font); border: 1px solid transparent; }
+.gp-spk.c0 { background: var(--gp-blue); color: #fff; }
+.gp-spk.c1 { background: var(--gp-navy); color: #fff; }
+.gp-spk.c2 { background: var(--gp-secondary); color: var(--gp-blue); }
+.gp-spk.c3 { background: var(--gp-blue-400); color: var(--gp-navy); }
+.gp-spk.c4 { background: var(--gp-slate-100); color: var(--gp-charcoal); border-color: var(--gp-slate-300); }
+.gp-spk.c5 { background: #fff; color: var(--gp-navy); border-color: var(--gp-navy); }
+
+/* ---- stats band (navy) ---------------------------------------------------- */
+.gp-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  background: var(--gp-navy); border-radius: 2px; padding: 24px 28px; margin: 8px 0 20px;
+}
+.gp-stat .n { color: #fff; font: 700 32px/1.1 var(--gp-font); }
+.gp-stat .l { color: var(--gp-slate-300); font: 500 13px var(--gp-font); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+
+/* ---- footer ---------------------------------------------------------------- */
+.gp-foot {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--gp-slate-200);
+  color: var(--gp-slate-500); font: 400 14px var(--gp-font);
+}

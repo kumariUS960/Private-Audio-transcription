@@ -7,7 +7,8 @@
 model_list:
   - model_name: vibevoice-asr
     litellm_params:
-      model: openai/vibevoice-asr          # "openai/" = any OpenAI-compatible server
+      model: openai/vibevoice              # "openai/" = any OpenAI-compatible server;
+                                           # "vibevoice" = name served by Microsoft's launcher
       api_base: http://localhost:8001/v1   # mock; real vLLM: http://<gpu-host>:8000/v1
       api_key: "not-needed"
       rpm: 30                              # 30 requests per minute
