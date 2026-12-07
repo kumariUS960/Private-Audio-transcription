@@ -57,8 +57,21 @@ from the last good segment with light sampling (temperature 0.2, 0.3, 0.4; 3 ret
 this, segments are shown about 400 characters behind the model. `--no-recover` shows them
 immediately. To demo it: `MOCK_LOOP=1 python gateway/mock_backend.py`.
 
-To go through the gateway too: `litellm --config gateway/litellm_config.yaml --port 4000`
+To go through the gateway too: `litellm --config gateway/litellm_config.yaml --port 4000 --num_workers 1`
 and point the client at `http://localhost:4000/v1` with your `LITELLM_MASTER_KEY`.
+
+## Evaluation
+
+`eval/evaluate.py` scores a transcript against a reference: WER, cpWER (words + speakers),
+DER (who spoke when, needs reference times) and RTF (processing time / audio length).
+
+```bash
+python eval/evaluate.py --audio samples/team_meeting.wav --ref samples/team_meeting_expected.txt \
+    --hotwords "Acme Corp,DGX Spark,VibeVoice,LiteLLM,Raj" --base-url http://localhost:8000/v1 --model vibevoice
+python eval/evaluate.py --hyp outputs/meeting.json --ref reference.json   # existing transcript
+```
+
+References can be `.json` (schema.json segments), `.txt` (`S1: text` per line) or `.rttm`.
 
 ## Real model (GPU machine)
 
