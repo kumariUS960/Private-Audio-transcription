@@ -17,7 +17,7 @@ import streamlit as st
 APP_DIR = Path(__file__).resolve().parent
 ASSETS = APP_DIR / "assets"
 sys.path.insert(0, str(APP_DIR.parent / "client"))
-from transcribe import AUDIO_FORMATS, transcribe_bytes  # noqa: E402
+from transcribe import AUDIO_FORMATS, loop_buffer_setting, transcribe_bytes  # noqa: E402
 from exports import EXPORTERS, MIME as EXPORT_MIME  # noqa: E402
 
 SPEAKER_STYLES = 6  # number of brand speaker tag styles (.gp-spk.c0 to .c5 in brand.css)
@@ -84,6 +84,17 @@ with st.sidebar:
     base_url = st.text_input("Endpoint", os.getenv("TRANSCRIBE_BASE_URL", "http://localhost:8001/v1"))
     api_key = st.text_input("API key", os.getenv("TRANSCRIBE_API_KEY", "sk-local-dev"), type="password")
     model = st.text_input("Model", os.getenv("TRANSCRIBE_MODEL", "vibevoice-asr"))
+    try:
+        default_buffer = loop_buffer_setting()
+    except ValueError as e:  # bad TRANSCRIBE_LOOP_BUFFER: say so, keep the page usable
+        st.warning(str(e))
+        default_buffer = loop_buffer_setting(150)
+    loop_buffer = st.number_input(
+        "Loop-check buffer (characters)", min_value=0, max_value=2000, step=50,
+        value=default_buffer,
+        help="A segment is shown once the model has written this many characters after it, "
+             "so a repetition loop can be caught first. Lower shows segments sooner. "
+             "Microsoft's client uses 400.")
 
 # ---- main: input (left) and transcript (right) --------------------------------
 left, right = st.columns([5, 7], gap="large")
@@ -128,7 +139,7 @@ with right:
 
         try:
             for seg in transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
-                                        on_recover=on_recover):
+                                        on_recover=on_recover, loop_buffer=int(loop_buffer)):
                 segments.append(seg)
                 idx = styles.setdefault(seg["speaker"], len(styles) % SPEAKER_STYLES)
                 box.markdown(segment_html(seg, idx), unsafe_allow_html=True)
