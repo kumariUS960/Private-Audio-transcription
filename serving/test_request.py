@@ -16,7 +16,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("audio")
     p.add_argument("--base-url", default="http://localhost:8000/v1")
-    p.add_argument("--model", default="vibevoice-asr")
+    p.add_argument("--model", default="vibevoice")
     p.add_argument("--hotwords", default="")
     args = p.parse_args()
 
