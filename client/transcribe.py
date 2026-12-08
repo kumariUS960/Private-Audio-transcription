@@ -301,13 +301,30 @@ def _deltas(pieces: Iterable[str]) -> Iterator[str]:
 # watch the last 400 characters; on a loop we stop the stream, keep the text up
 # to the last segment already shown, and ask the model to continue from there
 # (assistant prefix) with a little sampling: temperature 0.2, 0.3, 0.4.
-# Segments are shown only once they are 400 characters behind the newest text,
-# so a loop is caught before any looping segment reaches the user.
+#
+# Display buffer: a segment is shown once the model has written this many
+# characters after it. A loop is caught on the delta that completes its 10th
+# repeat, before the segment holding it can close, so looping text is not shown
+# even with a small buffer; the buffer is a safety margin, not the detector.
+# Microsoft's client uses 400. We default to 150 (about one segment) so the demo
+# feels live. Set TRANSCRIBE_LOOP_BUFFER, --loop-buffer or loop_buffer=.
 # --------------------------------------------------------------------------- #
 LOOP_MIN_PATTERN = 10     # characters
 LOOP_MIN_REPEATS = 10
-LOOP_WINDOW = 400         # characters checked, and how far display lags behind
+LOOP_WINDOW = 400         # characters checked for a loop (10 x up to 40-char pattern)
+DEFAULT_LOOP_BUFFER = 150 # characters a segment waits before it is shown
 MAX_RECOVERIES = 3        # 4 attempts in all, like Microsoft's client
+
+
+def loop_buffer_setting(value: int | None = None) -> int:
+    """The display buffer: argument, else TRANSCRIBE_LOOP_BUFFER, else 150. Never negative."""
+    if value is None:
+        raw = os.getenv("TRANSCRIBE_LOOP_BUFFER", "").strip()
+        try:
+            value = int(raw) if raw else DEFAULT_LOOP_BUFFER
+        except ValueError:
+            raise ValueError(f"TRANSCRIBE_LOOP_BUFFER must be a whole number of characters, got {raw!r}")
+    return max(0, int(value))
 
 
 class TranscriptionLoopError(RuntimeError):
@@ -351,12 +368,16 @@ def _fix_continuation(head: str) -> str:
 
 
 def segments_with_recovery(open_stream, max_recoveries: int = MAX_RECOVERIES,
-                           window: int = LOOP_WINDOW, on_recover=None) -> Iterator[dict]:
+                           window: int = LOOP_WINDOW, buffer: int | None = None,
+                           on_recover=None) -> Iterator[dict]:
     """Yield segments; restart from the last shown segment if the model loops.
 
     open_stream(assistant_prefix, temperature, top_p) -> iterator of text deltas.
+    window: characters checked for a loop. buffer: characters a segment waits
+    before it is shown (default TRANSCRIBE_LOOP_BUFFER or 150).
     on_recover(attempt, temperature) is called before each retry (for logs or UI).
     """
+    buffer = loop_buffer_setting(buffer)
     prefix, emitted, attempt = "", 0, 0
     while True:
         temperature, top_p = (0.0, 1.0) if attempt == 0 else (round(0.1 + 0.1 * attempt, 2), 0.95)
@@ -384,7 +405,7 @@ def segments_with_recovery(open_stream, max_recoveries: int = MAX_RECOVERIES,
                 if is_looping(parser.buf, window=window):
                     looped = True
                     break
-                safe = len(parser.buf) - window
+                safe = len(parser.buf) - buffer
                 while pending and pending[0][1] < safe:
                     seg, last_kept = pending.pop(0)
                     emitted += 1
@@ -427,6 +448,7 @@ def transcribe(
     model: str | None = None,
     recover: bool = True,
     on_recover=None,
+    loop_buffer: int | None = None,
 ) -> Iterator[dict]:
     """Stream transcript segments for one audio file."""
     path = Path(audio_path)
@@ -434,7 +456,7 @@ def transcribe(
     if not fmt:
         raise ValueError(f"Unsupported audio type {path.suffix}; use one of {list(AUDIO_FORMATS)}")
     return transcribe_bytes(path.read_bytes(), fmt, hotwords, base_url, api_key, model,
-                            recover=recover, on_recover=on_recover)
+                            recover=recover, on_recover=on_recover, loop_buffer=loop_buffer)
 
 
 def transcribe_bytes(
@@ -446,10 +468,13 @@ def transcribe_bytes(
     model: str | None = None,
     recover: bool = True,
     on_recover=None,
+    loop_buffer: int | None = None,
 ) -> Iterator[dict]:
     """Stream segments. With recover=True (default), repetition loops are detected and
-    the request is resumed from the last good segment; segments then show up about
-    400 characters behind the model. recover=False shows each segment immediately."""
+    the request is resumed from the last good segment; segments then show up
+    loop_buffer characters behind the model (default TRANSCRIBE_LOOP_BUFFER or 150).
+    recover=False shows each segment immediately."""
+    loop_buffer = loop_buffer_setting(loop_buffer)   # bad env value fails before sending
     # Checks run now, before any request is sent, so errors show up immediately.
     duration = get_duration(audio_bytes, audio_format)
     if duration > MAX_AUDIO_SECONDS:
@@ -484,7 +509,7 @@ def transcribe_bytes(
         return gen()
 
     if recover:
-        return segments_with_recovery(open_stream, on_recover=on_recover)
+        return segments_with_recovery(open_stream, buffer=loop_buffer, on_recover=on_recover)
     return segments_from_stream(open_stream())
 
 
@@ -497,6 +522,9 @@ def main() -> None:
     p.add_argument("--model", default=None)
     p.add_argument("--no-recover", action="store_true",
                    help="Show segments immediately; do not watch for repetition loops")
+    p.add_argument("--loop-buffer", type=int, default=None, metavar="CHARS",
+                   help="Characters a segment waits before it is shown while watching for loops "
+                        f"(default $TRANSCRIBE_LOOP_BUFFER or {DEFAULT_LOOP_BUFFER}; Microsoft uses 400)")
     p.add_argument("--out", default=None,
                    help="Save the transcript; format from the extension: .json, .srt, .vtt or .txt")
     args = p.parse_args()
@@ -508,7 +536,8 @@ def main() -> None:
               f"temperature {temperature})", file=sys.stderr, flush=True)
 
     for seg in transcribe(args.audio, hotwords, args.base_url, args.api_key, args.model,
-                          recover=not args.no_recover, on_recover=on_recover):
+                          recover=not args.no_recover, on_recover=on_recover,
+                          loop_buffer=args.loop_buffer):
         segments.append(seg)
         print(f"[{seg['start']:7.2f}-{seg['end']:7.2f}] {seg['speaker']}: {seg['text']}", flush=True)
 

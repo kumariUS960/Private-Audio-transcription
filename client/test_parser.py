@@ -173,4 +173,60 @@ except TranscriptionLoopError:
 pieces = ["[", ", ".join(GOOD[:3]), "]"]
 assert list(segments_with_recovery(lambda p, t, tp: iter(pieces))) == list(segments_from_stream(pieces))
 
+
+# ---- display buffer: how far behind the model a segment is shown -------------
+import os  # noqa: E402
+
+from transcribe import DEFAULT_LOOP_BUFFER, loop_buffer_setting  # noqa: E402
+
+STREAM = "[" + ", ".join(GOOD) + "]"
+FIRST_END = STREAM.index("}") + 1                 # chars up to the end of segment 1
+
+
+def chars_read_at_first_segment(buffer):
+    """Feed the stream 1 char at a time; return how much had been read when segment 1 came out."""
+    read = [0]
+
+    def opener(prefix, temperature, top_p):
+        for c in STREAM:
+            read[0] += 1
+            yield c
+    gen = segments_with_recovery(opener, buffer=buffer)
+    next(gen)
+    return read[0]
+
+
+assert DEFAULT_LOOP_BUFFER == 150
+for b in (0, 150, 400):
+    lag = chars_read_at_first_segment(b) - FIRST_END
+    assert b <= lag <= b + 1, (b, lag)             # shown as soon as b chars follow it
+assert chars_read_at_first_segment(150) < chars_read_at_first_segment(400)
+
+# all segments still arrive, in order, whatever the buffer
+for b in (0, 150, 400, 10_000):
+    assert [s["text"] for s in segments_with_recovery(lambda p, t, tp: iter([STREAM]), buffer=b)] == \
+        [f"Sentence number {i} is here." for i in range(12)]
+
+# setting: argument > env var > default; never negative; bad env value is a clear error
+os.environ.pop("TRANSCRIBE_LOOP_BUFFER", None)
+assert loop_buffer_setting() == 150 and loop_buffer_setting(40) == 40 and loop_buffer_setting(-5) == 0
+os.environ["TRANSCRIBE_LOOP_BUFFER"] = "250"
+assert loop_buffer_setting() == 250 and loop_buffer_setting(0) == 0
+assert chars_read_at_first_segment(None) - FIRST_END >= 250
+os.environ["TRANSCRIBE_LOOP_BUFFER"] = "lots"
+try:
+    loop_buffer_setting()
+    raise AssertionError("expected ValueError")
+except ValueError as e:
+    assert "TRANSCRIBE_LOOP_BUFFER" in str(e)
+os.environ.pop("TRANSCRIBE_LOOP_BUFFER")
+
+# loops are still kept out of the transcript with no buffer at all
+calls.clear()
+recovered.clear()
+out = list(segments_with_recovery(fake_open, buffer=0,
+                                  on_recover=lambda a, temperature: recovered.append(temperature)))
+assert [s["text"] for s in out] == [f"Sentence number {i} is here." for i in range(12)], out
+assert recovered == [0.2] and all("so so" not in s["text"] for s in out)
+
 print("parser OK")
