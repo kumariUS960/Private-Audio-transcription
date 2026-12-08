@@ -44,12 +44,9 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .gp-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: #059669; }
 
 /* ---- hero ---------------------------------------------------------------- */
-.gp-eyebrow {
-  color: var(--gp-blue); font: 600 13px var(--gp-font); letter-spacing: 0.12em;
-  text-transform: uppercase; margin-bottom: 8px;
-}
-.gp-h1 {
-  color: var(--gp-charcoal); font: 700 44px/1.12 var(--gp-font); letter-spacing: -0.02em; margin: 0 0 12px;
+.stApp h1.gp-eyebrow {   /* page heading: brand eyebrow style, at heading size */
+  color: var(--gp-blue); font: 700 30px/1.2 var(--gp-font); letter-spacing: 0.08em;
+  text-transform: uppercase; margin: 0 0 12px; padding: 0;
 }
 .gp-lead { color: var(--gp-muted-text); font: 400 18px/1.625 var(--gp-font); max-width: 720px; margin: 0 0 40px; }
 .gp-h3 { color: var(--gp-charcoal); font: 700 20px/1.375 var(--gp-font); margin: 0 0 4px; }
@@ -84,9 +81,6 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .stDownloadButton > button:hover { background: var(--gp-muted); border-color: var(--gp-blue); color: var(--gp-blue); }
 .stButton > button:focus-visible, .stDownloadButton > button:focus-visible { box-shadow: 0 0 0 3px rgba(31,91,240,0.35); }
 
-/* ---- sidebar -------------------------------------------------------------- */
-[data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid var(--gp-slate-200); }
-[data-testid="stSidebar"] .gp-sub { margin-top: 4px; }
 
 /* ---- status messages (brand status colours) ------------------------------- */
 .gp-status { border-radius: 2px; padding: 12px 16px; font: 500 15px var(--gp-font); margin: 8px 0 16px; border: 1px solid transparent; }
@@ -103,6 +97,10 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .gp-seg-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .gp-ts { color: var(--gp-slate-500); font: 500 13px var(--gp-font); font-variant-numeric: tabular-nums; }
 .gp-seg-text { color: var(--gp-charcoal); font: 400 16px/1.625 var(--gp-font); }
+.gp-hw {   /* hotword the user asked for, found in the transcript */
+  background: var(--gp-secondary); color: var(--gp-blue); font-weight: 600;
+  border-radius: 2px; padding: 0 3px;
+}
 .gp-empty {
   background: #fff; border: 1px dashed var(--gp-slate-300); border-radius: 2px; padding: 48px 24px;
   text-align: center; color: var(--gp-slate-500); font: 400 16px/1.6 var(--gp-font);

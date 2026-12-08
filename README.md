@@ -55,9 +55,13 @@ The app has the same four download buttons.
 watches for this (port of Microsoft's `test_api_auto_recover.py`), stops the stream and resumes
 from the last good segment with light sampling (temperature 0.2, 0.3, 0.4; 3 retries).
 While it watches, each segment is shown once the model has written 150 more characters
-(about one segment). Change it with `--loop-buffer N`, `TRANSCRIBE_LOOP_BUFFER=N` or the app's
-sidebar; Microsoft's client uses 400. `--no-recover` turns the check off and shows segments at once.
+(about one segment). Change it with `--loop-buffer N` or `TRANSCRIBE_LOOP_BUFFER=N` (the app
+reads the env var); Microsoft's client uses 400. `--no-recover` turns the check off and shows segments at once.
 To demo it: `MOCK_LOOP=1 python gateway/mock_backend.py`.
+
+The app shows no connection settings: endpoint, key and model come from `TRANSCRIBE_BASE_URL`,
+`TRANSCRIBE_API_KEY` and `TRANSCRIBE_MODEL` (environment or `.env`). Hotwords are highlighted in
+the transcript.
 
 To go through the gateway too: `litellm --config gateway/litellm_config.yaml --port 4000 --num_workers 1`
 and point the client at `http://localhost:4000/v1` with your `LITELLM_MASTER_KEY`.
