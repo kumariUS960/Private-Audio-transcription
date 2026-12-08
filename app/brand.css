@@ -6,7 +6,7 @@
 :root {
   --gp-blue: #1F5BF0;        /* Primary Blue */
   --gp-charcoal: #2B2828;    /* Text, logo wordmark */
-  --gp-navy: #0B1B29;        /* Footer, stats band */
+  --gp-navy: #0B1B29;        /* Speaker tags */
   --gp-bg: #F7FAFF;          /* Page background */
   --gp-muted-text: #605C5C;  /* Secondary text */
   --gp-secondary: #D9E6FF;   /* Secondary fill (text in blue) */
@@ -115,14 +115,14 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .gp-spk.c4 { background: var(--gp-slate-100); color: var(--gp-charcoal); border-color: var(--gp-slate-300); }
 .gp-spk.c5 { background: #fff; color: var(--gp-navy); border-color: var(--gp-navy); }
 
-/* ---- stats band (navy) ---------------------------------------------------- */
+/* ---- stats band (white card) --------------------------------------------- */
 .gp-stats {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 20px 24px;
-  background: var(--gp-navy); border-radius: 2px; padding: 24px 28px; margin: 8px 0 20px;
+  background: #FFFFFF; border: 1px solid var(--gp-slate-200); border-radius: 2px; padding: 24px 28px; margin: 8px 0 20px;
 }
 .gp-stat { min-width: 0; }
-.gp-stat .n { color: #fff; white-space: nowrap; font: 700 32px/1.1 var(--gp-font); }
-.gp-stat .l { color: var(--gp-slate-300); font: 500 13px var(--gp-font); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.gp-stat .n { color: var(--gp-charcoal); white-space: nowrap; font: 700 32px/1.1 var(--gp-font); }
+.gp-stat .l { color: var(--gp-slate-500); font: 500 13px var(--gp-font); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
 
 /* ---- footer ---------------------------------------------------------------- */
 .gp-foot {
