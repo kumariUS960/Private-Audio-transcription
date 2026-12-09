@@ -19,6 +19,7 @@ ASSETS = APP_DIR / "assets"
 sys.path.insert(0, str(APP_DIR.parent / "client"))
 from transcribe import AUDIO_FORMATS, loop_buffer_setting, transcribe_bytes  # noqa: E402
 from exports import EXPORTERS, MIME as EXPORT_MIME  # noqa: E402
+from highlight import highlight_hotwords  # noqa: E402
 
 SPEAKER_STYLES = 6  # number of brand speaker tag styles (.gp-spk.c0 to .c5 in brand.css)
 
@@ -38,13 +39,13 @@ def status_box(kind: str, text: str) -> str:
     return f"<div class='gp-status {kind}'>{html.escape(text)}</div>"
 
 
-def segment_html(seg: dict, style_idx: int) -> str:
-    # Model output is escaped before it goes into HTML.
+def segment_html(seg: dict, style_idx: int, hotwords: list[str] | None = None) -> str:
+    # Model output is escaped before it goes into HTML (highlight_hotwords escapes it).
     return (
         "<div class='gp-seg'><div class='gp-seg-meta'>"
         f"<span class='gp-spk c{style_idx}'>{html.escape(seg['speaker'])}</span>"
         f"<span class='gp-ts'>{fmt_time(seg['start'])} – {fmt_time(seg['end'])}</span>"
-        f"</div><div class='gp-seg-text'>{html.escape(seg['text'])}</div></div>"
+        f"</div><div class='gp-seg-text'>{highlight_hotwords(seg['text'], hotwords)}</div></div>"
     )
 
 
@@ -68,33 +69,24 @@ st.markdown(
       <img src="{logo_data_uri('genai_protos_logo.png')}" alt="genai protos">
       <span class="gp-pill"><span class="dot"></span>Private by design</span>
     </div>
-    <div class="gp-eyebrow">Private audio intelligence</div>
-    <h1 class="gp-h1">Private Audio Transcription</h1>
+    <h1 class="gp-eyebrow">Private audio intelligence</h1>
     <p class="gp-lead">Long recordings turned into structured transcripts: who spoke, when, and what
     they said. Audio is processed on our own infrastructure and never sent to a public service.</p>
     """,
     unsafe_allow_html=True,
 )
 
-# ---- sidebar: connection -----------------------------------------------------
-with st.sidebar:
-    st.markdown("<div class='gp-h3'>Connection</div>"
-                "<div class='gp-sub'>Mock :8001 · vLLM :8000 · LiteLLM :4000</div>",
-                unsafe_allow_html=True)
-    base_url = st.text_input("Endpoint", os.getenv("TRANSCRIBE_BASE_URL", "http://localhost:8001/v1"))
-    api_key = st.text_input("API key", os.getenv("TRANSCRIBE_API_KEY", "sk-local-dev"), type="password")
-    model = st.text_input("Model", os.getenv("TRANSCRIBE_MODEL", "vibevoice-asr"))
-    try:
-        default_buffer = loop_buffer_setting()
-    except ValueError as e:  # bad TRANSCRIBE_LOOP_BUFFER: say so, keep the page usable
-        st.warning(str(e))
-        default_buffer = loop_buffer_setting(150)
-    loop_buffer = st.number_input(
-        "Loop-check buffer (characters)", min_value=0, max_value=2000, step=50,
-        value=default_buffer,
-        help="A segment is shown once the model has written this many characters after it, "
-             "so a repetition loop can be caught first. Lower shows segments sooner. "
-             "Microsoft's client uses 400.")
+# ---- connection: set by whoever runs the app, not shown to users --------------
+# TRANSCRIBE_BASE_URL (mock :8001, vLLM :8000, LiteLLM :4000), TRANSCRIBE_API_KEY,
+# TRANSCRIBE_MODEL and TRANSCRIBE_LOOP_BUFFER, from the environment or .env.
+base_url = os.getenv("TRANSCRIBE_BASE_URL", "http://localhost:8001/v1")
+api_key = os.getenv("TRANSCRIBE_API_KEY", "sk-local-dev")
+model = os.getenv("TRANSCRIBE_MODEL", "vibevoice-asr")
+try:
+    loop_buffer = loop_buffer_setting()
+except ValueError as e:  # bad TRANSCRIBE_LOOP_BUFFER: say so, keep the page usable
+    st.warning(str(e))
+    loop_buffer = loop_buffer_setting(150)
 
 # ---- main: input (left) and transcript (right) --------------------------------
 left, right = st.columns([5, 7], gap="large")
@@ -139,10 +131,10 @@ with right:
 
         try:
             for seg in transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
-                                        on_recover=on_recover, loop_buffer=int(loop_buffer)):
+                                        on_recover=on_recover, loop_buffer=loop_buffer):
                 segments.append(seg)
                 idx = styles.setdefault(seg["speaker"], len(styles) % SPEAKER_STYLES)
-                box.markdown(segment_html(seg, idx), unsafe_allow_html=True)
+                box.markdown(segment_html(seg, idx, hotwords), unsafe_allow_html=True)
             elapsed = time.time() - t0
             status.markdown(status_box("success", f"Done: {len(segments)} segments, {len(styles)} speakers."),
                             unsafe_allow_html=True)

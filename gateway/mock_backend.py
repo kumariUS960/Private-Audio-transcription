@@ -43,7 +43,9 @@ SCRIPT = [
 
 
 def fake_segments(hotwords: list[str], duration: float | None) -> list[dict]:
-    hw = (hotwords + ["the new platform", "pipeline"])[:2]
+    # each slot has its own fallback, so one hotword never gives "the the new platform"
+    hw = [hotwords[0] if len(hotwords) > 0 else "the new platform",
+          hotwords[1] if len(hotwords) > 1 else "pipeline"]
     segs, t = [], 0.0
     for speaker, text in SCRIPT:
         text = text.format(hw0=hw[0], hw1=hw[1])
