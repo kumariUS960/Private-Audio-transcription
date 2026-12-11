@@ -5,7 +5,7 @@
 [theme]
 base = "light"
 primaryColor = "#1F5BF0"              # Primary Blue: buttons, links, focus
-backgroundColor = "#F7FAFF"           # Page Background
+backgroundColor = "#FFFFFF"           # Page Background (plain white)
 secondaryBackgroundColor = "#FFFFFF"  # White (Card): sidebar, panels
 textColor = "#2B2828"                 # Charcoal
 linkColor = "#1F5BF0"

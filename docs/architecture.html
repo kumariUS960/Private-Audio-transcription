@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Audio Transcription - Architecture</title>
+<style>
+  @page { size: A4 landscape; margin: 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2828; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  p.sub { font-size: 13px; color: #5F5E5A; margin: 0 0 18px; }
+  svg { width: 100%; height: auto; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; }
+  .n { font-size: 13px; fill: #5F5E5A; }
+  .foot { font-size: 11px; color: #888780; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1>Private Audio Transcription: architecture</h1>
+  <p class="sub">Simple view. Audio is transcribed with speaker labels and timestamps, fully on our own infrastructure.</p>
+  <svg viewBox="0 0 680 230" role="img" aria-label="Simple architecture">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="40" y="40" width="130" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text class="t" x="105" y="62" text-anchor="middle" fill="#444441">User</text>
+    <text class="s" x="105" y="82" text-anchor="middle" fill="#5F5E5A">Uploads audio</text>
+    <rect x="196" y="40" width="130" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text class="t" x="261" y="62" text-anchor="middle" fill="#444441">Our app</text>
+    <text class="s" x="261" y="82" text-anchor="middle" fill="#5F5E5A">Adds hotwords</text>
+    <rect x="352" y="40" width="130" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+    <text class="t" x="417" y="62" text-anchor="middle" fill="#085041">Gateway</text>
+    <text class="s" x="417" y="82" text-anchor="middle" fill="#0F6E56">Keys, limits</text>
+    <rect x="508" y="40" width="132" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+    <text class="t" x="574" y="62" text-anchor="middle" fill="#3C3489">AI model</text>
+    <text class="s" x="574" y="82" text-anchor="middle" fill="#534AB7">Our own GPU</text>
+    <line x1="172" y1="68" x2="192" y2="68" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a1)"/>
+    <line x1="328" y1="68" x2="348" y2="68" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a1)"/>
+    <line x1="484" y1="68" x2="504" y2="68" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a1)"/>
+    <path d="M574 98 L574 140 L105 140 L105 100" fill="none" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a1)"/>
+    <text class="n" x="340" y="162" text-anchor="middle">Transcript streams back: speaker, time, text</text>
+    <text class="n" x="340" y="196" text-anchor="middle">Everything runs on our own machines, so audio never leaves.</text>
+  </svg>
+  <p class="foot">GenAI Protos R&amp;D PoC. App: Streamlit. Gateway: LiteLLM. Model: VibeVoice-ASR on vLLM.</p>
+</div>
+
+<div class="page">
+  <h1>Private Audio Transcription: detailed architecture</h1>
+  <p class="sub">Components inside each part. Dashed boxes are not running yet.</p>
+  <svg viewBox="0 0 680 370" role="img" aria-label="Detailed architecture">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="20" y="30" width="190" height="270" rx="16" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text class="t" x="115" y="58" text-anchor="middle" fill="#444441">Our app</text>
+    <rect x="240" y="30" width="170" height="270" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+    <text class="t" x="325" y="58" text-anchor="middle" fill="#085041">Gateway</text>
+    <rect x="440" y="30" width="200" height="270" rx="16" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+    <text class="t" x="540" y="58" text-anchor="middle" fill="#3C3489">Private GPU server</text>
+
+    <rect x="38" y="76" width="154" height="56" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.8"/>
+    <text class="t" x="115" y="98" text-anchor="middle" fill="#2B2828">Streamlit app</text>
+    <text class="s" x="115" y="118" text-anchor="middle" fill="#5F5E5A">Upload, hotwords</text>
+    <rect x="38" y="148" width="154" height="56" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.8"/>
+    <text class="t" x="115" y="170" text-anchor="middle" fill="#2B2828">Python client</text>
+    <text class="s" x="115" y="190" text-anchor="middle" fill="#5F5E5A">Prompt, stream parser</text>
+    <rect x="38" y="220" width="154" height="56" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.8"/>
+    <text class="t" x="115" y="242" text-anchor="middle" fill="#2B2828">Exports</text>
+    <text class="s" x="115" y="262" text-anchor="middle" fill="#5F5E5A">JSON, SRT, VTT, TXT</text>
+
+    <rect x="256" y="76" width="138" height="56" rx="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+    <text class="t" x="325" y="98" text-anchor="middle" fill="#085041">LiteLLM</text>
+    <text class="s" x="325" y="118" text-anchor="middle" fill="#0F6E56">API keys, routing</text>
+    <rect x="256" y="148" width="138" height="56" rx="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+    <text class="t" x="325" y="170" text-anchor="middle" fill="#085041">Rate limiter</text>
+    <text class="s" x="325" y="190" text-anchor="middle" fill="#0F6E56">30 RPM, 30k TPM</text>
+    <rect x="256" y="220" width="138" height="56" rx="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="4 3"/>
+    <text class="t" x="325" y="242" text-anchor="middle" fill="#085041">Postgres</text>
+    <text class="s" x="325" y="262" text-anchor="middle" fill="#0F6E56">Per-user keys</text>
+
+    <rect x="456" y="76" width="168" height="56" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+    <text class="t" x="540" y="98" text-anchor="middle" fill="#3C3489">vLLM server</text>
+    <text class="s" x="540" y="118" text-anchor="middle" fill="#534AB7">OpenAI-style API, :8000</text>
+    <rect x="456" y="148" width="168" height="56" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+    <text class="t" x="540" y="170" text-anchor="middle" fill="#3C3489">VibeVoice-ASR 7B</text>
+    <text class="s" x="540" y="190" text-anchor="middle" fill="#534AB7">Who, when, what</text>
+    <rect x="456" y="220" width="168" height="56" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="4 3"/>
+    <text class="t" x="540" y="242" text-anchor="middle" fill="#3C3489">Mock model, today</text>
+    <text class="s" x="540" y="262" text-anchor="middle" fill="#534AB7">Stand-in, :8001</text>
+
+    <line x1="212" y1="98" x2="236" y2="98" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+    <line x1="236" y1="120" x2="214" y2="120" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+    <line x1="412" y1="98" x2="436" y2="98" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+    <line x1="436" y1="120" x2="414" y2="120" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+    <text class="n" x="340" y="328" text-anchor="middle">Top arrows: audio + hotwords go in. Bottom arrows: segments stream back.</text>
+    <text class="n" x="340" y="350" text-anchor="middle">Audio never leaves our infrastructure.</text>
+  </svg>
+  <p class="foot">Swap to the real model: change api_base in gateway/litellm_config.yaml from port 8001 (mock) to 8000 (vLLM).</p>
+</div>
+
+</body>
+</html>
