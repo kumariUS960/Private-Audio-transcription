@@ -1,0 +1,138 @@
+"""Text model calls through the LiteLLM gateway, with structured output and retries.
+
+Every request asks for JSON matching a schema (`response_format` json_schema, which vLLM
+enforces with guided decoding). Each answer is parsed and validated; a bad answer is retried
+up to llm.max_attempts times in all, raising the temperature by llm.temperature_step each
+time (0.0, 0.1, 0.2, ...). After that the call fails and the stage marks it failed.
+
+HTTP 429 from the gateway's rate limiter is not a bad answer: the client waits for
+Retry-After and tries again without using up an attempt (at most llm.max_rate_waits waits).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Callable
+
+from dotenv import load_dotenv
+from jsonschema import Draft202012Validator
+
+from .config import Config
+
+log = logging.getLogger("call_analytics")
+
+
+class LLMError(RuntimeError):
+    """The model did not give a valid answer within the allowed attempts."""
+
+
+@dataclass
+class LLMResult:
+    data: dict
+    attempts: int
+    temperature: float
+    errors: list[str] = field(default_factory=list)     # problems with earlier attempts
+    rate_waits: int = 0
+
+
+def parse_json(text: str) -> dict:
+    """The JSON object in a reply; tolerates a ```json fence around it."""
+    text = text.strip()
+    fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.S)
+    if fence:
+        text = fence.group(1)
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    return data
+
+
+def _retry_after(err: Exception, default: float = 5.0) -> float:
+    resp = getattr(err, "response", None)
+    try:
+        return float(resp.headers.get("retry-after", default)) if resp is not None else default
+    except (TypeError, ValueError):
+        return default
+
+
+def batch_key(cfg: Config) -> str:
+    """The dedicated batch key (plan decision 2). No fallback: a demo key would share the demo's
+    limits, so it is refused; the master key works but only with a warning (local runs)."""
+    key_env = cfg.get("gateway.api_key_env", "CALL_ANALYTICS_API_KEY")
+    key = os.getenv(key_env)
+    if not key:
+        raise LLMError(f"Set {key_env} to the batch key: python gateway/create_key.py --alias "
+                       "call-analytics-batch (needs the gateway database, see README)")
+    if key == os.getenv("TRANSCRIBE_API_KEY"):
+        raise LLMError(f"{key_env} is the demo key (TRANSCRIBE_API_KEY). Use the call-analytics-batch key.")
+    if key == os.getenv("LITELLM_MASTER_KEY"):
+        log.warning("%s is the gateway master key: it shares the default limits. Fine for a local "
+                    "test; use the call-analytics-batch key for real batches.", key_env)
+    return key
+
+
+class LLMClient:
+    def __init__(self, cfg: Config, client=None, sleep: Callable[[float], None] = time.sleep) -> None:
+        self.model = cfg.require("llm.model")
+        self.max_attempts = int(cfg.get("llm.max_attempts", 5))
+        self.temperature = float(cfg.get("llm.temperature", 0.0))
+        self.step = float(cfg.get("llm.temperature_step", 0.1))
+        self.max_tokens = int(cfg.get("llm.max_tokens", 4096))
+        self.max_rate_waits = int(cfg.get("llm.max_rate_waits", 10))
+        self.sleep = sleep
+        if client is None:
+            from openai import OpenAI
+            load_dotenv()
+            api_key = batch_key(cfg)
+            client = OpenAI(base_url=cfg.require("gateway.base_url"), api_key=api_key,
+                            timeout=float(cfg.get("llm.timeout_s", 300)), max_retries=0)
+        self.client = client
+
+    def complete_json(self, messages: list[dict], schema: dict, name: str,
+                      check: Callable[[dict], list[str]] | None = None) -> LLMResult:
+        """Ask for JSON matching schema; check(data) may add errors that also trigger a retry."""
+        from openai import RateLimitError
+
+        validator = Draft202012Validator(schema)
+        errors: list[str] = []
+        waits = 0
+        attempt = 0
+        while attempt < self.max_attempts:
+            temperature = round(self.temperature + self.step * attempt, 2)
+            try:
+                resp = self.client.chat.completions.create(
+                    model=self.model, messages=messages, temperature=temperature, max_tokens=self.max_tokens,
+                    response_format={"type": "json_schema",
+                                     "json_schema": {"name": name, "schema": schema, "strict": True}})
+            except RateLimitError as e:
+                waits += 1
+                if waits > self.max_rate_waits:
+                    raise LLMError(f"rate limited {waits} times in a row; giving up for now") from e
+                wait = _retry_after(e)
+                log.info("Gateway rate limit; waiting %.0f s", wait)
+                self.sleep(wait)
+                continue                                   # not counted as an attempt
+            attempt += 1
+            choices = getattr(resp, "choices", None)
+            if not choices:                # e.g. LiteLLM passes a backend 4xx on as a 200 "null"
+                errors.append(f"attempt {attempt} (temperature {temperature}): empty reply from the gateway")
+                continue
+            text = choices[0].message.content or ""
+            try:
+                data = parse_json(text)
+            except ValueError as e:
+                errors.append(f"attempt {attempt} (temperature {temperature}): not JSON: {e}")
+                continue
+            problems = [f"{'/'.join(map(str, err.absolute_path)) or '(root)'}: {err.message}"
+                        for err in validator.iter_errors(data)]
+            if not problems and check:
+                problems = check(data)
+            if problems:
+                errors.append(f"attempt {attempt} (temperature {temperature}): " + "; ".join(problems[:5]))
+                continue
+            return LLMResult(data, attempt, temperature, errors, waits)
+        raise LLMError(f"no valid answer after {self.max_attempts} attempts: " + " | ".join(errors[-3:]))

@@ -1,0 +1,37 @@
+import json
+
+from call_analytics.analysis_eval import evaluate_analysis, mood_matches
+
+LEVELS = ["Critical", "High", "Medium", "Low"]
+
+
+def write(folder, call_id, outcome, severities, scores):
+    point = lambda s: {"score": s, "evidence": "x"}
+    folder.mkdir(exist_ok=True)
+    (folder / f"{call_id}.json").write_text(json.dumps({
+        "call_id": call_id,
+        "problems": [{"description": "d", "severity": s, "evidence": {"quote": "q", "start": 0}} for s in severities],
+        "resolution": {"steps": [], "outcome": outcome, "confirmed_with_customer": True},
+        "sentiment": dict(zip(("start", "middle", "end"), map(point, scores))),
+        "meta": {"quotes_found": 3, "quotes_total": 4, "flags": ["x"]},
+    }))
+
+
+def test_scores_against_expected_labels(tmp_path):
+    out = tmp_path / "analysis"
+    # syn_001 expects resolved_on_call, Medium, calm; syn_002 escalated, Critical, angry
+    write(out, "syn_001", "resolved_on_call", ["Low", "Medium"], [0, 1, 1])
+    write(out, "syn_002", "unresolved", ["High"], [-2, -1, 0])
+    rep = evaluate_analysis(out, LEVELS)
+    assert [r["call_id"] for r in rep.rows] == ["syn_001", "syn_002"]
+    assert rep.accuracy("outcome") == 0.5 and rep.accuracy("severity") == 0.5 and rep.accuracy("mood") == 1.0
+    assert rep.rows[0]["severity"]["got"] == "Medium"                  # the most severe problem counts
+    assert len(rep.missing) == 10 and (rep.quotes_found, rep.quotes_total, rep.flagged) == (6, 8, 2)
+    text = rep.markdown()
+    assert "| outcome | 1 / 2 | 50% |" in text and "**escalated / unresolved**" in text
+
+
+def test_mood_mapping():
+    assert mood_matches("angry", -2) and not mood_matches("angry", -1)
+    assert mood_matches("anxious", -1) and mood_matches("frustrated", -1)
+    assert mood_matches("calm", 0) and mood_matches("positive", 2) and not mood_matches("positive", 0)

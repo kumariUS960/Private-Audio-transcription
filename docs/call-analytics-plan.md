@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3 done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3 done and committed. M4 done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -156,6 +156,10 @@ Add:
   (`call-analytics-batch`: higher rpm/tpm); keys without an entry behave exactly as today.
   `gateway/create_key.py` gets `--models` so one key covers ASR and LLM. `.env.example` gets
   `CALL_ANALYTICS_API_KEY`.
+  Built early, with M4 (2026-12-16), since M4 is the first stage that calls the gateway. Checked against the real
+  gateway with Postgres: the alias limit applies instead of the key's own, a demo key keeps its 30/30k and cannot
+  call `call-analytics-llm`. `call_analytics` reads only `CALL_ANALYTICS_API_KEY`, refuses the demo key and warns
+  when it is the master key.
 - `fixtures/audio/make_stereo.py`: builds a short synthetic stereo WAV (tones and silence) for tests; no real audio
 - Tests: `test_audio.py`, `test_transcribe_calls.py` (ASR mocked, both modes, both hold methods)
 Change: `gateway/mock_backend.py`: opt-in `MOCK_TAGS=1` that adds a `[Music]` segment. Off by default.
@@ -189,6 +193,17 @@ Add:
 - Tests: `test_llm.py` (retry ladder, failure after 5), `test_analyse.py` (quote checks, file output), `test_mock_llm.py`
 Change: `gateway/litellm_config.yaml` (add the `call-analytics-llm` model pointing at port 8002), `run_ui.command`
 (also start the mock LLM).
+- Built: `prompts.py` puts the field definitions, outcome definitions and the severity rubric from
+  `config/severity.yaml` (word for word, with its version) into the prompt, then the redacted transcript as
+  `[start] ROLE: text` lines. `analyse.py` refuses any transcript without a redaction label, and checks every quote
+  (problems, steps, sentiment) against the redacted text: `exact`, `normalised` (case, spacing, punctuation, curly
+  quotes), `wrong_speaker` (a sentiment quote from an agent line) or `not_found`, plus the claimed start time within
+  2 s. Each failure becomes a flag, as does a call reason outside 15 to 20 words. `llm.py` treats an empty gateway
+  reply as a failed attempt; HTTP 429 waits for Retry-After without using an attempt. `analyse --reanalyse` requeues
+  analysed calls (`Manifest.requeue`). `analysis-report` (`analysis_eval.py`) scores outcome, worst severity and
+  mood (lowest customer score: -2 angry, -1 frustrated or anxious, 0 calm, +1/+2 positive) against
+  `fixtures/dialogues.yaml`; only this command reads the expected labels. The mock LLM reads no files.
+  `run_ui.command` is not changed yet (deferred to M7, when the dashboard needs it).
 
 ### M5: Scenarios and severity
 Add:
@@ -229,4 +244,12 @@ the existing demo is unchanged. Small additions to `brand.css` for cards and the
 
 ## 6. Questions for you
 
-Answered in section 0.
+Plan questions: answered in section 0.
+
+Open questions (need an answer from the business before real calls are processed):
+1. **City names (compliance).** Is a city or place name on its own ("stuck at the Leeds depot") personal data?
+   Today it is kept (`redaction.redact_place_names: false`), because delivery and fault analysis needs it and
+   a city alone rarely identifies a person. Towns inside a full street address are always removed. Compliance to
+   confirm; switching to `true` removes every place name Presidio finds.
+2. **Severity rubric.** `config/severity.yaml` is the brief's placeholder (`version: v1-placeholder`).
+3. **Product names.** `redaction.keep_terms` is a placeholder list; it needs the real plan and product catalogue.

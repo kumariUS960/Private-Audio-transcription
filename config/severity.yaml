@@ -1,0 +1,14 @@
+# Severity rubric for problems found in a call. PLACEHOLDER from the brief: the business edits
+# this file. Levels are listed from most to least severe; the names become the only values the
+# model may return, and the descriptions are put into the analysis prompt word for word.
+# Change `version` whenever you edit the rubric, so analyses can be traced to it.
+version: v1-placeholder
+levels:
+  - name: Critical
+    description: Money lost, legal or regulatory exposure, or the customer threatens to leave or escalate.
+  - name: High
+    description: Service unusable, or repeat contact for the same issue.
+  - name: Medium
+    description: Service degraded but a workaround exists.
+  - name: Low
+    description: Information request, no fault.

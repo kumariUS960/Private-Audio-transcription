@@ -1,0 +1,12 @@
+# Rate limits per key alias, applied by gateway/rate_limit.py. They take priority over the key's own
+# rpm_limit / tpm_limit. Keys whose alias is not listed here (the demo keys, the master key) keep their
+# own limits or the defaults (30 requests and 30k tokens per minute): nothing changes for them.
+#
+# Create a listed key with its limits and models:  python gateway/create_key.py --alias call-analytics-batch
+#
+# call-analytics-batch: the ONE key every call_analytics job uses (ASR and LLM), plan decision 2.
+# The numbers are placeholders until throughput is measured on the GPU (plan section 0).
+call-analytics-batch:
+  rpm: 300
+  tpm: 2000000
+  models: [vibevoice-asr, call-analytics-llm]

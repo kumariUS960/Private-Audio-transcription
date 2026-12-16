@@ -114,9 +114,26 @@ python -m call_analytics ingest --source ./data/incoming   # register recordings
 python -m call_analytics status                            # how many at each stage
 python -m call_analytics ingest --from-fixtures            # 12 synthetic calls, no audio or GPU needed
 python -m call_analytics redact                            # remove personal details (Presidio)
-python -m call_analytics redaction-report                  # recall on the planted fixture details
-python3 -m pytest call_analytics/tests
+python -m call_analytics redaction-report                  # recall on planted details, and what must be kept
+python -m call_analytics analyse                           # per-call LLM analysis through the gateway
+python -m call_analytics analyse --reanalyse               # again, e.g. after a prompt or rubric change
+python -m call_analytics analysis-report                   # compare with the fixtures' expected labels
+python -m pytest call_analytics/tests
 ```
+
+`analyse` calls model `call-analytics-llm` on the gateway (`http://localhost:4000/v1`) with the key in
+`CALL_ANALYTICS_API_KEY`: the dedicated batch key, never the demo key. Its limits and models are in
+`gateway/key_limits.yaml`. Create it once (gateway running with `DATABASE_URL`, see docs/runbook.md):
+
+```bash
+python gateway/create_key.py --alias call-analytics-batch
+```
+
+and put the printed `sk-...` in `.env` as `CALL_ANALYTICS_API_KEY`. For a quick local test without the database
+you may set it to the master key; call_analytics then warns that it shares the default limits.
+Without a GPU, run the mock text model
+(`python gateway/mock_llm.py`, port 8002) and the gateway; the mock's answers are valid but not accurate,
+so `analysis-report` scores against it mean nothing. Severity levels: `config/severity.yaml`.
 
 ## Real model (GPU machine)
 

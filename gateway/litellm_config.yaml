@@ -15,6 +15,16 @@ model_list:
       api_key: "not-needed"
       timeout: 3600                        # long audio
 
+  # Call analytics text model (M4). Only call_analytics uses this alias; the demo never calls it.
+  # Mock: python gateway/mock_llm.py (port 8002). Real: a local vLLM text model with
+  # structured output, e.g. api_base http://<gpu-host>:8003/v1 and its served model name.
+  - model_name: call-analytics-llm
+    litellm_params:
+      model: openai/mock-llm
+      api_base: http://localhost:8002/v1
+      api_key: "not-needed"
+      timeout: 300
+
 # Rate limits (30 requests/min, 30k tokens/min per key) are enforced by our own hook,
 # gateway/rate_limit.py, registered under litellm_settings.callbacks below. LiteLLM's
 # built-in limiter did not hold the limit in tests (docs/runbook.md, 2026-12-02).

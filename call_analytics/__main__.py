@@ -2,6 +2,8 @@
 
     python -m call_analytics ingest --source ./data/incoming
     python -m call_analytics redact
+    python -m call_analytics analyse [--reanalyse]
+    python -m call_analytics analysis-report
     python -m call_analytics status
 
 Every command reads config/call_analytics.yaml (or --config) and is safe to rerun.
@@ -52,6 +54,32 @@ def cmd_redaction_report(args, cfg) -> int:
     print(report.markdown())
     print("\n## Over-redaction: details the analysis needs, kept\n")
     print(keep.markdown())
+    return 0
+
+
+def cmd_analyse(args, cfg) -> int:
+    from .analyse import run_analysis
+    from .llm import LLMError
+    try:
+        with Manifest(cfg.path("manifest_db")) as m:
+            summary = run_analysis(cfg, m, limit=args.limit, reanalyse=args.reanalyse)
+    except LLMError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 2
+    print(f"Analyse: {summary.line()}")
+    return 1 if summary.failed else 0
+
+
+def cmd_analysis_report(args, cfg) -> int:
+    from .analyse import load_rubric
+    from .analysis_eval import evaluate_analysis
+    folder = args.analysis_dir or cfg.path("analysis")
+    levels = [lvl["name"] for lvl in load_rubric(cfg)["levels"]]
+    report = evaluate_analysis(folder, levels)
+    print(f"Analysis compared with the expected labels of the synthetic calls ({folder})\n")
+    print(report.markdown())
+    if not report.rows:
+        print("\nNothing to score. Run: ingest --from-fixtures, redact, analyse")
     return 0
 
 
@@ -112,6 +140,18 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Check redaction against the details planted in the synthetic fixtures")
     pe.add_argument("--model", default=None, help="spaCy model (default redaction.nlp_model)")
     pe.set_defaults(func=cmd_redaction_report, quiet_channels=True)
+
+    pa = sub.add_parser("analyse", parents=[common],
+                        help="Analyse redacted calls with the LLM through the gateway")
+    pa.add_argument("--limit", type=int, default=None, help="Analyse at most N calls")
+    pa.add_argument("--reanalyse", action="store_true",
+                    help="Analyse already analysed calls again (for example after a prompt change)")
+    pa.set_defaults(func=cmd_analyse)
+
+    pv = sub.add_parser("analysis-report", parents=[common],
+                        help="Compare analyses with the expected labels of the synthetic calls")
+    pv.add_argument("--analysis-dir", type=Path, default=None, help="Folder of analysis files (default paths.analysis)")
+    pv.set_defaults(func=cmd_analysis_report, quiet_channels=True)
 
     ps = sub.add_parser("status", parents=[common], help="Show how many recordings are at each stage")
     ps.set_defaults(func=cmd_status, quiet_channels=True)

@@ -209,6 +209,15 @@ class Manifest:
         if cur.rowcount != 1:
             raise KeyError(file_id)
 
+    def requeue(self, stage: str) -> int:
+        """Send every row this stage finished back to it (for example, re-analyse after a prompt
+        change). Returns how many rows were requeued. Earlier stages are not repeated."""
+        need, done = _stage(stage)
+        with self._lock, self.conn:
+            cur = self.conn.execute(f"UPDATE manifest SET status=?, {done}_at=NULL, updated_at=? WHERE status=?",
+                                    (need, now(), done))
+        return cur.rowcount
+
     # ---- reading ------------------------------------------------------------
     def get(self, file_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM manifest WHERE file_id=?", (file_id,)).fetchone()
