@@ -1,0 +1,236 @@
+{
+  "call_id": "syn_005",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_005.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 265.01,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.65,
+      "end": 6.09,
+      "speaker": 0,
+      "text": "Good morning, customer care, Elena speaking. How can I help you?"
+    },
+    {
+      "start": 6.81,
+      "end": 17.7,
+      "speaker": 1,
+      "text": "Morning. I'm just calling to check on a refund. I returned a phone about ten days ago and I haven't seen the money yet."
+    },
+    {
+      "start": 18.36,
+      "end": 25.62,
+      "speaker": 0,
+      "text": "Let's have a look. Can I take your name and the order number for the return?"
+    },
+    {
+      "start": 26.88,
+      "end": 30.41,
+      "speaker": 1,
+      "text": "It's Raj Bhattacharya, and the order was ORD-772051."
+    },
+    {
+      "start": 31.3,
+      "end": 36.1,
+      "speaker": 0,
+      "text": "Thank you, Mr Bhattacharya. Can you confirm the address on the account?"
+    },
+    {
+      "start": 37.13,
+      "end": 47.03,
+      "speaker": 1,
+      "text": "I moved back to India last year, so it should be flat 4B, Lakeview Apartments, Koramangala, Bengaluru, PIN code 560034."
+    },
+    {
+      "start": 48.3,
+      "end": 55.8,
+      "speaker": 0,
+      "text": "That matches. And the phone number we have is +91 98765 43210, is that still right?"
+    },
+    {
+      "start": 56.43,
+      "end": 58.31,
+      "speaker": 1,
+      "text": "Yes, that's my mobile."
+    },
+    {
+      "start": 59.35,
+      "end": 64.1,
+      "speaker": 0,
+      "text": "Thank you. Just a moment while I look up the return."
+    },
+    {
+      "start": 72.1,
+      "end": 84.33,
+      "speaker": 0,
+      "text": "Okay, I can see the phone arrived back at our returns centre on the fifth. It was checked on the eighth and passed inspection, so the refund was approved."
+    },
+    {
+      "start": 85.5,
+      "end": 87.76,
+      "speaker": 1,
+      "text": "Okay, so where is it?"
+    },
+    {
+      "start": 88.6,
+      "end": 102.66,
+      "speaker": 0,
+      "text": "The refund of three hundred and nineteen pounds was sent to your card ending two two six eight yesterday, the fifteenth. Card refunds normally take three to five working days to show on your statement."
+    },
+    {
+      "start": 103.78,
+      "end": 109.9,
+      "speaker": 1,
+      "text": "Ah, so it's on its way. I thought it had got lost somewhere."
+    },
+    {
+      "start": 110.3,
+      "end": 130.81,
+      "speaker": 0,
+      "text": "No, it's been sent. It just takes a few days for the bank to process it. If you don't see it by next Wednesday, the twenty second, give us a call back and we can send you a payment reference your bank can trace."
+    },
+    {
+      "start": 132.12,
+      "end": 139.64,
+      "speaker": 1,
+      "text": "That's fine. Could you email me something to say it's been sent, just so I have it?"
+    },
+    {
+      "start": 140.73,
+      "end": 143.15,
+      "speaker": 0,
+      "text": "Of course. Is it still raj.b@example.com?"
+    },
+    {
+      "start": 143.91,
+      "end": 145.32,
+      "speaker": 1,
+      "text": "That's the one."
+    },
+    {
+      "start": 146.55,
+      "end": 158.21,
+      "speaker": 0,
+      "text": "I've sent a refund confirmation to that address now. It shows the amount, the date it was sent and the card it was sent to."
+    },
+    {
+      "start": 159.15,
+      "end": 161.03,
+      "speaker": 1,
+      "text": "Great, got it. Thanks."
+    },
+    {
+      "start": 161.96,
+      "end": 165.95,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 166.59,
+      "end": 172.76,
+      "speaker": 1,
+      "text": "Actually, while I've got you, will returning the phone change my monthly bill?"
+    },
+    {
+      "start": 173.28,
+      "end": 188.62,
+      "speaker": 0,
+      "text": "Good question. The phone was on a separate device plan, which has been closed, so the eighteen pounds a month for the device stops from this month. Your airtime plan stays the same at twelve pounds."
+    },
+    {
+      "start": 189.82,
+      "end": 192.05,
+      "speaker": 1,
+      "text": "Perfect, that's what I hoped."
+    },
+    {
+      "start": 193.13,
+      "end": 201.53,
+      "speaker": 1,
+      "text": "One more thing. I bought a screen protector for that phone separately, fifteen pounds. Is that refunded too?"
+    },
+    {
+      "start": 202.65,
+      "end": 205.25,
+      "speaker": 0,
+      "text": "Let me check that for you."
+    },
+    {
+      "start": 211.12,
+      "end": 223.33,
+      "speaker": 0,
+      "text": "The screen protector was a separate order, ORD-772066. Accessories can be returned within thirty days if they're unopened, but this one was fitted, so I'm afraid it isn't refundable."
+    },
+    {
+      "start": 224.55,
+      "end": 229.91,
+      "speaker": 1,
+      "text": "Ah, fair enough, I did put it on. It was worth asking."
+    },
+    {
+      "start": 230.42,
+      "end": 241.86,
+      "speaker": 0,
+      "text": "It was, and I'm sorry I can't do more on that one. I've made a note that you asked, in case it comes up again."
+    },
+    {
+      "start": 243.02,
+      "end": 244.02,
+      "speaker": 1,
+      "text": "No problem."
+    },
+    {
+      "start": 245.09,
+      "end": 255.96,
+      "speaker": 0,
+      "text": "So in short, the refund was sent yesterday, it should show by Wednesday, and your bill drops to twelve pounds a month. Anything else?"
+    },
+    {
+      "start": 257.07,
+      "end": 259.31,
+      "speaker": 1,
+      "text": "No, that's all. Thanks, Elena."
+    },
+    {
+      "start": 260.26,
+      "end": 263.51,
+      "speaker": 0,
+      "text": "Thank you for calling, have a nice day."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 149.33,
+    "customer_talk_s": 70.79
+  },
+  "redactions": {}
+}

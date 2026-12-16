@@ -1,0 +1,224 @@
+{
+  "call_id": "syn_011",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_011.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 248.52,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.23,
+      "end": 6.77,
+      "speaker": 0,
+      "text": "Good morning, customer care, Hannah speaking. How can I help?"
+    },
+    {
+      "start": 7.74,
+      "end": 15.23,
+      "speaker": 1,
+      "text": "Hi, I need to cancel my dad's broadband and phone. He's moved into a care home."
+    },
+    {
+      "start": 16.49,
+      "end": 24.42,
+      "speaker": 0,
+      "text": "I'm sorry to hear that, I'll do my best to help. Can I take your name first?"
+    },
+    {
+      "start": 25.76,
+      "end": 31.88,
+      "speaker": 1,
+      "text": "Yes, it's Claire Donnelly. The account is in my dad's name, Patrick Donnelly."
+    },
+    {
+      "start": 32.81,
+      "end": 36.91,
+      "speaker": 0,
+      "text": "Thank you, Claire. Do you have the account number?"
+    },
+    {
+      "start": 37.52,
+      "end": 40.32,
+      "speaker": 1,
+      "text": "It's on his last bill. 90416283."
+    },
+    {
+      "start": 40.8,
+      "end": 47.0,
+      "speaker": 0,
+      "text": "Thank you. I've found the account. Are you listed on it as an authorised person?"
+    },
+    {
+      "start": 48.2,
+      "end": 53.32,
+      "speaker": 1,
+      "text": "I don't think so. I didn't know I had to be."
+    },
+    {
+      "start": 54.62,
+      "end": 68.63,
+      "speaker": 0,
+      "text": "I can see there's no one else on the account. I'm sorry, but that means I can't cancel it with you on the line unless your dad gives permission, or you have power of attorney."
+    },
+    {
+      "start": 69.9,
+      "end": 78.56,
+      "speaker": 1,
+      "text": "He's got dementia, he can't really talk on the phone anymore. I've been paying his bills from his account."
+    },
+    {
+      "start": 79.57,
+      "end": 86.48,
+      "speaker": 0,
+      "text": "I understand, that must be really hard. Do you have a power of attorney document?"
+    },
+    {
+      "start": 86.92,
+      "end": 93.02,
+      "speaker": 1,
+      "text": "We've applied, but it hasn't come through yet. It can take months."
+    },
+    {
+      "start": 93.97,
+      "end": 119.46,
+      "speaker": 0,
+      "text": "In that case, there are two things we can do. If the power of attorney arrives, you can send it to us and we'll add you straight away. Or, if a doctor or the care home can write a letter confirming your dad's situation, our bereavement and care team can look at it case by case."
+    },
+    {
+      "start": 120.64,
+      "end": 130.65,
+      "speaker": 1,
+      "text": "So you can't just stop the bills now? He's not living there anymore. He's paying forty pounds a month for nothing."
+    },
+    {
+      "start": 131.67,
+      "end": 146.76,
+      "speaker": 0,
+      "text": "I can't cancel without the account holder or the right document, I'm afraid. What I can do is put a note on the account so the next person you speak to knows the background."
+    },
+    {
+      "start": 145.76,
+      "end": 148.73,
+      "speaker": 1,
+      "text": "That doesn't stop the bills though."
+    },
+    {
+      "start": 150.08,
+      "end": 152.74,
+      "speaker": 0,
+      "text": "You're right, it doesn't. I'm sorry."
+    },
+    {
+      "start": 153.83,
+      "end": 158.44,
+      "speaker": 1,
+      "text": "Is there an email address for this care team?"
+    },
+    {
+      "start": 159.53,
+      "end": 163.56,
+      "speaker": 0,
+      "text": "Yes, I'll send it to you now. What's your email?"
+    },
+    {
+      "start": 164.69,
+      "end": 165.69,
+      "speaker": 1,
+      "text": "claire.donnelly@example.com."
+    },
+    {
+      "start": 166.91,
+      "end": 176.93,
+      "speaker": 0,
+      "text": "I've sent it, with a list of what they need. If you call 07700 900588 and mention the note, they'll know who you are."
+    },
+    {
+      "start": 178.31,
+      "end": 185.91,
+      "speaker": 1,
+      "text": "Okay. I'll get a letter from the care home. It just feels like a lot of hoops."
+    },
+    {
+      "start": 186.88,
+      "end": 204.95,
+      "speaker": 0,
+      "text": "I know, and I'm sorry it's not simpler. One more thing that might help: you can return the router from his old house in the meantime. It won't stop the bill, but it means there's nothing to collect later."
+    },
+    {
+      "start": 205.78,
+      "end": 214.61,
+      "speaker": 1,
+      "text": "The house is being sold, so I need to clear it anyway. Is there a bag or something?"
+    },
+    {
+      "start": 215.41,
+      "end": 223.17,
+      "speaker": 0,
+      "text": "Yes, I can send a free returns bag. Can I take the address to send it to?"
+    },
+    {
+      "start": 224.25,
+      "end": 229.12,
+      "speaker": 1,
+      "text": "It's eight Rowan Court, Leeds, L S six, two P N."
+    },
+    {
+      "start": 229.57,
+      "end": 236.67,
+      "speaker": 0,
+      "text": "Thank you. The returns bag will arrive in about five working days, with a prepaid label."
+    },
+    {
+      "start": 237.63,
+      "end": 239.15,
+      "speaker": 1,
+      "text": "Okay, thank you."
+    },
+    {
+      "start": 239.7,
+      "end": 243.84,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 245.04,
+      "end": 247.02,
+      "speaker": 1,
+      "text": "No, thank you. Bye."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 138.05,
+    "customer_talk_s": 79.68
+  },
+  "redactions": {}
+}

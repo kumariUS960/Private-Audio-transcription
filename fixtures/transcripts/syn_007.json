@@ -1,0 +1,224 @@
+{
+  "call_id": "syn_007",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_007.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 256.47,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.85,
+      "end": 7.86,
+      "speaker": 0,
+      "text": "Thank you for calling, this is Sophie. How can I help you today?"
+    },
+    {
+      "start": 8.6,
+      "end": 12.41,
+      "speaker": 1,
+      "text": "Hi. I want to cancel my contract, please."
+    },
+    {
+      "start": 12.92,
+      "end": 18.24,
+      "speaker": 0,
+      "text": "I can help with that. Can I take your name and account number?"
+    },
+    {
+      "start": 18.81,
+      "end": 20.61,
+      "speaker": 1,
+      "text": "Gareth Pryce, account 22874610."
+    },
+    {
+      "start": 21.19,
+      "end": 28.47,
+      "speaker": 0,
+      "text": "Thank you, Mr Pryce. And to confirm it's you, what's the first line of your address?"
+    },
+    {
+      "start": 29.71,
+      "end": 31.1,
+      "speaker": 1,
+      "text": "Nine Mill Lane."
+    },
+    {
+      "start": 32.12,
+      "end": 37.26,
+      "speaker": 0,
+      "text": "Thank you. Can I ask what's made you decide to cancel?"
+    },
+    {
+      "start": 38.42,
+      "end": 52.79,
+      "speaker": 1,
+      "text": "Honestly, it's the price. My bill has gone up twice this year and I've seen a deal elsewhere for half what I'm paying. I'm just fed up with it."
+    },
+    {
+      "start": 53.53,
+      "end": 62.58,
+      "speaker": 0,
+      "text": "I understand, and thank you for being straight with me. Let me look at your bill so I can see what's changed."
+    },
+    {
+      "start": 69.9,
+      "end": 81.45,
+      "speaker": 0,
+      "text": "I can see you started at thirty pounds and you're now paying forty one. Your introductory discount ended in April, and then the yearly price rise came in."
+    },
+    {
+      "start": 82.76,
+      "end": 87.1,
+      "speaker": 1,
+      "text": "Yes, and nobody told me about the discount ending."
+    },
+    {
+      "start": 88.41,
+      "end": 102.42,
+      "speaker": 0,
+      "text": "It should have been in a letter, but I'm sorry it wasn't clearer. I don't want you to leave over the price, so let me see what I can offer."
+    },
+    {
+      "start": 102.94,
+      "end": 107.86,
+      "speaker": 1,
+      "text": "I've pretty much made up my mind, to be honest."
+    },
+    {
+      "start": 108.72,
+      "end": 123.66,
+      "speaker": 0,
+      "text": "That's fair. I'll just tell you the options and you can decide. I can move you to our loyalty rate of twenty seven pounds a month, same speed, fixed for twelve months."
+    },
+    {
+      "start": 124.98,
+      "end": 128.95,
+      "speaker": 1,
+      "text": "Twenty seven? That's less than I started on."
+    },
+    {
+      "start": 129.97,
+      "end": 142.35,
+      "speaker": 0,
+      "text": "It is. And if you'd like, I can also remove the landline, which you've not used in the last year. That's included either way, so it won't change the price."
+    },
+    {
+      "start": 143.25,
+      "end": 152.74,
+      "speaker": 1,
+      "text": "What was the other deal, twenty five? For two pounds a month I'm not sure it's worth the hassle of switching."
+    },
+    {
+      "start": 154.04,
+      "end": 164.33,
+      "speaker": 0,
+      "text": "That's up to you, of course. If you still want to cancel, I can do that today, and I'll explain the notice period."
+    },
+    {
+      "start": 165.4,
+      "end": 171.27,
+      "speaker": 1,
+      "text": "No, go on, I'll take the twenty seven. Is it definitely fixed?"
+    },
+    {
+      "start": 171.84,
+      "end": 180.22,
+      "speaker": 0,
+      "text": "Definitely fixed for twelve months, and I'll put it in writing. There's no exit fee and no new equipment."
+    },
+    {
+      "start": 181.15,
+      "end": 183.09,
+      "speaker": 1,
+      "text": "Okay, let's do it."
+    },
+    {
+      "start": 183.68,
+      "end": 197.11,
+      "speaker": 0,
+      "text": "Great. Just so you know, the loyalty rate starts a new twelve month minimum term. If you leave before then, there'd be an exit fee for the remaining months. Is that okay?"
+    },
+    {
+      "start": 198.2,
+      "end": 203.93,
+      "speaker": 1,
+      "text": "Yes, that's fine, I'm not planning to go anywhere at that price."
+    },
+    {
+      "start": 204.48,
+      "end": 214.27,
+      "speaker": 0,
+      "text": "Lovely. That's set up. Your next bill will be twenty seven pounds, and you'll get an email to confirm it in the next hour."
+    },
+    {
+      "start": 213.24,
+      "end": 216.64,
+      "speaker": 1,
+      "text": "And I won't get another price rise?"
+    },
+    {
+      "start": 217.86,
+      "end": 227.6,
+      "speaker": 0,
+      "text": "Not during the twelve months. A month before it ends, we'll write to you so you're not caught out like last time."
+    },
+    {
+      "start": 228.88,
+      "end": 232.74,
+      "speaker": 1,
+      "text": "Good. Thanks, Sophie, I appreciate you sorting that."
+    },
+    {
+      "start": 233.58,
+      "end": 246.73,
+      "speaker": 0,
+      "text": "You're welcome. So to sum up, the cancellation is not going ahead, you're on twenty seven pounds fixed for twelve months, and the confirmation is coming by email. Anything else today?"
+    },
+    {
+      "start": 247.63,
+      "end": 249.07,
+      "speaker": 1,
+      "text": "No, that's all."
+    },
+    {
+      "start": 250.04,
+      "end": 254.97,
+      "speaker": 0,
+      "text": "Thanks for staying with us, Mr Pryce. Have a good evening."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 155.39,
+    "customer_talk_s": 66.33
+  },
+  "redactions": {}
+}

@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 
 ## 0. Review decisions (2026-12-16)
@@ -136,6 +136,10 @@ Add:
   account numbers (some spoken as words) so redaction has something to find.
 - `--from-fixtures` flag: registers fixtures in the manifest as already transcribed so later stages run on them
 - `call_analytics/tests/test_fixtures.py` (every fixture validates, ids unique, all synthetic)
+- Built: dialogues are hand-written in `fixtures/dialogues.yaml` (with the expected scenario, outcome and
+  severity per call, kept out of the transcripts); `python3 fixtures/build_fixtures.py` adds timing and stats
+  and writes the JSON. Shared code: `call_analytics/stats.py` (talk and hold time), `call_analytics/schemas/`
+  (schema plus consistency checks). Both are reused in M2b.
 
 ### M2b: Stereo transcription
 Add:

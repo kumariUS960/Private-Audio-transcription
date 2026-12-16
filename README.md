@@ -88,6 +88,7 @@ Settings: `config/call_analytics.yaml`. Data goes to `data/` (git-ignored).
 ```bash
 python -m call_analytics ingest --source ./data/incoming   # register recordings (safe to rerun)
 python -m call_analytics status                            # how many at each stage
+python -m call_analytics ingest --from-fixtures            # 12 synthetic calls, no audio or GPU needed
 python3 -m pytest call_analytics/tests
 ```
 

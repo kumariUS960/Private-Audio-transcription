@@ -1,0 +1,224 @@
+{
+  "call_id": "syn_003",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_003.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 266.78,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.76,
+      "end": 7.03,
+      "speaker": 0,
+      "text": "Good afternoon, customer care, this is Aisha speaking. How can I help?"
+    },
+    {
+      "start": 7.71,
+      "end": 16.84,
+      "speaker": 1,
+      "text": "Hi, I'm calling about a router I ordered. It was meant to arrive on Tuesday and it still hasn't come."
+    },
+    {
+      "start": 17.67,
+      "end": 22.82,
+      "speaker": 0,
+      "text": "I'm sorry about that. Do you have the order number to hand?"
+    },
+    {
+      "start": 24.15,
+      "end": 25.6,
+      "speaker": 1,
+      "text": "Yes, it's ORD-583214."
+    },
+    {
+      "start": 26.52,
+      "end": 33.53,
+      "speaker": 0,
+      "text": "Thank you. And can I take your name and the phone number on the order?"
+    },
+    {
+      "start": 34.7,
+      "end": 38.37,
+      "speaker": 1,
+      "text": "Tom Castellano, and the number is 07700 900256."
+    },
+    {
+      "start": 39.3,
+      "end": 45.14,
+      "speaker": 0,
+      "text": "Thanks, Mr Castellano. Bear with me, I'm just looking at the courier tracking."
+    },
+    {
+      "start": 63.62,
+      "end": 75.63,
+      "speaker": 0,
+      "text": "Sorry for the wait. The tracking shows it left our warehouse on Monday and reached the courier's local depot on Tuesday morning, but there's been no update since then."
+    },
+    {
+      "start": 76.36,
+      "end": 78.69,
+      "speaker": 1,
+      "text": "So it's just sitting there?"
+    },
+    {
+      "start": 79.56,
+      "end": 92.93,
+      "speaker": 0,
+      "text": "It looks that way. Sometimes a parcel misses a scan and it's actually on the van, but after two days with no update I'd rather check with the courier directly."
+    },
+    {
+      "start": 93.46,
+      "end": 105.9,
+      "speaker": 1,
+      "text": "The thing is, my broadband switches over on Friday. If I don't have the new router I'll have no internet, and I work from home."
+    },
+    {
+      "start": 106.72,
+      "end": 113.38,
+      "speaker": 0,
+      "text": "That's important, thank you for telling me. Let me look at what we can do."
+    },
+    {
+      "start": 128.55,
+      "end": 140.61,
+      "speaker": 0,
+      "text": "I've opened a query with the courier. They usually answer within a few hours. I'm not able to get through to the depot myself on this line, unfortunately."
+    },
+    {
+      "start": 141.45,
+      "end": 144.33,
+      "speaker": 1,
+      "text": "Can't you just send another one?"
+    },
+    {
+      "start": 144.88,
+      "end": 160.3,
+      "speaker": 0,
+      "text": "I can't send a second one while the first one is still showing as in transit, the system won't let me. But if the courier confirms it's lost, I can send a replacement by next-day delivery."
+    },
+    {
+      "start": 161.0,
+      "end": 163.49,
+      "speaker": 1,
+      "text": "Okay. So what happens now?"
+    },
+    {
+      "start": 164.83,
+      "end": 177.51,
+      "speaker": 0,
+      "text": "I'll call you back myself by five o'clock tomorrow with the courier's answer. If it's lost, I'll order the replacement on that call so it arrives Friday morning."
+    },
+    {
+      "start": 178.28,
+      "end": 181.0,
+      "speaker": 1,
+      "text": "And if it doesn't arrive Friday?"
+    },
+    {
+      "start": 181.56,
+      "end": 192.16,
+      "speaker": 0,
+      "text": "Then we can delay your switch-over by a few days so you're not left without a connection. I've noted that on the account as a backup."
+    },
+    {
+      "start": 193.24,
+      "end": 197.06,
+      "speaker": 1,
+      "text": "Okay, that makes me feel a bit better."
+    },
+    {
+      "start": 197.76,
+      "end": 205.46,
+      "speaker": 0,
+      "text": "While I have you, can I check the delivery address? I have flat three, twenty two Kestrel Way."
+    },
+    {
+      "start": 206.29,
+      "end": 212.31,
+      "speaker": 1,
+      "text": "Flat three, yes. Actually, could the courier have left it with a neighbour?"
+    },
+    {
+      "start": 213.36,
+      "end": 222.94,
+      "speaker": 0,
+      "text": "Possibly, but it would normally show as delivered, with the neighbour's name. It's worth asking flats two and four, just in case."
+    },
+    {
+      "start": 223.81,
+      "end": 226.84,
+      "speaker": 1,
+      "text": "I'll knock on their doors tonight."
+    },
+    {
+      "start": 227.84,
+      "end": 234.97,
+      "speaker": 0,
+      "text": "Good idea. If you find it, just give us a ring and we'll close the query."
+    },
+    {
+      "start": 236.18,
+      "end": 243.13,
+      "speaker": 0,
+      "text": "Your reference for this is TCK-318820. Is 07700 900256 the best number for the callback?"
+    },
+    {
+      "start": 243.62,
+      "end": 245.56,
+      "speaker": 1,
+      "text": "Yes, that's my mobile."
+    },
+    {
+      "start": 246.42,
+      "end": 258.43,
+      "speaker": 0,
+      "text": "Lovely. So, I'm chasing the courier, I'll call you by five tomorrow, and the switch-over can be moved if needed. Anything else I can help with?"
+    },
+    {
+      "start": 259.25,
+      "end": 261.65,
+      "speaker": 1,
+      "text": "No, that's it. Thanks, Aisha."
+    },
+    {
+      "start": 262.85,
+      "end": 265.28,
+      "speaker": 0,
+      "text": "Thank you, Mr Castellano. Speak tomorrow."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 33.65,
+    "hold_method": "both_silent",
+    "agent_talk_s": 151.87,
+    "customer_talk_s": 54.32
+  },
+  "redactions": {}
+}

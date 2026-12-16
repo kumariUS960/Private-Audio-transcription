@@ -1,0 +1,230 @@
+{
+  "call_id": "syn_009",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_009.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 265.13,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.67,
+      "end": 6.31,
+      "speaker": 0,
+      "text": "Good evening, customer care, this is Lucy. How can I help?"
+    },
+    {
+      "start": 7.67,
+      "end": 14.79,
+      "speaker": 1,
+      "text": "Hi, um, I think I've been charged twice. I'm a bit worried, to be honest."
+    },
+    {
+      "start": 15.69,
+      "end": 23.63,
+      "speaker": 0,
+      "text": "Okay, don't worry, we'll take a look together. Can I start with your name and account number?"
+    },
+    {
+      "start": 24.1,
+      "end": 27.95,
+      "speaker": 1,
+      "text": "Oliver Grant, and the account number is 77019325."
+    },
+    {
+      "start": 28.91,
+      "end": 36.49,
+      "speaker": 0,
+      "text": "Thank you, Oliver. Can you confirm your date of birth and the phone number on the account?"
+    },
+    {
+      "start": 36.95,
+      "end": 49.48,
+      "speaker": 1,
+      "text": "Ninth of September, two thousand and one. The number is my US one, +1 202-555-0143. I'm on a year abroad at 1420 Maple Avenue, Austin, Texas, zip 78704."
+    },
+    {
+      "start": 50.8,
+      "end": 53.73,
+      "speaker": 0,
+      "text": "Thank you. So what are you seeing?"
+    },
+    {
+      "start": 55.07,
+      "end": 71.34,
+      "speaker": 1,
+      "text": "I paid my bill in the app this afternoon. It said the payment failed, so I tried again and it went through. But my banking app now shows two payments of thirty five pounds."
+    },
+    {
+      "start": 71.89,
+      "end": 76.5,
+      "speaker": 0,
+      "text": "That makes sense. Let me check the payments on our side."
+    },
+    {
+      "start": 82.42,
+      "end": 97.1,
+      "speaker": 0,
+      "text": "Right, I can see what's happened. The first attempt didn't go through, so we never took that money. The bank put a temporary hold on it, which is called a pending authorisation."
+    },
+    {
+      "start": 97.69,
+      "end": 100.23,
+      "speaker": 1,
+      "text": "So I haven't paid twice?"
+    },
+    {
+      "start": 101.56,
+      "end": 116.07,
+      "speaker": 0,
+      "text": "No. Only the second payment went through. The first one is just a hold, and it'll drop off your banking app on its own, normally within three to five working days."
+    },
+    {
+      "start": 115.32,
+      "end": 116.75,
+      "speaker": 1,
+      "text": "Oh, thank goodness."
+    },
+    {
+      "start": 117.54,
+      "end": 126.47,
+      "speaker": 0,
+      "text": "If you look at your banking app, the first one probably says pending next to it, while the second one doesn't."
+    },
+    {
+      "start": 127.1,
+      "end": 130.8,
+      "speaker": 1,
+      "text": "Yes, that's right, one of them says pending."
+    },
+    {
+      "start": 131.89,
+      "end": 146.16,
+      "speaker": 0,
+      "text": "That's the hold. You don't need to do anything. If it's still there after five working days, call us back and we'll send your bank a letter confirming the payment failed."
+    },
+    {
+      "start": 147.55,
+      "end": 154.6,
+      "speaker": 1,
+      "text": "That's really helpful. I've only just started paying my own bills, so I panicked a bit."
+    },
+    {
+      "start": 155.6,
+      "end": 159.87,
+      "speaker": 0,
+      "text": "That's completely understandable. Lots of people call about exactly this."
+    },
+    {
+      "start": 160.34,
+      "end": 163.8,
+      "speaker": 1,
+      "text": "Why did the first payment fail anyway?"
+    },
+    {
+      "start": 164.96,
+      "end": 181.37,
+      "speaker": 0,
+      "text": "It looks like the card security check timed out. That sometimes happens if the bank's app takes a while to open. Next time, if it says it failed, it's worth waiting a few minutes before trying again."
+    },
+    {
+      "start": 182.76,
+      "end": 184.58,
+      "speaker": 1,
+      "text": "Okay, I'll remember that."
+    },
+    {
+      "start": 185.09,
+      "end": 190.15,
+      "speaker": 1,
+      "text": "Should I call my bank as well, just to be safe?"
+    },
+    {
+      "start": 190.89,
+      "end": 204.63,
+      "speaker": 0,
+      "text": "You can, but there's no need. The bank releases the hold automatically. If you do call them, tell them it's a pending authorisation from a failed payment and they'll know what you mean."
+    },
+    {
+      "start": 205.83,
+      "end": 206.83,
+      "speaker": 1,
+      "text": "Okay, good."
+    },
+    {
+      "start": 207.36,
+      "end": 216.57,
+      "speaker": 0,
+      "text": "And if you'd like, I can set up a direct debit so you don't need to pay manually each month."
+    },
+    {
+      "start": 217.01,
+      "end": 223.01,
+      "speaker": 1,
+      "text": "Actually, yes, that would be easier. Can I do that in the app?"
+    },
+    {
+      "start": 224.37,
+      "end": 233.98,
+      "speaker": 0,
+      "text": "You can. It's under billing, then payment method, then set up direct debit. It takes about two minutes and you'll need your bank details."
+    },
+    {
+      "start": 235.09,
+      "end": 237.36,
+      "speaker": 1,
+      "text": "Great, I'll do it tonight."
+    },
+    {
+      "start": 237.98,
+      "end": 252.66,
+      "speaker": 0,
+      "text": "Perfect. So, you've only been charged once, the pending one will drop off within five working days, and you're going to set up a direct debit in the app. Anything else I can help with?"
+    },
+    {
+      "start": 253.7,
+      "end": 259.37,
+      "speaker": 1,
+      "text": "No, that's it. Thanks so much, Lucy, I feel much better now."
+    },
+    {
+      "start": 259.98,
+      "end": 263.63,
+      "speaker": 0,
+      "text": "You're very welcome, Oliver. Have a good evening."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 151.66,
+    "customer_talk_s": 79.77
+  },
+  "redactions": {}
+}

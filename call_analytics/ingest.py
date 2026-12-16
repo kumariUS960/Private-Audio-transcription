@@ -5,13 +5,15 @@ being hashed again), and files that could not be read last time are tried again.
 """
 from __future__ import annotations
 
+import json
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import Config
 from .manifest import Manifest
-from .sources import LocalFolderSource, RecordingSource, SharePointSource
+from .schemas import transcript_errors
+from .sources import LocalFolderSource, RecordingSource, SharePointSource, file_sha256
 
 log = logging.getLogger("call_analytics")
 
@@ -77,4 +79,51 @@ def ingest(source: RecordingSource, manifest: Manifest, download_dir: Path,
                                    size=item.size, source_modified=item.modified, sha256=digest,
                                    file_id=fid)
             log.warning("Skipped %s: same audio as %s (%s)", item.source_ref, existing["source_ref"], fid)
+    return s
+
+
+def ingest_fixtures(cfg: Config, manifest: Manifest, folder: Path | None = None) -> IngestSummary:
+    """Register the synthetic transcripts in fixtures/transcripts/ as already transcribed.
+
+    Each one is checked against the transcript schema and must say "synthetic": true. It is
+    copied to the raw transcript folder under its call_id, where the redaction step will look
+    for it, and enters the manifest with status `transcribed` and synthetic = 1. Later stages
+    then run on fixtures exactly as they would on recordings.
+    """
+    folder = Path(folder) if folder else cfg.path("fixtures")
+    raw_dir = cfg.path("raw_transcripts")
+    tags = cfg.get("non_speech_tags")
+    s = IngestSummary()
+    for path in sorted(folder.glob("*.json")):
+        s.found += 1
+        st = path.stat()
+        if manifest.known_unchanged("fixture", path.name, st.st_size, st.st_mtime):
+            s.already += 1
+            continue
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            errors = transcript_errors(doc, tags)
+            if not errors and doc.get("synthetic") is not True:
+                errors = ['fixtures must say "synthetic": true']
+        except (OSError, ValueError) as e:
+            errors = [f"{type(e).__name__}: {e}"]
+        if errors:
+            s.failed += 1
+            manifest.add_ingest_error("fixture", path.name, "; ".join(errors)[:2000])
+            log.error("Fixture %s is not valid: %s", path.name, errors[0])
+            continue
+        call_id = doc["call_id"]
+        fid, inserted = manifest.add(sha256=file_sha256(path), file_name=path.name, size=st.st_size,
+                                     source_type="fixture", source_ref=path.name,
+                                     source_modified=st.st_mtime, synthetic=True,
+                                     status="transcribed", file_id=call_id)
+        if not inserted:
+            s.already += 1
+            log.warning("Fixture %s is already registered as %s; kept the existing entry "
+                        "(use a fresh data folder to load a changed fixture)", path.name, fid)
+            continue
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        (raw_dir / f"{call_id}.json").write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        s.added += 1
+        log.info("Added fixture %s as %s", path.name, call_id)
     return s

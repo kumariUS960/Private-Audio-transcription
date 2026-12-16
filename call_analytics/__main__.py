@@ -13,13 +13,18 @@ import sys
 from pathlib import Path
 
 from .config import ConfigError, load_config
-from .ingest import ingest, make_source
+from .ingest import ingest, ingest_fixtures, make_source
 from .manifest import Manifest
 
 log = logging.getLogger("call_analytics")
 
 
 def cmd_ingest(args, cfg) -> int:
+    if args.from_fixtures:
+        with Manifest(cfg.path("manifest_db")) as m:
+            summary = ingest_fixtures(cfg, m, args.source)
+        print(f"Ingest fixtures (synthetic): {summary.line()}")
+        return 1 if summary.failed else 0
     source = make_source(cfg, args.source)
     with Manifest(cfg.path("manifest_db")) as m:
         summary = ingest(source, m, cfg.path("data_dir") / "downloads", limit=args.limit)
@@ -38,6 +43,9 @@ def cmd_status(args, cfg) -> int:
         for status, n in counts.items():
             print(f"  {status:<12} {n}")
         print(f"  {'total':<12} {sum(counts.values())}")
+        synthetic = sum(1 for r in m.rows() if r["synthetic"])
+        if synthetic:
+            print(f"  of which synthetic (fixtures): {synthetic}")
         for stage, n in sorted(m.failed_by_stage().items()):
             print(f"  failed in {stage}: {n}")
         dups = m.duplicates()
@@ -65,7 +73,10 @@ def build_parser() -> argparse.ArgumentParser:
     pi = sub.add_parser("ingest", parents=[common],
                         help="Register recordings from a folder in the manifest")
     pi.add_argument("--source", type=Path, default=None,
-                    help="Folder to read (default paths.incoming in the config)")
+                    help="Folder to read (default paths.incoming, or paths.fixtures with --from-fixtures)")
+    pi.add_argument("--from-fixtures", action="store_true",
+                    help="Load the synthetic transcripts in fixtures/transcripts/ as already transcribed, "
+                         "so later stages can run without audio or a GPU")
     pi.add_argument("--limit", type=int, default=None, help="Add at most N new recordings")
     pi.set_defaults(func=cmd_ingest)
 

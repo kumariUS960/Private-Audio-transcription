@@ -1,0 +1,380 @@
+{
+  "call_id": "syn_008",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_008.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 471.67,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.54,
+      "end": 8.7,
+      "speaker": 0,
+      "text": "Hi, you're through to technical support, my name is Dev. Can I take your name?"
+    },
+    {
+      "start": 9.77,
+      "end": 16.86,
+      "speaker": 1,
+      "text": "It's Helen Marsh. My internet keeps dropping out. It's been happening for about a week."
+    },
+    {
+      "start": 17.42,
+      "end": 24.45,
+      "speaker": 0,
+      "text": "I'm sorry, Helen, that sounds really frustrating. Let's see what's going on. What's your account number?"
+    },
+    {
+      "start": 25.68,
+      "end": 26.71,
+      "speaker": 1,
+      "text": "It's 58302917."
+    },
+    {
+      "start": 27.67,
+      "end": 30.24,
+      "speaker": 0,
+      "text": "Thank you. And your postcode, please?"
+    },
+    {
+      "start": 30.67,
+      "end": 33.46,
+      "speaker": 1,
+      "text": "S O fourteen, three B R."
+    },
+    {
+      "start": 34.7,
+      "end": 38.61,
+      "speaker": 0,
+      "text": "Thanks, that's confirmed. How often is it dropping out?"
+    },
+    {
+      "start": 39.8,
+      "end": 57.06,
+      "speaker": 1,
+      "text": "Several times a day. It goes for five or ten minutes and then comes back. I work from home and it's cut me off in the middle of video calls three times this week."
+    },
+    {
+      "start": 58.2,
+      "end": 65.81,
+      "speaker": 0,
+      "text": "That's not good enough, I'm sorry. Let me run a line test from here. It takes about a minute."
+    },
+    {
+      "start": 79.06,
+      "end": 87.64,
+      "speaker": 0,
+      "text": "The test shows your line has disconnected twenty three times in the last seven days. That's well above normal."
+    },
+    {
+      "start": 88.58,
+      "end": 91.68,
+      "speaker": 1,
+      "text": "So it's not just me imagining it."
+    },
+    {
+      "start": 92.46,
+      "end": 99.84,
+      "speaker": 0,
+      "text": "Not at all. Can you see the router? What colour is the light on the front?"
+    },
+    {
+      "start": 100.91,
+      "end": 106.44,
+      "speaker": 1,
+      "text": "It's white right now. When it drops out it goes orange."
+    },
+    {
+      "start": 107.31,
+      "end": 120.53,
+      "speaker": 0,
+      "text": "Okay. Let's try one thing first. Can you check the cable from the wall socket to the grey port on the back of the router is pushed in firmly at both ends?"
+    },
+    {
+      "start": 121.08,
+      "end": 124.93,
+      "speaker": 1,
+      "text": "Hang on. Yes, both ends are clicked in."
+    },
+    {
+      "start": 126.02,
+      "end": 132.35,
+      "speaker": 0,
+      "text": "Thanks. And is the router plugged into the main socket, or into an extension lead?"
+    },
+    {
+      "start": 132.91,
+      "end": 136.64,
+      "speaker": 1,
+      "text": "Into the main socket, by the front door."
+    },
+    {
+      "start": 137.19,
+      "end": 143.52,
+      "speaker": 0,
+      "text": "That's good. Is anything else plugged into that socket, like a phone or an alarm?"
+    },
+    {
+      "start": 144.67,
+      "end": 151.46,
+      "speaker": 1,
+      "text": "There's an old cordless phone on a splitter. We never use it, to be honest."
+    },
+    {
+      "start": 152.21,
+      "end": 163.34,
+      "speaker": 0,
+      "text": "Could you unplug the splitter and the phone, and plug the router straight into the socket? Old splitters can cause exactly this kind of dropping."
+    },
+    {
+      "start": 164.7,
+      "end": 170.16,
+      "speaker": 1,
+      "text": "Okay, give me a second. I have to move the shoe rack."
+    },
+    {
+      "start": 170.76,
+      "end": 174.76,
+      "speaker": null,
+      "text": "[Noise]"
+    },
+    {
+      "start": 176.05,
+      "end": 182.04,
+      "speaker": 1,
+      "text": "Right, the splitter's out. The router is plugged straight into the wall now."
+    },
+    {
+      "start": 183.05,
+      "end": 193.06,
+      "speaker": 0,
+      "text": "Thank you. The router will take a couple of minutes to come back up. While we wait, how many devices have you got connected?"
+    },
+    {
+      "start": 193.81,
+      "end": 201.0,
+      "speaker": 1,
+      "text": "My work laptop, two phones, a tablet, the TV, and a smart speaker in the kitchen."
+    },
+    {
+      "start": 201.86,
+      "end": 210.51,
+      "speaker": 0,
+      "text": "That's fine, the router can easily handle that. Is your laptop on Wi-Fi or plugged in with a cable?"
+    },
+    {
+      "start": 211.54,
+      "end": 216.65,
+      "speaker": 1,
+      "text": "Wi-Fi. My office is upstairs at the back of the house."
+    },
+    {
+      "start": 218.04,
+      "end": 225.43,
+      "speaker": 0,
+      "text": "That's useful to know. When the internet drops, does everything go off, or just the laptop?"
+    },
+    {
+      "start": 226.05,
+      "end": 234.22,
+      "speaker": 1,
+      "text": "Everything. The TV stops, my phone switches to mobile data, and the speaker says it's lost its connection."
+    },
+    {
+      "start": 234.92,
+      "end": 246.95,
+      "speaker": 0,
+      "text": "Thanks, that tells me it's the connection into the house, not the Wi-Fi upstairs. If it were only the laptop, I'd look at the Wi-Fi signal first."
+    },
+    {
+      "start": 247.37,
+      "end": 250.34,
+      "speaker": 1,
+      "text": "Okay. The light's white again now."
+    },
+    {
+      "start": 251.24,
+      "end": 260.54,
+      "speaker": 0,
+      "text": "Good. Then I'd like to restart the line from our end. Your internet will go off for about two minutes."
+    },
+    {
+      "start": 261.59,
+      "end": 263.08,
+      "speaker": 1,
+      "text": "Okay, go ahead."
+    },
+    {
+      "start": 278.49,
+      "end": 281.35,
+      "speaker": 0,
+      "text": "That's restarted. Can you see the light?"
+    },
+    {
+      "start": 282.26,
+      "end": 283.69,
+      "speaker": 1,
+      "text": "It's white again."
+    },
+    {
+      "start": 284.43,
+      "end": 289.17,
+      "speaker": 0,
+      "text": "Thank you. Now let me look at the test results again."
+    },
+    {
+      "start": 298.88,
+      "end": 314.19,
+      "speaker": 0,
+      "text": "I'm afraid the results still show noise on the line. That usually means a fault outside your house, in the cable or the street cabinet. That's not something I can fix from here."
+    },
+    {
+      "start": 313.16,
+      "end": 318.4,
+      "speaker": 1,
+      "text": "So what now? I can't keep losing my connection like this."
+    },
+    {
+      "start": 319.47,
+      "end": 329.1,
+      "speaker": 0,
+      "text": "I'm going to raise a fault with our network team and book an engineer. The first slot is Thursday between eight and one."
+    },
+    {
+      "start": 329.72,
+      "end": 332.13,
+      "speaker": 1,
+      "text": "Thursday? That's three days away."
+    },
+    {
+      "start": 333.05,
+      "end": 346.99,
+      "speaker": 0,
+      "text": "I know, I'm sorry. It's the first one available. In the meantime, I can send you a mobile data booster with fifty gigabytes free so you're not cut off during work calls."
+    },
+    {
+      "start": 347.54,
+      "end": 350.59,
+      "speaker": 1,
+      "text": "Okay, that would help. Book Thursday."
+    },
+    {
+      "start": 351.71,
+      "end": 356.19,
+      "speaker": 1,
+      "text": "Will I need to be in for the whole slot?"
+    },
+    {
+      "start": 357.59,
+      "end": 372.45,
+      "speaker": 0,
+      "text": "Someone over eighteen needs to be home, yes. The engineer might not need to come inside if the fault is in the street, but they'll want to test the socket once it's fixed."
+    },
+    {
+      "start": 373.66,
+      "end": 382.19,
+      "speaker": 1,
+      "text": "I'll work from the kitchen table then. And once it's fixed, do I put the splitter back?"
+    },
+    {
+      "start": 383.27,
+      "end": 394.88,
+      "speaker": 0,
+      "text": "I'd leave it out. If you still want the cordless phone, the engineer can fit a new socket faceplate with a built-in filter, at no cost."
+    },
+    {
+      "start": 395.48,
+      "end": 404.56,
+      "speaker": 1,
+      "text": "And will I get anything back for this week? I've been paying for a service I haven't really had."
+    },
+    {
+      "start": 405.79,
+      "end": 416.5,
+      "speaker": 0,
+      "text": "Yes. Once the fault is fixed, you get automatic compensation for each day the service was faulty, and it goes straight on your bill."
+    },
+    {
+      "start": 417.37,
+      "end": 421.78,
+      "speaker": 1,
+      "text": "From today? It's been going on for a week."
+    },
+    {
+      "start": 422.42,
+      "end": 433.05,
+      "speaker": 0,
+      "text": "The line test history shows the drops started last Tuesday, so I've asked for the compensation to be backdated to then, not just from today."
+    },
+    {
+      "start": 433.45,
+      "end": 436.0,
+      "speaker": 1,
+      "text": "Okay. That's fair, thank you."
+    },
+    {
+      "start": 436.56,
+      "end": 444.15,
+      "speaker": 0,
+      "text": "Done. The fault reference is TCK-552908. The engineer will text 07700 900842 on the morning with a time."
+    },
+    {
+      "start": 445.22,
+      "end": 446.22,
+      "speaker": 1,
+      "text": "Fine."
+    },
+    {
+      "start": 447.6,
+      "end": 460.64,
+      "speaker": 0,
+      "text": "So to recap, there's a line fault outside the house, an engineer is booked for Thursday morning, and a free data booster is on its way. Is there anything else?"
+    },
+    {
+      "start": 461.25,
+      "end": 464.68,
+      "speaker": 1,
+      "text": "No. I just hope it gets fixed."
+    },
+    {
+      "start": 466.08,
+      "end": 470.17,
+      "speaker": 0,
+      "text": "I hope so too, Helen. Thanks for your patience."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 28.66,
+    "hold_method": "both_silent",
+    "agent_talk_s": 246.64,
+    "customer_talk_s": 133.16
+  },
+  "redactions": {}
+}

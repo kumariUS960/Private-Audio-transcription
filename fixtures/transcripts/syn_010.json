@@ -1,0 +1,194 @@
+{
+  "call_id": "syn_010",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_010.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 331.95,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.11,
+      "end": 6.24,
+      "speaker": 0,
+      "text": "Customer care, you're speaking with Ben. How can I help?"
+    },
+    {
+      "start": 6.68,
+      "end": 18.16,
+      "speaker": 1,
+      "text": "This is the third time I've called about the same order. The third time. My name is Victor Almeida and the order number is ORD-419937."
+    },
+    {
+      "start": 18.73,
+      "end": 27.15,
+      "speaker": 0,
+      "text": "I'm sorry you've had to call again, Mr Almeida. Let me pull up the order. Can you confirm your phone number?"
+    },
+    {
+      "start": 28.3,
+      "end": 29.32,
+      "speaker": 1,
+      "text": "07700 900193."
+    },
+    {
+      "start": 30.18,
+      "end": 41.54,
+      "speaker": 0,
+      "text": "Thank you. I can see the notes from your last two calls. The tablet was ordered three weeks ago and it's still showing as processing."
+    },
+    {
+      "start": 42.19,
+      "end": 54.46,
+      "speaker": 1,
+      "text": "Processing. Three weeks. Last week someone told me it would be sent within forty eight hours. The week before someone told me the same thing."
+    },
+    {
+      "start": 55.35,
+      "end": 64.58,
+      "speaker": 0,
+      "text": "I can see that. I'm sorry, that's not acceptable. Let me check with the warehouse system. I'm going to put you on hold."
+    },
+    {
+      "start": 65.54,
+      "end": 67.57,
+      "speaker": 1,
+      "text": "Of course you are."
+    },
+    {
+      "start": 68.17,
+      "end": 188.17,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 189.14,
+      "end": 201.7,
+      "speaker": 0,
+      "text": "Thank you for holding. I'm afraid the warehouse system is showing an error on your order and I can't see why. It's not letting me cancel it or re-send it."
+    },
+    {
+      "start": 202.44,
+      "end": 207.92,
+      "speaker": 1,
+      "text": "So what you're saying is nobody knows where my tablet is."
+    },
+    {
+      "start": 208.72,
+      "end": 216.69,
+      "speaker": 0,
+      "text": "I'm saying the system has the order stuck and I can't move it from here. I'm sorry."
+    },
+    {
+      "start": 215.85,
+      "end": 227.58,
+      "speaker": 1,
+      "text": "I've paid four hundred and fifty pounds for a tablet I haven't got. I want a refund today, or I want the tablet today."
+    },
+    {
+      "start": 228.86,
+      "end": 240.92,
+      "speaker": 0,
+      "text": "I understand. I've tried to start a refund, but because the order is stuck, the refund button is blocked too. I'll raise it with the warehouse team."
+    },
+    {
+      "start": 241.35,
+      "end": 245.28,
+      "speaker": 1,
+      "text": "That's what the last person said. Nothing happened."
+    },
+    {
+      "start": 246.37,
+      "end": 259.31,
+      "speaker": 0,
+      "text": "You're right, I can see a ticket was raised last week, TCK-117604, and it hasn't been picked up. I'm adding a note to it now and marking it as a repeat complaint."
+    },
+    {
+      "start": 260.25,
+      "end": 262.02,
+      "speaker": 1,
+      "text": "Adding a note. Brilliant."
+    },
+    {
+      "start": 262.9,
+      "end": 278.73,
+      "speaker": 0,
+      "text": "I know it's not what you want to hear. I don't have a way to fix the order myself today, and I don't want to promise you another forty eight hours that I can't guarantee."
+    },
+    {
+      "start": 279.84,
+      "end": 290.12,
+      "speaker": 1,
+      "text": "Then I'm done. I'm cancelling everything with you, the broadband and the phone, and I'm going to the ombudsman and to my bank."
+    },
+    {
+      "start": 290.62,
+      "end": 302.56,
+      "speaker": 0,
+      "text": "That is your right, and I'm sorry it's come to that. If you raise a chargeback with your bank for the tablet, they can get the money back directly."
+    },
+    {
+      "start": 303.45,
+      "end": 307.78,
+      "speaker": 1,
+      "text": "So I have to do your job for you."
+    },
+    {
+      "start": 308.87,
+      "end": 319.98,
+      "speaker": 0,
+      "text": "I'm sorry, Mr Almeida. I've logged everything you've told me today and escalated the ticket. Is there anything else I can do for you now?"
+    },
+    {
+      "start": 321.11,
+      "end": 324.63,
+      "speaker": 1,
+      "text": "No. There's clearly nothing you can do."
+    },
+    {
+      "start": 325.6,
+      "end": 328.85,
+      "speaker": 0,
+      "text": "I'm sorry again. Thank you for your patience."
+    },
+    {
+      "start": 329.45,
+      "end": 330.45,
+      "speaker": 1,
+      "text": "Goodbye."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 120.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 120.8,
+    "customer_talk_s": 68.84
+  },
+  "redactions": {}
+}

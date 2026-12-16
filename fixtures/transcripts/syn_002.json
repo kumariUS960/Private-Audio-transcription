@@ -1,0 +1,320 @@
+{
+  "call_id": "syn_002",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_002.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 472.72,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.17,
+      "end": 9.84,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 10.99,
+      "end": 18.26,
+      "speaker": 1,
+      "text": "This is Sandra Whitfield and I am really not happy. You've taken my money twice."
+    },
+    {
+      "start": 19.25,
+      "end": 29.34,
+      "speaker": 0,
+      "text": "I'm sorry to hear that, Mrs Whitfield. I'll do my best to sort this out. Can I take your account number first, please?"
+    },
+    {
+      "start": 29.85,
+      "end": 30.85,
+      "speaker": 1,
+      "text": "It's 30981546."
+    },
+    {
+      "start": 31.86,
+      "end": 38.23,
+      "speaker": 0,
+      "text": "Thank you. And can you confirm your postcode and the email address on the account?"
+    },
+    {
+      "start": 39.0,
+      "end": 42.96,
+      "speaker": 1,
+      "text": "L S nine, four Q T, and it's s.whitfield@example.com."
+    },
+    {
+      "start": 43.36,
+      "end": 47.99,
+      "speaker": 0,
+      "text": "Thank you, you're verified. Can you tell me what's happened?"
+    },
+    {
+      "start": 49.06,
+      "end": 69.56,
+      "speaker": 1,
+      "text": "I paid my bill online on Monday. Eighty four pounds fifty. Then this morning I check my bank and there are two payments of eighty four fifty, both to you. That's one hundred and sixty nine pounds gone and my rent comes out on Friday."
+    },
+    {
+      "start": 68.41,
+      "end": 72.56,
+      "speaker": 0,
+      "text": "I understand, that's a lot of money to be short."
+    },
+    {
+      "start": 73.69,
+      "end": 76.82,
+      "speaker": 1,
+      "text": "It is. I want it back today."
+    },
+    {
+      "start": 78.01,
+      "end": 85.73,
+      "speaker": 0,
+      "text": "Let me look at the payment records right now. Can I put you on hold for a moment?"
+    },
+    {
+      "start": 86.42,
+      "end": 88.25,
+      "speaker": 1,
+      "text": "Fine. Don't be long."
+    },
+    {
+      "start": 88.85,
+      "end": 178.85,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 179.44,
+      "end": 194.47,
+      "speaker": 0,
+      "text": "Thanks for waiting. I can see both payments, both on the fourteenth, three minutes apart, from the card ending four four one seven. The second one looks like the payment page submitted twice."
+    },
+    {
+      "start": 195.23,
+      "end": 197.28,
+      "speaker": 1,
+      "text": "So it's your mistake."
+    },
+    {
+      "start": 198.66,
+      "end": 215.15,
+      "speaker": 0,
+      "text": "It does look like a fault on our side, yes, and I'm sorry. The trouble is a refund to a card has to be approved by our billing team. I'm not able to push it through myself from here."
+    },
+    {
+      "start": 214.24,
+      "end": 216.68,
+      "speaker": 1,
+      "text": "You're joking. So who can?"
+    },
+    {
+      "start": 218.01,
+      "end": 232.41,
+      "speaker": 0,
+      "text": "I'm raising it with the billing team now as urgent. Your reference is TCK-204417. They aim to approve card refunds within two working days, and then the bank usually takes three to five days."
+    },
+    {
+      "start": 232.86,
+      "end": 248.18,
+      "speaker": 1,
+      "text": "Five days? I told you, my rent is due on Friday. If this isn't sorted I'm going to the bank to dispute it, and honestly I'll be looking at other providers."
+    },
+    {
+      "start": 249.07,
+      "end": 262.48,
+      "speaker": 0,
+      "text": "I completely understand. I've added a note that the customer has rent due on Friday and asked for it to be prioritised. I've also flagged it for a goodwill credit for the trouble."
+    },
+    {
+      "start": 263.67,
+      "end": 266.7,
+      "speaker": 1,
+      "text": "A credit doesn't pay my rent."
+    },
+    {
+      "start": 267.2,
+      "end": 282.76,
+      "speaker": 0,
+      "text": "No, you're right. If you do need to raise a dispute with your bank, you can, and it won't affect your account with us. I just want to be upfront that I can't promise the money before Friday."
+    },
+    {
+      "start": 283.81,
+      "end": 286.5,
+      "speaker": 1,
+      "text": "Well, at least you're being honest."
+    },
+    {
+      "start": 287.11,
+      "end": 298.57,
+      "speaker": 1,
+      "text": "And what about my direct debit? I set one up last week for next month. Am I going to get charged twice again?"
+    },
+    {
+      "start": 299.17,
+      "end": 302.76,
+      "speaker": 0,
+      "text": "Good question, let me check that for you."
+    },
+    {
+      "start": 309.98,
+      "end": 321.36,
+      "speaker": 0,
+      "text": "Your direct debit is set for the first of next month, for eighty four fifty. That one is for next month's bill, not this one, so it's correct."
+    },
+    {
+      "start": 322.33,
+      "end": 324.84,
+      "speaker": 1,
+      "text": "So that one is fine."
+    },
+    {
+      "start": 325.67,
+      "end": 340.64,
+      "speaker": 0,
+      "text": "Yes, that one is fine. The duplicate only happened on the card payment page. I've also reported the fault to our web team, with your two payments as the example, so it doesn't happen to anyone else."
+    },
+    {
+      "start": 341.45,
+      "end": 345.01,
+      "speaker": 1,
+      "text": "How many other people has this happened to?"
+    },
+    {
+      "start": 345.94,
+      "end": 351.89,
+      "speaker": 0,
+      "text": "I don't have that information, I'm afraid. I can only see your account."
+    },
+    {
+      "start": 353.11,
+      "end": 356.32,
+      "speaker": 1,
+      "text": "Can I speak to a manager, then?"
+    },
+    {
+      "start": 357.41,
+      "end": 373.35,
+      "speaker": 0,
+      "text": "I can ask, but I want to be honest that managers can't approve card refunds either, only the billing team can. What a manager can do is review the goodwill credit. Would you like me to request that?"
+    },
+    {
+      "start": 373.91,
+      "end": 378.02,
+      "speaker": 1,
+      "text": "Yes. I want it on record that I asked."
+    },
+    {
+      "start": 378.45,
+      "end": 386.98,
+      "speaker": 0,
+      "text": "Of course. I've added a request for a manager review to the same ticket, TCK-204417. It's on record now."
+    },
+    {
+      "start": 388.03,
+      "end": 392.06,
+      "speaker": 1,
+      "text": "And how much is this goodwill credit, anyway?"
+    },
+    {
+      "start": 393.37,
+      "end": 403.6,
+      "speaker": 0,
+      "text": "The standard amount for a billing error is ten pounds, taken off your next bill. A manager can increase it if they think that's fair."
+    },
+    {
+      "start": 402.82,
+      "end": 405.33,
+      "speaker": 1,
+      "text": "Ten pounds. After all this."
+    },
+    {
+      "start": 406.43,
+      "end": 415.73,
+      "speaker": 0,
+      "text": "I understand it doesn't feel like much. I've written that you're unhappy with the amount, so the manager sees that before they decide."
+    },
+    {
+      "start": 416.49,
+      "end": 424.98,
+      "speaker": 1,
+      "text": "Fine. And when the billing team approve the refund, does it go back to the same card?"
+    },
+    {
+      "start": 426.34,
+      "end": 438.98,
+      "speaker": 0,
+      "text": "Yes, it goes back to the card ending four four one seven. If that card has been cancelled in the meantime, the bank passes it to your account anyway."
+    },
+    {
+      "start": 440.08,
+      "end": 444.42,
+      "speaker": 0,
+      "text": "Is the best number to reach you on 07700 900417?"
+    },
+    {
+      "start": 445.73,
+      "end": 446.73,
+      "speaker": 1,
+      "text": "Yes."
+    },
+    {
+      "start": 447.75,
+      "end": 457.23,
+      "speaker": 0,
+      "text": "The billing team will text you on that number when the refund is approved. Is there anything else I can help with today?"
+    },
+    {
+      "start": 458.53,
+      "end": 461.51,
+      "speaker": 1,
+      "text": "No. Just get my money back."
+    },
+    {
+      "start": 462.06,
+      "end": 469.44,
+      "speaker": 0,
+      "text": "I've done everything I can from here, Mrs Whitfield, and I'm sorry again. Thank you for calling."
+    },
+    {
+      "start": 470.22,
+      "end": 471.22,
+      "speaker": 1,
+      "text": "Bye."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 90.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 229.25,
+    "customer_talk_s": 108.08
+  },
+  "redactions": {}
+}

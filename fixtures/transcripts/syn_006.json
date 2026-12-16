@@ -1,0 +1,242 @@
+{
+  "call_id": "syn_006",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_006.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 281.86,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.03,
+      "end": 7.02,
+      "speaker": 0,
+      "text": "Hello, customer care, you're speaking with Callum. How can I help?"
+    },
+    {
+      "start": 7.81,
+      "end": 18.96,
+      "speaker": 1,
+      "text": "Hi Callum. I want to upgrade my broadband. We've got three teenagers at home now and the internet just can't cope in the evenings."
+    },
+    {
+      "start": 19.97,
+      "end": 27.78,
+      "speaker": 0,
+      "text": "Ha, I hear that a lot. Happy to help. Can I start with your name and account number?"
+    },
+    {
+      "start": 28.2,
+      "end": 31.48,
+      "speaker": 1,
+      "text": "Sure. It's Fatima Haddad, account number 61937204."
+    },
+    {
+      "start": 32.37,
+      "end": 37.96,
+      "speaker": 0,
+      "text": "Thank you, Mrs Haddad. And for security, your date of birth, please?"
+    },
+    {
+      "start": 38.77,
+      "end": 42.14,
+      "speaker": 1,
+      "text": "Twenty first of July, nineteen seventy nine."
+    },
+    {
+      "start": 42.69,
+      "end": 49.64,
+      "speaker": 0,
+      "text": "Lovely, thank you. I can see you're on Fibre Fifty at the moment, that's around fifty megabits."
+    },
+    {
+      "start": 50.35,
+      "end": 52.17,
+      "speaker": 1,
+      "text": "That sounds about right."
+    },
+    {
+      "start": 53.34,
+      "end": 66.96,
+      "speaker": 0,
+      "text": "For five people with lots of streaming and gaming, I'd suggest Fibre Two Hundred or Fibre Five Hundred. Two Hundred is thirty two pounds a month and Five Hundred is thirty nine."
+    },
+    {
+      "start": 68.19,
+      "end": 70.54,
+      "speaker": 1,
+      "text": "What am I paying now?"
+    },
+    {
+      "start": 71.17,
+      "end": 78.78,
+      "speaker": 0,
+      "text": "You're paying twenty eight a month, and you're out of contract, so there's no fee to change."
+    },
+    {
+      "start": 79.56,
+      "end": 85.45,
+      "speaker": 1,
+      "text": "So Two Hundred is only four pounds more. Would that be enough?"
+    },
+    {
+      "start": 86.22,
+      "end": 98.81,
+      "speaker": 0,
+      "text": "For your household it should be plenty. Five Hundred is really for people who download huge files or work with video. And you can move up later if you need to."
+    },
+    {
+      "start": 99.32,
+      "end": 103.89,
+      "speaker": 1,
+      "text": "Let's do Two Hundred then. Is it a new contract?"
+    },
+    {
+      "start": 105.18,
+      "end": 112.62,
+      "speaker": 0,
+      "text": "It is, an eighteen month contract. The price is fixed for the eighteen months, no mid-contract rises."
+    },
+    {
+      "start": 113.96,
+      "end": 117.55,
+      "speaker": 1,
+      "text": "That's fine. Will I need a new router?"
+    },
+    {
+      "start": 118.83,
+      "end": 133.74,
+      "speaker": 0,
+      "text": "Yes, your router is quite old, so we'll send a new one free of charge. It'll arrive in two to three days and the speed goes up the day after it arrives."
+    },
+    {
+      "start": 134.34,
+      "end": 138.34,
+      "speaker": 1,
+      "text": "Great. Do I need someone to come out?"
+    },
+    {
+      "start": 139.21,
+      "end": 147.47,
+      "speaker": 0,
+      "text": "No, no engineer needed, you just swap the routers over. There's a one page guide in the box."
+    },
+    {
+      "start": 147.95,
+      "end": 153.11,
+      "speaker": 1,
+      "text": "And the kids' games consoles, will they need setting up again?"
+    },
+    {
+      "start": 153.83,
+      "end": 165.98,
+      "speaker": 0,
+      "text": "They'll need the new Wi-Fi password, which is on the back of the new router. Or you can keep your old network name and password, and the guide explains how."
+    },
+    {
+      "start": 167.23,
+      "end": 169.21,
+      "speaker": 1,
+      "text": "Brilliant. Let's go ahead."
+    },
+    {
+      "start": 169.73,
+      "end": 189.2,
+      "speaker": 0,
+      "text": "Before I do, I need to read you a short summary. Fibre Two Hundred, thirty two pounds a month for eighteen months, no set-up fee, and you have fourteen days to change your mind after the router arrives. Are you happy to go ahead?"
+    },
+    {
+      "start": 190.5,
+      "end": 191.87,
+      "speaker": 1,
+      "text": "Yes, I'm happy."
+    },
+    {
+      "start": 192.28,
+      "end": 196.34,
+      "speaker": 0,
+      "text": "Let me just set that up for you, one moment."
+    },
+    {
+      "start": 196.94,
+      "end": 226.94,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 227.66,
+      "end": 242.28,
+      "speaker": 0,
+      "text": "All done. You're now on Fibre Two Hundred at thirty two pounds a month for eighteen months. The router is on its way to fourteen Orchard Rise, and the order number is ORD-640128."
+    },
+    {
+      "start": 243.53,
+      "end": 244.53,
+      "speaker": 1,
+      "text": "Perfect."
+    },
+    {
+      "start": 245.36,
+      "end": 253.99,
+      "speaker": 0,
+      "text": "You'll get a confirmation email, and a text when the router is dispatched. Which mobile number should the text go to?"
+    },
+    {
+      "start": 254.84,
+      "end": 264.03,
+      "speaker": 1,
+      "text": "My husband's, he'll be home. It's plus nine one, nine eight four five zero, one two three four six."
+    },
+    {
+      "start": 264.56,
+      "end": 271.49,
+      "speaker": 0,
+      "text": "Thank you, I've added that for the delivery texts. Anything else I can help with?"
+    },
+    {
+      "start": 272.07,
+      "end": 277.16,
+      "speaker": 1,
+      "text": "No, that's great, the kids will be thrilled. Thanks Callum."
+    },
+    {
+      "start": 277.84,
+      "end": 280.36,
+      "speaker": 0,
+      "text": "My pleasure. Enjoy the faster speeds!"
+    }
+  ],
+  "stats": {
+    "hold_time_s": 30.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 158.15,
+    "customer_talk_s": 63.81
+  },
+  "redactions": {}
+}

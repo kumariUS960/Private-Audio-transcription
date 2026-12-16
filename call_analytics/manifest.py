@@ -143,11 +143,15 @@ class Manifest:
 
     def add(self, *, sha256: str, file_name: str, size: int, source_type: str, source_ref: str,
             source_modified: float | None = None, audio_path: str | None = None,
-            synthetic: bool = False, status: str = "new") -> tuple[str, bool]:
-        """Register a recording. Returns (file_id, inserted). inserted is False for a duplicate."""
+            synthetic: bool = False, status: str = "new",
+            file_id: str | None = None) -> tuple[str, bool]:
+        """Register a recording. Returns (file_id, inserted). inserted is False for a duplicate.
+
+        file_id defaults to one derived from sha256; fixtures pass their own call_id.
+        """
         if status not in STATUSES or status == "failed":
             raise ValueError(f"cannot add a recording with status {status!r}")
-        fid = file_id_for(sha256)
+        fid = file_id or file_id_for(sha256)
         ts = now()
         stamps = {"transcribed": "transcribed_at", "redacted": "redacted_at", "analysed": "analysed_at"}
         with self._lock, self.conn:

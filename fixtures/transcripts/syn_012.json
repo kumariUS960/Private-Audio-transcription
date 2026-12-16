@@ -1,0 +1,200 @@
+{
+  "call_id": "syn_012",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_012.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 294.65,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.24,
+      "end": 9.72,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, my name is Ravi. How can I help you today?"
+    },
+    {
+      "start": 10.55,
+      "end": 24.97,
+      "speaker": 1,
+      "text": "I want to make a complaint. I called last Monday about a wrong charge, I was promised a call back within twenty four hours, and nobody ever called me."
+    },
+    {
+      "start": 25.61,
+      "end": 36.08,
+      "speaker": 0,
+      "text": "I'm really sorry, that shouldn't have happened. Can I take your name and account number so I can look at what was said?"
+    },
+    {
+      "start": 36.62,
+      "end": 38.63,
+      "speaker": 1,
+      "text": "Nadia Kowalski. Account 34709158."
+    },
+    {
+      "start": 39.17,
+      "end": 45.25,
+      "speaker": 0,
+      "text": "Thank you, Ms Kowalski. And can you confirm the email address on the account?"
+    },
+    {
+      "start": 46.65,
+      "end": 47.65,
+      "speaker": 1,
+      "text": "nadia.k@example.com."
+    },
+    {
+      "start": 48.32,
+      "end": 55.0,
+      "speaker": 0,
+      "text": "Thank you, that's confirmed. Just a moment while I read the notes from last week."
+    },
+    {
+      "start": 61.47,
+      "end": 78.49,
+      "speaker": 0,
+      "text": "I can see the call on the eighth. The note says the agent would speak to a supervisor about a late payment fee of fifteen pounds and call you back the next day. There's no record of a callback."
+    },
+    {
+      "start": 79.02,
+      "end": 89.19,
+      "speaker": 1,
+      "text": "Exactly. And I've now had another letter saying I owe the fifteen pounds and they'll charge another fee if I don't pay."
+    },
+    {
+      "start": 90.5,
+      "end": 98.46,
+      "speaker": 0,
+      "text": "I'm sorry. That must be really frustrating, especially after you were told it would be looked at."
+    },
+    {
+      "start": 97.42,
+      "end": 107.76,
+      "speaker": 1,
+      "text": "It is. I paid on time. The payment was late because your direct debit system was down. It was on the news."
+    },
+    {
+      "start": 108.19,
+      "end": 120.29,
+      "speaker": 0,
+      "text": "I can see that. There was a direct debit outage on the first and second of the month. Let me check whether your payment was one of the ones affected."
+    },
+    {
+      "start": 120.89,
+      "end": 180.89,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 181.34,
+      "end": 191.64,
+      "speaker": 0,
+      "text": "Thanks for holding. Your direct debit was one of the ones that failed during the outage, so the late fee shouldn't have been applied."
+    },
+    {
+      "start": 192.14,
+      "end": 194.45,
+      "speaker": 1,
+      "text": "So you'll take it off?"
+    },
+    {
+      "start": 195.7,
+      "end": 212.52,
+      "speaker": 0,
+      "text": "I can see why it should come off. Fees over ten pounds need a supervisor to remove them, and there isn't one free right now. I don't want to make the same mistake as last week, so here's exactly what I'll do."
+    },
+    {
+      "start": 213.45,
+      "end": 214.45,
+      "speaker": 1,
+      "text": "Go on."
+    },
+    {
+      "start": 215.22,
+      "end": 227.51,
+      "speaker": 0,
+      "text": "I've put a hold on the account so no further late fees or letters go out. I've logged a formal complaint, reference TCK-660391, covering the fee and the missed callback."
+    },
+    {
+      "start": 228.78,
+      "end": 229.78,
+      "speaker": 1,
+      "text": "Right."
+    },
+    {
+      "start": 231.16,
+      "end": 242.55,
+      "speaker": 0,
+      "text": "And I'll book a callback with the supervisor team for tomorrow between ten and twelve, which I'll be checking myself. Is 07700 900934 the best number?"
+    },
+    {
+      "start": 243.87,
+      "end": 254.57,
+      "speaker": 1,
+      "text": "No, I'm working in Toronto this month. Please use my Canadian mobile, +1 (416) 555-0182. And what if nobody calls again?"
+    },
+    {
+      "start": 255.0,
+      "end": 269.49,
+      "speaker": 0,
+      "text": "That's a fair question. I've put my own name on the callback. If nobody has called by twelve, you can call back, quote the complaint reference, and ask for the complaints team directly."
+    },
+    {
+      "start": 270.05,
+      "end": 277.17,
+      "speaker": 1,
+      "text": "Okay. I'm not happy, but at least this time there's a reference and a time."
+    },
+    {
+      "start": 277.96,
+      "end": 285.54,
+      "speaker": 0,
+      "text": "I understand. And I'm sorry again about last week. Is there anything else I can help with today?"
+    },
+    {
+      "start": 286.58,
+      "end": 289.32,
+      "speaker": 1,
+      "text": "No. Just make sure someone calls."
+    },
+    {
+      "start": 290.54,
+      "end": 293.15,
+      "speaker": 0,
+      "text": "I will. Thank you, Ms Kowalski."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 60.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 143.27,
+    "customer_talk_s": 62.81
+  },
+  "redactions": {}
+}

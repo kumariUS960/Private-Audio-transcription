@@ -1,0 +1,218 @@
+{
+  "call_id": "syn_001",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_001.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 281.1,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.14,
+      "end": 10.45,
+      "speaker": 0,
+      "text": "Good morning, thank you for calling customer care, my name is Priya Raman. Can I take your full name, please?"
+    },
+    {
+      "start": 11.67,
+      "end": 14.06,
+      "speaker": 1,
+      "text": "Yes, hi, it's Daniel Okafor."
+    },
+    {
+      "start": 15.06,
+      "end": 25.15,
+      "speaker": 0,
+      "text": "Thanks, Mr Okafor. And to find your account, could you give me the account number or the phone number on the account?"
+    },
+    {
+      "start": 26.23,
+      "end": 28.64,
+      "speaker": 1,
+      "text": "The account number is 45127739."
+    },
+    {
+      "start": 29.22,
+      "end": 37.61,
+      "speaker": 0,
+      "text": "Thank you. For security, can you confirm the first line of your address and your date of birth?"
+    },
+    {
+      "start": 38.56,
+      "end": 43.78,
+      "speaker": 1,
+      "text": "Fourteen Larch Close, and the fourteenth of March, nineteen eighty six."
+    },
+    {
+      "start": 44.45,
+      "end": 49.59,
+      "speaker": 0,
+      "text": "That's all confirmed, thank you. How can I help you today?"
+    },
+    {
+      "start": 50.42,
+      "end": 66.03,
+      "speaker": 1,
+      "text": "So I've just had my bill for this month and there's a charge on it for something called Premium Sports Pass, twelve pounds ninety nine. I've never ordered that. I don't even watch sport."
+    },
+    {
+      "start": 66.9,
+      "end": 79.61,
+      "speaker": 0,
+      "text": "I'm sorry to hear that, I can see why that would be frustrating. Let me have a look at the account and see where that charge came from."
+    },
+    {
+      "start": 80.7,
+      "end": 87.9,
+      "speaker": 1,
+      "text": "Thanks. It's not a huge amount but I want to know how it got there."
+    },
+    {
+      "start": 89.07,
+      "end": 94.27,
+      "speaker": 0,
+      "text": "Of course. Bear with me while I pull up the order history."
+    },
+    {
+      "start": 100.95,
+      "end": 110.27,
+      "speaker": 0,
+      "text": "Right, I can see the add-on was added on the second of this month through the TV app on a set-top box."
+    },
+    {
+      "start": 111.65,
+      "end": 121.9,
+      "speaker": 1,
+      "text": "The set-top box? That's in the living room. My kids might have pressed something, I suppose, but there was no PIN or anything."
+    },
+    {
+      "start": 123.19,
+      "end": 133.83,
+      "speaker": 0,
+      "text": "That's possible. Purchases on the box don't ask for a PIN unless one has been set up. It's an easy thing to happen by accident."
+    },
+    {
+      "start": 132.88,
+      "end": 135.54,
+      "speaker": 1,
+      "text": "Right, well, nobody told me that."
+    },
+    {
+      "start": 136.09,
+      "end": 149.3,
+      "speaker": 0,
+      "text": "I understand. What I can do is remove the add-on today and refund the full twelve ninety nine as a credit on your next bill. Would that be all right?"
+    },
+    {
+      "start": 150.31,
+      "end": 153.8,
+      "speaker": 1,
+      "text": "Yes, that would be great, thank you."
+    },
+    {
+      "start": 154.28,
+      "end": 159.88,
+      "speaker": 0,
+      "text": "Let me just put you on a short hold while I process that."
+    },
+    {
+      "start": 160.48,
+      "end": 205.48,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 206.18,
+      "end": 219.49,
+      "speaker": 0,
+      "text": "Thanks for holding, Mr Okafor. The Premium Sports Pass has been removed and the credit of twelve pounds ninety nine is applied. You'll see it on your next bill."
+    },
+    {
+      "start": 220.22,
+      "end": 224.15,
+      "speaker": 1,
+      "text": "Brilliant. And can I stop this happening again?"
+    },
+    {
+      "start": 224.75,
+      "end": 237.12,
+      "speaker": 0,
+      "text": "Yes, I'd recommend setting a purchase PIN on the box. I can send you the steps by text to the number ending nine one two three, or by email."
+    },
+    {
+      "start": 237.67,
+      "end": 239.64,
+      "speaker": 1,
+      "text": "Email is better, daniel.okafor@example.com."
+    },
+    {
+      "start": 240.84,
+      "end": 249.07,
+      "speaker": 0,
+      "text": "I've sent that now. It's under settings, then parental controls, then purchase PIN. It takes about a minute."
+    },
+    {
+      "start": 249.56,
+      "end": 251.85,
+      "speaker": 1,
+      "text": "Perfect, I'll do that tonight."
+    },
+    {
+      "start": 252.7,
+      "end": 267.18,
+      "speaker": 0,
+      "text": "So just to sum up, the add-on is removed, twelve ninety nine is credited to your next bill, and the PIN instructions are in your inbox. Is there anything else I can help with?"
+    },
+    {
+      "start": 267.73,
+      "end": 272.0,
+      "speaker": 1,
+      "text": "No, that's everything. Thanks, Priya, you've been really helpful."
+    },
+    {
+      "start": 272.8,
+      "end": 277.2,
+      "speaker": 0,
+      "text": "You're welcome. Thanks for calling and have a lovely day."
+    },
+    {
+      "start": 278.28,
+      "end": 279.6,
+      "speaker": 1,
+      "text": "You too, bye."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 45.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 141.4,
+    "customer_talk_s": 63.01
+  },
+  "redactions": {}
+}
