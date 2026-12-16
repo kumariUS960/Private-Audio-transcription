@@ -212,3 +212,25 @@ def test_trailing_and_leading_silence_not_counted(make_config, tmp_path):
     assert doc["stats"]["hold_method"] == "both_silent"
     assert abs(doc["stats"]["hold_time_s"] - 15.0) < 0.2           # not 5 + 15 + 25
     m.close()
+
+
+def test_backend_label_from_the_gateway(make_config):
+    """A model_info.backend label wins over the model name (the mock ASR shares the real name)."""
+    import httpx
+    from call_analytics.llm import gateway_backend
+    cfg = make_config()
+    rows = [{"model_name": "vibevoice-asr", "litellm_params": {"model": "openai/vibevoice"},
+             "model_info": {"backend": "mock-vibevoice"}}]
+    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"data": rows})))
+    assert gateway_backend(cfg, "k", client, alias="vibevoice-asr") == "mock-vibevoice"
+    rows[0]["model_info"] = {"id": "x"}
+    assert gateway_backend(cfg, "k", client, alias="vibevoice-asr") == "vibevoice"
+
+
+def test_gateway_config_labels_the_mock_asr():
+    import yaml
+    from call_analytics.config import REPO_ROOT
+    models = yaml.safe_load((REPO_ROOT / "gateway" / "litellm_config.yaml").read_text())["model_list"]
+    asr = next(m for m in models if m["model_name"] == "vibevoice-asr")
+    if ":8001" in asr["litellm_params"]["api_base"]:                 # still pointing at the mock
+        assert "mock" in asr["model_info"]["backend"]

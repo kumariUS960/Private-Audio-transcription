@@ -29,7 +29,7 @@ from typing import Callable, Iterable
 
 from .audio import CallAudio, is_silent, read_audio, require_stereo, resample, speech_intervals, to_wav_bytes
 from .config import REPO_ROOT, Config
-from .llm import batch_key
+from .llm import batch_key, gateway_backend
 from .manifest import Manifest
 from .schemas import transcript_errors
 from .stats import call_stats
@@ -150,7 +150,7 @@ def transcribe_audio(audio: CallAudio, cfg: Config, asr: AsrFn, mode: str | None
 
 
 def build_transcript(row, audio: CallAudio, speakers: list[dict], segments: list[dict], cfg: Config,
-                     mode: str) -> dict:
+                     mode: str, asr_backend: str = "unknown") -> dict:
     hold_cfg = cfg.get("hold", {}) or {}
     th = float(hold_cfg.get("silence_dbfs", -45))
     speech = [iv for c in range(audio.channels) for iv in speech_intervals(audio.channel(c), audio.sample_rate, th)]
@@ -163,7 +163,7 @@ def build_transcript(row, audio: CallAudio, speakers: list[dict], segments: list
         "source": {"type": row["source_type"], "file_name": row["file_name"], "sha256": row["sha256"]},
         "audio": {"duration_s": round(audio.duration_s, 2), "channels": audio.channels,
                   "sample_rate_hz": audio.sample_rate},
-        "processing": {"asr_model": cfg.require("asr.model"), "transcription_mode": mode,
+        "processing": {"asr_model": cfg.require("asr.model"), "asr_backend": asr_backend, "transcription_mode": mode,
                        "hotwords_version": cfg.get("asr.hotwords_version"), "redaction": None,
                        "processed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
         "speakers": speakers,
@@ -184,12 +184,15 @@ class TranscribeSummary:
 
 
 def run_transcription(cfg: Config, manifest: Manifest, limit: int | None = None, asr: AsrFn | None = None,
-                      workers: int | None = None) -> TranscribeSummary:
+                      workers: int | None = None, asr_backend: str | None = None) -> TranscribeSummary:
     rows = manifest.pending("transcribe", limit)
     s = TranscribeSummary()
     if not rows:
         return s
-    asr = asr or gateway_asr(cfg)
+    if asr is None:
+        asr = gateway_asr(cfg)
+        asr_backend = asr_backend or gateway_backend(cfg, batch_key(cfg), alias=cfg.require("asr.model"))
+    asr_backend = asr_backend or "unknown"              # never guessed
     mode = cfg.get("asr.transcription_mode", "per_channel")
     out_dir = cfg.path("raw_transcripts")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -202,7 +205,7 @@ def run_transcription(cfg: Config, manifest: Manifest, limit: int | None = None,
             speakers, segments, notes = transcribe_audio(audio, cfg, asr, mode)
             for n in notes:
                 log.info("%s: %s", fid, n)
-            doc = build_transcript(row, audio, speakers, segments, cfg, mode)
+            doc = build_transcript(row, audio, speakers, segments, cfg, mode, asr_backend)
             errors = transcript_errors(doc, tags)
             if errors:
                 raise ValueError("transcript does not match the schema: " + "; ".join(errors[:3]))

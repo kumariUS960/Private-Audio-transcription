@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M2b, M3, M4 and M5 done and committed. M6 done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M2b, M3, M4 and M5 done and committed. M6 done and committed. M7 done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -320,3 +320,25 @@ Open questions (need an answer from the business before real calls are processed
    confirm; switching to `true` removes every place name Presidio finds.
 2. **Severity rubric.** `config/severity.yaml` is the brief's placeholder (`version: v1-placeholder`).
 3. **Product names.** `redaction.keep_terms` is a placeholder list; it needs the real plan and product catalogue.
+- Built (2026-12-16): `app/dashboard/dashboard.py`, a separate app from the demo, reading only `data/analytics.sqlite`
+  (opened read-only). Numbers come from `aggregates.py`; `call_analytics/dashboard_data.py` picks filters and
+  labels, and computes no totals, averages or rates.
+  - One origin at a time (default real if any, else the origin with the most calls), plus a scenario filter.
+  - Warning banner "Synthetic data, mock model: numbers are not meaningful" when the origin is not real, or
+    any transcription or analysis backend is mock or unknown.
+  - Transcription backend: `transcribe` asks the gateway what is behind the ASR alias and stores it as
+    `processing.asr_backend`, then `calls.asr_backend` (`aggregates --asr-backend`). The mock ASR serves the
+    real model's name, so `gateway/litellm_config.yaml` labels it (`model_info.backend: mock-vibevoice`);
+    remove that label when pointing at the real vLLM. Hand-written fixtures are `fixture`.
+  - `aggregates` prints a warning when origins are mixed and `--origin` was not given.
+  - Loads nothing from the internet: system fonts, local images, and `app/dashboard/.streamlit/config.toml`
+    (bundled theme font, 127.0.0.1 only, no usage statistics), which applies to the dashboard alone.
+  - Five cards; calls, severity mix, resolution rate, sentiment change and hold time per scenario; `n` on every
+    bar; counts only below `min_group_size`; each chart has a table with its call ids.
+  - Drill-down by scenario, worst severity and outcome: summary, problems and redacted evidence quotes.
+    Model text is shown with `st.text` only. Calls left out of sentiment are listed separately.
+  - Colours: severity is one blue, darkest for Critical, fixed by severity rank; single series are blue;
+    sentiment that got worse is red. Checked with a colour-blindness validator.
+  - Run: `.venv/bin/streamlit run app/dashboard/dashboard.py` (serves http://127.0.0.1:8502)
+  - Tests: `test_dashboard.py` (loading, filters, labels, and headless `AppTest` runs with synthetic, empty and
+    missing databases).

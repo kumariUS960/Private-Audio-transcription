@@ -76,17 +76,19 @@ def batch_key(cfg: Config) -> str:
     return key
 
 
-def gateway_backend(cfg: Config, key: str, http=None) -> str:
-    """The model behind the llm.model alias, as the gateway reports it (GET /model/info), e.g.
-    "mock-llm" for the mock. "unknown" if it cannot be read; never guessed from config."""
+def gateway_backend(cfg: Config, key: str, http=None, alias: str | None = None) -> str:
+    """The model behind a gateway alias (default llm.model), as the gateway reports it
+    (GET /model/info): the entry's model_info.backend label if it has one (the mock ASR does),
+    else the model name, e.g. "mock-llm". "unknown" if it cannot be read; never guessed from
+    config."""
     import httpx
     base = cfg.require("gateway.base_url").rstrip("/")
     root = base[:-3] if base.endswith("/v1") else base
-    alias = cfg.require("llm.model")
+    alias = alias or cfg.require("llm.model")
     try:
         resp = (http or httpx).get(f"{root}/model/info", headers={"Authorization": f"Bearer {key}"}, timeout=30)
         resp.raise_for_status()
-        names = sorted({m["litellm_params"]["model"].split("/", 1)[-1]
+        names = sorted({(m.get("model_info") or {}).get("backend") or m["litellm_params"]["model"].split("/", 1)[-1]
                         for m in resp.json()["data"] if m["model_name"] == alias})
     except (httpx.HTTPError, KeyError, ValueError) as e:
         log.warning("Could not ask the gateway which model is behind %s: %s", alias, e)

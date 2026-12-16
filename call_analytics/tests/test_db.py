@@ -336,3 +336,48 @@ def test_call_detail(loaded):
     d = call_detail(conn, "syn_002")
     assert len(d["problems"]) == len(files["syn_002"]["problems"])
     assert {e["kind"] for e in d["evidence"]} >= {"problem", "sentiment"}
+
+
+def test_transcription_backend_stored_filtered_and_reported(loaded):
+    cfg, m, conn, files, docs = loaded
+    assert all_aggregates(conn)["asr_backends"] == ["fixture"]
+    for cid, asr_backend, model in (("syn_001", "mock-vibevoice", "vibevoice-asr"), ("syn_002", "vibevoice", "vibevoice-asr"),
+                                    ("syn_003", None, "vibevoice-asr")):
+        d = docs[cid]
+        d["processing"]["asr_model"] = model
+        if asr_backend:
+            d["processing"]["asr_backend"] = asr_backend
+        (cfg.path("transcripts") / f"{cid}.json").write_text(json.dumps(d))
+    conn.close()
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    assert all_aggregates(conn)["asr_backends"] == ["fixture", "mock-vibevoice", "unknown", "vibevoice"]
+    f = Filters(asr_backends=("mock-vibevoice",), min_group_size=1)
+    agg = all_aggregates(conn, f)
+    assert agg["summary"]["calls_analysed"]["call_ids"] == ["syn_001"] and agg["asr_backends"] == ["mock-vibevoice"]
+    assert all(r["asr_backends"] == ["mock-vibevoice"] for r in walk(agg) if "asr_backends" in r)
+    conn.close()
+
+
+@pytest.mark.parametrize("origins,extra,warns", [
+    (("synthetic_text", "synthetic_audio"), [], True),
+    (("synthetic_text", "synthetic_audio"), ["--origin", "synthetic_text"], False),
+    (("synthetic_text", "synthetic_audio"), ["--origin", "synthetic_text", "--origin", "synthetic_audio"], False),
+    (("synthetic_text",), [], False),
+])
+def test_cli_warns_when_origins_are_mixed(loaded, capsys, origins, extra, warns):
+    import yaml
+    from call_analytics.__main__ import main
+    cfg, m, conn = loaded[:3]
+    if len(origins) > 1:
+        conn.execute("UPDATE calls SET origin='synthetic_audio' WHERE call_id='syn_001'")
+        conn.commit()
+    path = cfg.path("data_dir").parent / "test_config.yaml"
+    path.write_text(yaml.safe_dump(cfg.data))
+    capsys.readouterr()
+    assert main(["aggregates", "--config", str(path), *extra]) == 0
+    assert ("origins are mixed" in capsys.readouterr().out) == warns
+    assert main(["aggregates", "--config", str(path), "--json", *extra]) == 0
+    out = capsys.readouterr()
+    json.loads(out.out)
+    assert ("origins are mixed" in out.err) == warns

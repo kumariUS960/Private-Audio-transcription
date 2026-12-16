@@ -1,0 +1,24 @@
+# Call analytics dashboard only. Streamlit reads this because it sits next to the script; it
+# overrides the project .streamlit/config.toml, which the demo app keeps using.
+# Nothing here may make the browser or server contact another machine.
+
+[theme]
+base = "light"
+primaryColor = "#1F5BF0"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B2828"
+linkColor = "#1F5BF0"
+borderColor = "#E2E8F0"
+baseRadius = "2px"
+font = "sans-serif"          # the font bundled with Streamlit
+
+[server]
+address = "127.0.0.1"        # this machine only
+port = 8502
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

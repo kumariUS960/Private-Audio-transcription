@@ -97,6 +97,10 @@
         "asr_model": {
           "type": "string"
         },
+        "asr_backend": {
+          "type": "string",
+          "description": "Model behind the asr_model alias when the call was transcribed (mock or real name)."
+        },
         "transcription_mode": {
           "enum": [
             "per_channel",

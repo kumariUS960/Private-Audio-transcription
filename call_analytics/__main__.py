@@ -143,6 +143,13 @@ def _ids(ids: list[str], limit: int = 6) -> str:
     return ", ".join(ids[:limit]) + (f", +{len(ids) - limit} more" if len(ids) > limit else "")
 
 
+def _warn_mixed_origins(args, origins: set[str]) -> None:
+    if args.origin or len(origins) < 2:
+        return
+    print(f"WARNING: origins are mixed in these numbers ({', '.join(sorted(origins))}). Use --origin to see one.",
+          file=sys.stderr if args.json else sys.stdout)       # keep --json output valid
+
+
 def cmd_aggregates(args, cfg) -> int:
     import json as _json
     from .aggregates import Filters, all_aggregates, drill_down
@@ -151,12 +158,13 @@ def cmd_aggregates(args, cfg) -> int:
     if not path.exists():
         print(f"No analytics database yet ({path}). Run: python -m call_analytics load-db")
         return 0
-    f = Filters(origins=args.origin, backends=args.backend,
+    f = Filters(origins=args.origin, backends=args.backend, asr_backends=args.asr_backend,
                 scenario=args.scenario, min_group_size=int(cfg.get("aggregates.min_group_size", 5)))
     conn = connect(path)
     try:
         if args.scenario or args.severity or args.outcome:
             rows = drill_down(conn, f, args.severity, args.outcome)
+            _warn_mixed_origins(args, {r["origin"] for r in rows})
             if args.json:
                 print(_json.dumps(rows, indent=2))
             else:
@@ -168,6 +176,7 @@ def cmd_aggregates(args, cfg) -> int:
         agg = all_aggregates(conn, f)
     finally:
         conn.close()
+    _warn_mixed_origins(args, {o for o, n in agg["summary"]["by_origin"].items() if n})
     if args.json:
         print(_json.dumps(agg, indent=2))
         return 0
@@ -175,6 +184,7 @@ def cmd_aggregates(args, cfg) -> int:
     print(f"Origins: {', '.join(agg['origins'])}  (calls: " +
           ", ".join(f"{k} {v}" for k, v in s["by_origin"].items()) + ")")
     print(f"Analysis backends: {', '.join(agg['backends']) or 'none'}")
+    print(f"Transcription backends: {', '.join(agg['asr_backends']) or 'none'}")
     print(f"Groups under {agg['min_group_size']} calls show counts only.\n")
 
     def pct(card: dict) -> str:
@@ -321,6 +331,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Only calls of this origin (repeat for several; default all)")
     pq.add_argument("--backend", action="append",
                     help="Only calls analysed by this backend, e.g. mock-llm (repeat for several)")
+    pq.add_argument("--asr-backend", action="append",
+                    help="Only calls transcribed by this backend, e.g. mock-vibevoice (repeat for several)")
     pq.add_argument("--json", action="store_true", help="Print JSON with every call id")
     pq.add_argument("--scenario", help="Drill down: list the calls of this scenario")
     pq.add_argument("--severity", help="Drill down: calls whose worst problem has this severity")

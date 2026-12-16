@@ -26,7 +26,7 @@ from pathlib import Path
 from .config import Config
 from .manifest import ORIGINS
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 TABLES = ("evidence", "problems", "segments", "call_analysis", "calls", "scenarios")
 
 BEHAVIOURS = ("verified_identity", "acknowledged_problem", "explained_cause", "set_expectations",
@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS calls (
     channels            INTEGER,
     sample_rate_hz      INTEGER,
     transcription_mode  TEXT,
-    asr_model           TEXT,
+    asr_model           TEXT,               -- the gateway alias used
+    asr_backend         TEXT NOT NULL,      -- the model behind it, "fixture" (hand written), or unknown
     redaction           TEXT,
     redaction_count     INTEGER NOT NULL DEFAULT 0,
     hold_time_s         REAL,
@@ -166,6 +167,13 @@ def _ensure_scenario(conn: sqlite3.Connection, name: str | None) -> None:
                      "VALUES (?, 'not in the current list', ?, 'scenario', NULL)", (name, pos))
 
 
+def asr_backend_of(processing: dict) -> str:
+    """Which model transcribed the call. Hand-written fixtures were never transcribed."""
+    if processing.get("asr_backend"):
+        return processing["asr_backend"]
+    return "fixture" if processing.get("asr_model") == "synthetic-fixture" else "unknown"
+
+
 def backend_of(meta: dict) -> str:
     """Which model produced this analysis. A scenario reclassified on another backend is
     shown as both, e.g. "model-a+mock-llm"."""
@@ -182,10 +190,10 @@ def load_call(conn: sqlite3.Connection, analysis: dict, doc: dict, origin: str, 
     stats, audio, proc = doc["stats"], doc["audio"], doc["processing"]
     conn.execute(
         "INSERT INTO calls (call_id, origin, synthetic, source_type, duration_s, channels, sample_rate_hz, "
-        "transcription_mode, asr_model, redaction, redaction_count, hold_time_s, hold_method, agent_talk_s, "
-        "customer_talk_s, loaded_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "transcription_mode, asr_model, asr_backend, redaction, redaction_count, hold_time_s, hold_method, agent_talk_s, "
+        "customer_talk_s, loaded_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (cid, origin, int(origin != "real"), doc["source"]["type"], audio["duration_s"], audio["channels"],
-         audio["sample_rate_hz"], proc.get("transcription_mode"), proc.get("asr_model"), proc.get("redaction"),
+         audio["sample_rate_hz"], proc.get("transcription_mode"), proc.get("asr_model"), asr_backend_of(proc), proc.get("redaction"),
          sum(doc.get("redactions", {}).values()), stats["hold_time_s"], stats["hold_method"],
          stats["agent_talk_s"], stats["customer_talk_s"], datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
 
@@ -277,3 +285,25 @@ def load_db(cfg: Config, manifest=None) -> LoadSummary:
     finally:
         conn.close()
     return s
+
+
+class NoDatabase(Exception):
+    """There is no usable analytics database yet."""
+
+
+def connect_readonly(path: str | Path) -> sqlite3.Connection:
+    """For readers (the dashboard): never creates, changes or drops anything."""
+    path = Path(path).resolve()
+    if not path.is_file():
+        raise NoDatabase(f"no analytics database at {path}")
+    conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+    except sqlite3.DatabaseError as e:
+        conn.close()
+        raise NoDatabase(f"{path} is not a database: {e}") from e
+    if version != SCHEMA_VERSION:
+        conn.close()
+        raise NoDatabase(f"{path} has layout {version}, this code needs {SCHEMA_VERSION}")
+    return conn

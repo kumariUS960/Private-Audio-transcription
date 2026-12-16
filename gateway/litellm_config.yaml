@@ -14,6 +14,10 @@ model_list:
       api_base: http://localhost:8001/v1   # mock; real vLLM: http://<gpu-host>:8000/v1
       api_key: "not-needed"
       timeout: 3600                        # long audio
+    model_info:
+      # The mock ASR serves the same model name as the real one, so it is labelled here; call_analytics
+      # records this per call. REMOVE model_info when api_base points at the real vLLM.
+      backend: mock-vibevoice
 
   # Call analytics text model (M4). Only call_analytics uses this alias; the demo never calls it.
   # Mock: python gateway/mock_llm.py (port 8002). Real: a local vLLM text model with
