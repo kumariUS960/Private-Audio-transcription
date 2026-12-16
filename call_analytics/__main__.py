@@ -1,6 +1,7 @@
 """Command line entry point.
 
     python -m call_analytics ingest --source ./data/incoming
+    python -m call_analytics transcribe
     python -m call_analytics redact
     python -m call_analytics analyse [--reanalyse]
     python -m call_analytics classify
@@ -33,6 +34,19 @@ def cmd_ingest(args, cfg) -> int:
     with Manifest(cfg.path("manifest_db")) as m:
         summary = ingest(source, m, cfg.path("data_dir") / "downloads", limit=args.limit)
     print(f"Ingest: {summary.line()}")
+    return 1 if summary.failed else 0
+
+
+def cmd_transcribe(args, cfg) -> int:
+    from .llm import LLMError
+    from .transcribe_calls import run_transcription
+    try:
+        with Manifest(cfg.path("manifest_db")) as m:
+            summary = run_transcription(cfg, m, limit=args.limit)
+    except LLMError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 2
+    print(f"Transcribe ({cfg.get('asr.transcription_mode', 'per_channel')}): {summary.line()}")
     return 1 if summary.failed else 0
 
 
@@ -111,6 +125,18 @@ def cmd_analysis_report(args, cfg) -> int:
     return 0
 
 
+def cmd_check_gateway(args, cfg) -> int:
+    from .gateway_check import check_gateway
+    from .llm import LLMError
+    try:
+        result = check_gateway(cfg)
+    except LLMError as e:
+        print(f"FAIL  {e}")
+        return 1
+    print("\n".join(result.lines))
+    return 0 if result.ok else 1
+
+
 def cmd_status(args, cfg) -> int:
     db = cfg.path("manifest_db")
     if not db.exists():
@@ -122,9 +148,11 @@ def cmd_status(args, cfg) -> int:
         for status, n in counts.items():
             print(f"  {status:<12} {n}")
         print(f"  {'total':<12} {sum(counts.values())}")
-        synthetic = sum(1 for r in m.rows() if r["synthetic"])
-        if synthetic:
-            print(f"  of which synthetic (fixtures): {synthetic}")
+        labels = {"synthetic_text": "synthetic transcripts (fixtures)",
+                  "synthetic_audio": "synthetic audio (built from demo clips)"}
+        for origin, n in sorted(m.origins().items()):
+            if origin in labels:
+                print(f"  of which {labels[origin]}: {n}")
         for stage, n in sorted(m.failed_by_stage().items()):
             print(f"  failed in {stage}: {n}")
         dups = m.duplicates()
@@ -159,6 +187,11 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--limit", type=int, default=None, help="Add at most N new recordings")
     pi.set_defaults(func=cmd_ingest)
 
+    pt = sub.add_parser("transcribe", parents=[common],
+                        help="Transcribe registered recordings through the gateway (stereo, per channel)")
+    pt.add_argument("--limit", type=int, default=None, help="Transcribe at most N recordings")
+    pt.set_defaults(func=cmd_transcribe)
+
     pr = sub.add_parser("redact", parents=[common],
                         help="Remove personal details from transcribed calls (Presidio)")
     pr.add_argument("--limit", type=int, default=None, help="Redact at most N calls")
@@ -189,6 +222,10 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Compare analyses with the expected labels of the synthetic calls")
     pv.add_argument("--analysis-dir", type=Path, default=None, help="Folder of analysis files (default paths.analysis)")
     pv.set_defaults(func=cmd_analysis_report, quiet_channels=True)
+
+    pg = sub.add_parser("check-gateway", parents=[common],
+                        help="Check the gateway sees the batch key, and refuses an invalid key")
+    pg.set_defaults(func=cmd_check_gateway, quiet_channels=True)
 
     ps = sub.add_parser("status", parents=[common], help="Show how many recordings are at each stage")
     ps.set_defaults(func=cmd_status, quiet_channels=True)

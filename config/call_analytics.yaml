@@ -24,7 +24,8 @@ channels:
 
 gateway:
   base_url: http://localhost:4000/v1
-  api_key_env: CALL_ANALYTICS_API_KEY    # the dedicated batch key (see docs/runbook.md)
+  api_key_env: CALL_ANALYTICS_API_KEY     # the dedicated batch key (see docs/runbook.md)
+  batch_key_alias: call-analytics-batch   # check-gateway verifies the key above has this alias
 
 asr:
   model: vibevoice-asr
@@ -33,12 +34,15 @@ asr:
   hotwords_file: config/hotwords.txt
   hotwords_version: v1
   workers: 2
+  silent_channel_dbfs: -50               # a channel quieter than this throughout is not sent to ASR
+  max_rate_waits: 10                     # HTTP 429 from the gateway: wait Retry-After, up to this many times
 
 non_speech_tags: ["[Music]", "[Silence]", "[Noise]"]
 
 hold:
   music_tags: ["[Music]"]
   silence_threshold_s: 10                # fallback: both channels silent longer than this
+  silence_dbfs: -45                      # below this a 30 ms frame counts as silent (audio energy)
 
 llm:
   model: call-analytics-llm          # gateway alias (gateway/litellm_config.yaml)

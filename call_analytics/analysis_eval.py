@@ -53,15 +53,23 @@ class AnalysisReport:
         n = len(self.scenarios_seen)
         return sum(s == self.other for s in self.scenarios_seen) / n if n else 0.0
 
+    def scored(self, name: str) -> list[dict]:
+        """Rows where the field could be scored (mood: only calls with sentiment)."""
+        return [r for r in self.rows if r[name]["ok"] is not None]
+
     def accuracy(self, name: str) -> float:
-        return sum(r[name]["ok"] for r in self.rows) / len(self.rows) if self.rows else 0.0
+        rows = self.scored(name)
+        return sum(r[name]["ok"] for r in rows) / len(rows) if rows else 0.0
 
     def markdown(self) -> str:
         n = len(self.rows)
         lines = [f"Calls scored: {n}" + (f" (no analysis yet for: {', '.join(self.missing)})" if self.missing else ""),
                  "", "| Field | Correct | Accuracy |", "|---|---|---|"]
         for f in FIELDS:
-            lines.append(f"| {f} | {sum(r[f]['ok'] for r in self.rows)} / {n} | {self.accuracy(f):.0%} |")
+            rows = self.scored(f)
+            skipped = n - len(rows)
+            note = f" ({skipped} without sentiment, not scored)" if skipped else ""
+            lines.append(f"| {f} | {sum(r[f]['ok'] for r in rows)} / {len(rows)}{note} | {self.accuracy(f):.0%} |")
         share = self.quotes_found / self.quotes_total if self.quotes_total else 0
         n_other = sum(s == self.other for s in self.scenarios_seen)
         n_uncl = sum(s == self.unclassified for s in self.scenarios_seen)
@@ -73,8 +81,9 @@ class AnalysisReport:
                   "| Call | Scenario (expected / got) | Outcome | Severity | Mood (expected / lowest score) |",
                   "|---|---|---|---|---|"]
         for r in self.rows:
-            cells = [f"{'' if r[f]['ok'] else '**'}{r[f]['expected']} / {r[f]['got']}{'' if r[f]['ok'] else '**'}"
-                     for f in FIELDS]
+            cells = [f"{'' if r[f]['ok'] is not False else '**'}{r[f]['expected']} / "
+                     f"{'n/a' if r[f]['got'] is None and r[f]['ok'] is None else r[f]['got']}"
+                     f"{'' if r[f]['ok'] is not False else '**'}" for f in FIELDS]
             lines.append(f"| {r['call_id']} | " + " | ".join(cells) + " |")
         return "\n".join(lines)
 
@@ -107,7 +116,8 @@ def evaluate_analysis(analysis_dir: Path, severity_levels: list[str], scenarios=
             continue
         a = json.loads(path.read_text(encoding="utf-8"))
         worst = min((p["severity"] for p in a["problems"]), key=lambda s: rank.get(s, len(rank)))
-        lowest = min(a["sentiment"][k]["score"] for k in ("start", "middle", "end"))
+        sentiment = a.get("sentiment")      # null when the call has no customer speech or unknown roles
+        lowest = min(sentiment[k]["score"] for k in ("start", "middle", "end")) if sentiment else None
         got = a.get("scenario")
         rep.rows.append({
             "call_id": call_id,
@@ -116,7 +126,7 @@ def evaluate_analysis(analysis_dir: Path, severity_levels: list[str], scenarios=
                         "ok": a["resolution"]["outcome"] == exp["outcome"]},
             "severity": {"expected": exp["severity"], "got": worst, "ok": worst == exp["severity"]},
             "mood": {"expected": exp["customer_mood"], "got": lowest,
-                     "ok": mood_matches(exp["customer_mood"], lowest)},
+                     "ok": None if lowest is None else mood_matches(exp["customer_mood"], lowest)},
         })
         meta = a.get("meta", {})
         rep.quotes_found += meta.get("quotes_found", 0)

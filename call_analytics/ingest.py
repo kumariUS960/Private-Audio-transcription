@@ -40,6 +40,18 @@ def make_source(cfg: Config, source: str | Path | None = None) -> RecordingSourc
     return LocalFolderSource(folder, cfg.extensions(), recursive=cfg.get("ingest.recursive", True))
 
 
+def synthetic_audio_marker(audio_path: Path) -> bool:
+    """A test recording built from demo audio has <file>.synthetic.json next to it
+    (fixtures/audio/make_stereo.py). Real recordings never do."""
+    marker = Path(audio_path).with_name(Path(audio_path).name + ".synthetic.json")
+    if not marker.exists():
+        return False
+    try:
+        return json.loads(marker.read_text(encoding="utf-8")).get("synthetic_audio") is True
+    except ValueError:
+        return False
+
+
 def ingest(source: RecordingSource, manifest: Manifest, download_dir: Path,
            limit: int | None = None) -> IngestSummary:
     s = IngestSummary()
@@ -61,9 +73,10 @@ def ingest(source: RecordingSource, manifest: Manifest, download_dir: Path,
             manifest.add_ingest_error(item.source_type, item.source_ref, f"{type(e).__name__}: {e}")
             log.error("Could not read %s: %s", item.source_ref, e)
             continue
+        origin = "synthetic_audio" if synthetic_audio_marker(path) else "real"
         fid, inserted = manifest.add(sha256=digest, file_name=item.file_name, size=item.size,
                                      source_type=item.source_type, source_ref=item.source_ref,
-                                     source_modified=item.modified, audio_path=str(path))
+                                     source_modified=item.modified, audio_path=str(path), origin=origin)
         if inserted:
             s.added += 1
             log.info("Added %s as %s", item.source_ref, fid)

@@ -40,3 +40,18 @@ def test_mood_mapping():
     assert mood_matches("angry", -2) and not mood_matches("angry", -1)
     assert mood_matches("anxious", -1) and mood_matches("frustrated", -1)
     assert mood_matches("calm", 0) and mood_matches("positive", 2) and not mood_matches("positive", 0)
+
+
+def test_calls_without_sentiment_are_counted_but_not_scored_for_mood(tmp_path):
+    out = tmp_path / "analysis"
+    write(out, "syn_001", "resolved_on_call", ["Medium"], [0, 0, 0], "Billing dispute")
+    write(out, "syn_002", "escalated", ["Critical"], [0, 0, 0], "Payment or double charge")
+    a = json.loads((out / "syn_002.json").read_text())
+    a["sentiment"] = None
+    (out / "syn_002.json").write_text(json.dumps(a))
+    rep = evaluate_analysis(out, LEVELS)
+    assert len(rep.rows) == 2 and rep.accuracy("outcome") == 1.0      # counted in totals
+    assert len(rep.scored("mood")) == 1 and rep.accuracy("mood") == 1.0
+    text = rep.markdown()
+    assert "| mood | 1 / 1 (1 without sentiment, not scored) | 100% |" in text
+    assert "angry / n/a" in text

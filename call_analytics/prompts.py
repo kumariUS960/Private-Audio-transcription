@@ -47,10 +47,28 @@ def transcript_lines(doc: dict) -> list[str]:
     return out
 
 
-def build_messages(doc: dict, rubric: dict) -> list[dict]:
+SKIP_SENTIMENT = {
+    "no_customer_speech": "This call has no customer speech, so there is no sentiment field to fill.",
+    "roles_unknown": "Who is the agent and who is the customer is not known in this transcript (one mixed "
+                     "recording), so there is no sentiment field to fill and every line is labelled UNKNOWN.",
+}
+
+
+def build_messages(doc: dict, rubric: dict, speech: str = "customer_present") -> list[dict]:
+    """`speech` (analyse.speech_status): without customer speech, or without known roles,
+    the sentiment field and its rules are left out of the prompt (and out of the schema)."""
+    with_sentiment = speech not in SKIP_SENTIMENT
     levels = "\n".join(f"- {lvl['name']}: {lvl['description']}" for lvl in rubric["levels"])
     outcomes = "\n".join(f"  - {k}: {v}" for k, v in OUTCOMES.items())
     behaviours = "\n".join(f"  - {k}: {v}" for k, v in BEHAVIOURS.items())
+    if with_sentiment:
+        sentiment_field = ("- sentiment: the customer's mood at the start, in the middle and at the end of the "
+                           "call, each a\n  score from -2 (very negative) to +2 (very positive) with evidence.\n")
+        sentiment_also = " (and sentiment evidence)"
+        sentiment_rule = "- Sentiment evidence must come from a CUSTOMER line in that part of the call.\n"
+    else:
+        sentiment_field, sentiment_also = f"Note: {SKIP_SENTIMENT[speech]}\n", ""
+        sentiment_rule = ""
     user = f"""Analyse this customer care call and return one JSON object with these fields.
 
 - call_reason: one sentence of 15 to 20 words giving the single main reason the customer called.
@@ -63,15 +81,12 @@ def build_messages(doc: dict, rubric: dict) -> list[dict]:
   sorted or that the next steps were acceptable.
 - agent_behaviours: true or false for each of
 {behaviours}
-- sentiment: the customer's mood at the start, in the middle and at the end of the call, each a
-  score from -2 (very negative) to +2 (very positive) with evidence.
-
+{sentiment_field}
 Evidence rules:
-- evidence.quote (and sentiment evidence) must be words copied exactly from ONE transcript line:
+- evidence.quote{sentiment_also} must be words copied exactly from ONE transcript line:
   same words, same spelling, no "..." and nothing added. Short quotes of 4 to 12 words are best.
 - evidence.start is the start time, in seconds, of the line the quote comes from.
-- Sentiment evidence must come from a CUSTOMER line in that part of the call.
-
+{sentiment_rule}
 Severity rubric (version {rubric.get('version', 'unversioned')}):
 {levels}
 

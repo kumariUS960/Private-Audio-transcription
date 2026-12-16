@@ -99,3 +99,10 @@ def redacted_fixtures(make_config):
         m.mark_done(row["file_id"], "redact")
     yield cfg, m
     m.close()
+
+
+@pytest.fixture(autouse=True)
+def no_dotenv(monkeypatch):
+    """Tests never read the developer's .env (it holds the real batch key)."""
+    import call_analytics.llm as llm_mod
+    monkeypatch.setattr(llm_mod, "load_dotenv", lambda *a, **k: False)

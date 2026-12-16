@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3, M4 and M5 done and committed. M2b in progress.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3, M4 and M5 done and committed. M2b done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -163,6 +163,34 @@ Add:
 - `fixtures/audio/make_stereo.py`: builds a short synthetic stereo WAV (tones and silence) for tests; no real audio
 - Tests: `test_audio.py`, `test_transcribe_calls.py` (ASR mocked, both modes, both hold methods)
 Change: `gateway/mock_backend.py`: opt-in `MOCK_TAGS=1` that adds a `[Music]` segment. Off by default.
+- Built (2026-12-16): as above, plus:
+  - Hold fallback: speech periods are measured from the audio energy of both channels (`hold.silence_dbfs`,
+    30 ms frames) and passed to `stats.hold_time`, so the result does not depend on ASR timing.
+  - A channel that is silent throughout (`asr.silent_channel_dbfs`) is not sent to the ASR model.
+  - Origin: the manifest and transcripts record `origin` = `real`, `synthetic_text` (fixtures) or
+    `synthetic_audio`. `make_stereo.py` writes `<file>.synthetic.json` next to each test file; ingest marks those
+    recordings `synthetic_audio`. `status` shows the counts; old manifests get the column on open.
+  - Test audio: `fixtures/audio/make_stereo.py` builds 4 files from the demo clips in `samples/` into
+    `data/test_audio/` (git-ignored, not committed): team meeting on the agent channel with a silent customer
+    channel; a two-party call with a 15 s hold and 3 s of silence at each end (each clip trimmed of its own
+    quiet); the same at 8 kHz; a mono file. Unit tests use generated tones.
+  - Hold counts only gaps between the first and last speech of the call; leading and trailing silence is not hold.
+  - No customer speech (customer channel silent, or no customer lines) or unknown roles (`mono_mix`): the
+    extraction prompt and schema leave out sentiment, `sentiment` is stored as null, `meta.speech` is
+    `no_customer_speech` or `roles_unknown` and is also a flag; no sentiment quote flags. These calls count in
+    totals; `analysis-report` (and M6 averages) leave them out of mood and sentiment.
+  - Batch key proof: `check-gateway` asks the gateway who the configured key is (`/key/info`: alias
+    `call-analytics-batch`, both models) and sends one request with an invalid key (refused, 401). After a run,
+    the gateway's spend log (`"LiteLLM_SpendLogs"` joined with `"LiteLLM_VerificationToken"`) shows every request
+    under `call-analytics-batch`. It is written in batches about once a minute and `startTime` is UTC; an earlier
+    check compared it with local time (IST) and wrongly found nothing.
+  - Not done: `MOCK_TAGS=1` in `gateway/mock_backend.py`. The `[Music]` path is covered by unit tests with a fake
+    ASR instead, so the gateway folder is unchanged in M2b.
+  - End to end through the gateway with the batch key and the mock ASR (`ingest`, `transcribe`, `redact`, `analyse`
+    with classification, `classify`): 3 stereo files transcribed, redacted, analysed; the mono file failed in
+    `per_channel` with the intended message and went through in `mono_mix`. Hold time 15.0 s (`both_silent`) on
+    the hold files at 16 and 8 kHz. Limits seen: the mock ASR ignores the audio and returns its fixed meeting script
+    for each channel stretched over the whole file, so text and talk times are meaningless until the real model.
 
 ### M3: Redaction
 Add:

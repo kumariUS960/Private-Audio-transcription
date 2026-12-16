@@ -113,6 +113,10 @@ Settings: `config/call_analytics.yaml`. Data goes to `data/` (git-ignored).
 python -m call_analytics ingest --source ./data/incoming   # register recordings (safe to rerun)
 python -m call_analytics status                            # how many at each stage
 python -m call_analytics ingest --from-fixtures            # 12 synthetic calls, no audio or GPU needed
+python fixtures/audio/make_stereo.py                       # synthetic stereo test calls from samples/ into data/test_audio
+python -m call_analytics ingest --source data/test_audio   # registered as origin synthetic_audio
+python -m call_analytics transcribe                        # stereo: each channel through the gateway, one timeline
+python -m call_analytics check-gateway                     # the gateway sees the batch key and refuses a bad key
 python -m call_analytics redact                            # remove personal details (Presidio)
 python -m call_analytics redaction-report                  # recall on planted details, and what must be kept
 python -m call_analytics analyse                           # per-call LLM analysis through the gateway

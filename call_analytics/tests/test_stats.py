@@ -39,3 +39,10 @@ def test_talk_time_per_role():
     segs = [seg(0, 5, 0), seg(4, 9, 1), seg(10, 12, 0), seg(13, 20, None, "[Music]")]
     st = call_stats(segs, SPEAKERS, ["[Music]"], 10)
     assert st == {"hold_time_s": 7.0, "hold_method": "music_tags", "agent_talk_s": 7.0, "customer_talk_s": 5.0}
+
+
+def test_leading_and_trailing_silence_is_not_hold():
+    from call_analytics.stats import hold_time
+    speech = [(30.0, 40.0), (55.0, 60.0)]          # 30 s silent before, 15 s gap, then silence to 120 s
+    assert hold_time([], ["[Music]"], 10, speech) == (15.0, "both_silent")
+    assert hold_time([], ["[Music]"], 10, [(30.0, 40.0)]) == (0.0, "none")

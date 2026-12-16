@@ -184,7 +184,9 @@ def respond(body: dict) -> str:
     options = schema.get("properties", {}).get("scenario", {}).get("enum")
     if options and "problems" not in schema.get("properties", {}):
         return json.dumps(classify(prompt, options), ensure_ascii=False)
-    return json.dumps(analyse(prompt, schema), ensure_ascii=False)
+    wanted = schema.get("properties", {})
+    answer = {k: v for k, v in analyse(prompt, schema).items() if k in wanted}   # only fields asked for
+    return json.dumps(answer, ensure_ascii=False)
 
 
 # --------------------------------------------------------------------------- #

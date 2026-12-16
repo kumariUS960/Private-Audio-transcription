@@ -193,4 +193,4 @@ def test_cli_from_fixtures(make_config, tmp_path, capsys):
     assert "added 12" in capsys.readouterr().out
     assert main(["status", "--config", str(cfg_file)]) == 0
     out = capsys.readouterr().out
-    assert "transcribed  12" in out and "synthetic (fixtures): 12" in out
+    assert "transcribed  12" in out and "synthetic transcripts (fixtures): 12" in out

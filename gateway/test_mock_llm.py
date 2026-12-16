@@ -27,7 +27,8 @@ assert out["resolution"]["confirmed_with_customer"] is True
 assert 15 <= len(out["call_reason"].split()) <= 20
 body = {"messages": [{"role": "user", "content": PROMPT}],
         "response_format": {"type": "json_schema", "json_schema": {"name": "a", "schema": SCHEMA}}}
-assert json.loads(respond(body)) == out
+# the reply holds only the fields the schema asks for (sentiment is left out for calls without customer speech)
+assert json.loads(respond(body)) == {k: v for k, v in out.items() if k in SCHEMA["properties"]}
 print("mock llm OK")
 
 # scenario choice: only names offered in the enum, keyword match on customer lines, else the last (Other)

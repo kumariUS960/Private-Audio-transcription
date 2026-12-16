@@ -164,3 +164,50 @@ def test_reanalyse(redacted_fixtures):
     s = run_analysis(cfg, m, llm=LLMClient(cfg, client=fake), reanalyse=True)
     assert s.done == 12 and len(fake.requests) == 24              # extraction + scenario per call
     assert m.counts()["analysed"] == 12
+
+
+# ---- calls without customer speech or with unknown roles ------------------------------
+from call_analytics.analyse import analyse_call, speech_status, without_sentiment  # noqa: E402
+
+
+def doc_variant(kind):
+    doc = json.loads(json.dumps(DOC))
+    if kind == "no_customer":
+        doc["segments"] = [s for s in doc["segments"] if s["speaker"] != 1]
+    elif kind == "unknown":
+        doc["speakers"] = [{"id": 0, "role": "unknown", "role_source": "model", "channel": None},
+                           {"id": 1, "role": "unknown", "role_source": "model", "channel": None}]
+    return doc
+
+
+def test_speech_status():
+    assert speech_status(DOC) == "customer_present"
+    assert speech_status(doc_variant("no_customer")) == "no_customer_speech"
+    assert speech_status(doc_variant("unknown")) == "roles_unknown"
+
+
+@pytest.mark.parametrize("kind, status", [("no_customer", "no_customer_speech"), ("unknown", "roles_unknown")])
+def test_no_sentiment_when_no_customer_or_unknown_roles(make_config, kind, status):
+    fake = FakeClient()
+    llm = LLMClient(make_config(), client=fake)
+    schema = analysis_schema(RUBRIC)
+    a = analyse_call(doc_variant(kind), llm, RUBRIC, schema)
+    sent = fake.requests[0]
+    assert "sentiment" not in sent["response_format"]["json_schema"]["schema"]["properties"]
+    assert "sentiment" not in sent["response_format"]["json_schema"]["schema"]["required"]
+    assert "- sentiment:" not in sent["messages"][1]["content"] and "no sentiment field" in sent["messages"][1]["content"]
+    assert a["sentiment"] is None and a["meta"]["speech"] == status
+    assert status in a["meta"]["flags"]
+    assert not any("wrong_speaker" in f for f in a["meta"]["flags"])
+    assert not any(c["path"].startswith("sentiment") for c in a["meta"]["evidence_checks"])
+
+
+def test_customer_present_keeps_sentiment(make_config):
+    a = analyse_call(DOC, LLMClient(make_config(), client=FakeClient()), RUBRIC, analysis_schema(RUBRIC))
+    assert a["sentiment"] and a["meta"]["speech"] == "customer_present" and a["meta"]["flags"] == []
+
+
+def test_without_sentiment_schema():
+    s = without_sentiment(analysis_schema(RUBRIC))
+    assert "sentiment" not in s["properties"] and "sentiment" not in s["required"]
+    assert "sentiment" in analysis_schema(RUBRIC)["properties"]          # original untouched

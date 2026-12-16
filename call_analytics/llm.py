@@ -62,6 +62,7 @@ def _retry_after(err: Exception, default: float = 5.0) -> float:
 def batch_key(cfg: Config) -> str:
     """The dedicated batch key (plan decision 2). No fallback: a demo key would share the demo's
     limits, so it is refused; the master key works but only with a warning (local runs)."""
+    load_dotenv()                      # .env (git-ignored) holds the key on a dev machine
     key_env = cfg.get("gateway.api_key_env", "CALL_ANALYTICS_API_KEY")
     key = os.getenv(key_env)
     if not key:

@@ -78,6 +78,7 @@
       }
     },
     "sentiment": {
+      "description": "Sent to the model only when the call has customer speech with known roles; stored as null otherwise (meta.speech says why).",
       "type": "object",
       "additionalProperties": false,
       "required": ["start", "middle", "end"],

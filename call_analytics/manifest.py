@@ -24,6 +24,8 @@ STAGES = {
     "analyse": ("redacted", "analysed"),
 }
 
+ORIGINS = ("real", "synthetic_text", "synthetic_audio")
+
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS manifest (
     file_id          TEXT PRIMARY KEY,
@@ -35,6 +37,8 @@ CREATE TABLE IF NOT EXISTS manifest (
     source_modified  REAL,
     audio_path       TEXT,
     synthetic        INTEGER NOT NULL DEFAULT 0,
+    origin           TEXT NOT NULL DEFAULT 'real'
+                     CHECK (origin IN ('real', 'synthetic_text', 'synthetic_audio')),
     status           TEXT NOT NULL DEFAULT 'new'
                      CHECK (status IN ({", ".join(f"'{s}'" for s in STATUSES)})),
     failed_stage     TEXT,
@@ -95,6 +99,10 @@ class Manifest:
             if self.path != Path(":memory:"):
                 self.conn.execute("PRAGMA journal_mode=WAL")
             self.conn.executescript(SCHEMA)
+            cols = {r[1] for r in self.conn.execute("PRAGMA table_info(manifest)")}
+            if "origin" not in cols:      # manifests made before M2b
+                self.conn.execute("ALTER TABLE manifest ADD COLUMN origin TEXT NOT NULL DEFAULT 'real'")
+                self.conn.execute("UPDATE manifest SET origin='synthetic_text' WHERE synthetic=1")
 
     def close(self) -> None:
         self.conn.close()
@@ -143,7 +151,7 @@ class Manifest:
 
     def add(self, *, sha256: str, file_name: str, size: int, source_type: str, source_ref: str,
             source_modified: float | None = None, audio_path: str | None = None,
-            synthetic: bool = False, status: str = "new",
+            synthetic: bool = False, origin: str | None = None, status: str = "new",
             file_id: str | None = None) -> tuple[str, bool]:
         """Register a recording. Returns (file_id, inserted). inserted is False for a duplicate.
 
@@ -152,15 +160,19 @@ class Manifest:
         if status not in STATUSES or status == "failed":
             raise ValueError(f"cannot add a recording with status {status!r}")
         fid = file_id or file_id_for(sha256)
+        origin = origin or ("synthetic_text" if synthetic else "real")
+        if origin not in ORIGINS:
+            raise ValueError(f"unknown origin {origin!r}")
+        synthetic = synthetic or origin != "real"
         ts = now()
         stamps = {"transcribed": "transcribed_at", "redacted": "redacted_at", "analysed": "analysed_at"}
         with self._lock, self.conn:
             cur = self.conn.execute(
                 "INSERT OR IGNORE INTO manifest (file_id, file_name, sha256, size, source_type, source_ref, "
-                "source_modified, audio_path, synthetic, status, created_at, updated_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                "source_modified, audio_path, synthetic, origin, status, created_at, updated_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (fid, file_name, sha256, size, source_type, source_ref, source_modified, audio_path,
-                 int(synthetic), status, ts, ts))
+                 int(synthetic), origin, status, ts, ts))
             inserted = cur.rowcount == 1
             if inserted and status in stamps:
                 self.conn.execute(f"UPDATE manifest SET {stamps[status]}=? WHERE file_id=?", (ts, fid))
@@ -230,6 +242,9 @@ class Manifest:
         for status, n in self.conn.execute("SELECT status, COUNT(*) FROM manifest GROUP BY status"):
             out[status] = n
         return out
+
+    def origins(self) -> dict[str, int]:
+        return dict(self.conn.execute("SELECT origin, COUNT(*) FROM manifest GROUP BY origin").fetchall())
 
     def failed_by_stage(self) -> dict[str, int]:
         return dict(self.conn.execute(

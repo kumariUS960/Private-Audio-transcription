@@ -4,41 +4,123 @@
   "title": "CallTranscript",
   "description": "One customer care call, both channels merged into one timeline. Written raw (unredacted) to the restricted folder, then redacted. Brief section 7, plus stats.hold_method.",
   "type": "object",
-  "required": ["call_id", "synthetic", "source", "audio", "processing", "speakers", "segments", "stats", "redactions"],
+  "required": [
+    "call_id",
+    "synthetic",
+    "source",
+    "audio",
+    "processing",
+    "speakers",
+    "segments",
+    "stats",
+    "redactions"
+  ],
   "additionalProperties": false,
   "properties": {
-    "call_id": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+$" },
-    "synthetic": { "type": "boolean" },
+    "call_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "origin": {
+      "enum": [
+        "real",
+        "synthetic_text",
+        "synthetic_audio"
+      ],
+      "description": "real: a customer recording. synthetic_text: a hand-written fixture transcript. synthetic_audio: a test recording built from demo audio (fixtures/audio/make_stereo.py). Optional; when absent, synthetic fixtures are synthetic_text."
+    },
     "source": {
       "type": "object",
-      "required": ["type", "file_name", "sha256"],
+      "required": [
+        "type",
+        "file_name",
+        "sha256"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "enum": ["local_folder", "sharepoint", "fixture"] },
-        "file_name": { "type": "string" },
-        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        "type": {
+          "enum": [
+            "local_folder",
+            "sharepoint",
+            "fixture"
+          ]
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
       }
     },
     "audio": {
       "type": "object",
-      "required": ["duration_s", "channels", "sample_rate_hz"],
+      "required": [
+        "duration_s",
+        "channels",
+        "sample_rate_hz"
+      ],
       "additionalProperties": false,
       "properties": {
-        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
-        "channels": { "type": "integer", "minimum": 1, "maximum": 2 },
-        "sample_rate_hz": { "type": "integer", "minimum": 1 }
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "processing": {
       "type": "object",
-      "required": ["asr_model", "hotwords_version", "redaction", "processed_at"],
+      "required": [
+        "asr_model",
+        "hotwords_version",
+        "redaction",
+        "processed_at"
+      ],
       "additionalProperties": false,
       "properties": {
-        "asr_model": { "type": "string" },
-        "transcription_mode": { "enum": ["per_channel", "mono_mix", "fixture"] },
-        "hotwords_version": { "type": ["string", "null"] },
-        "redaction": { "type": ["string", "null"], "description": "null until the transcript is redacted" },
-        "processed_at": { "type": "string", "format": "date-time" }
+        "asr_model": {
+          "type": "string"
+        },
+        "transcription_mode": {
+          "enum": [
+            "per_channel",
+            "mono_mix",
+            "fixture"
+          ]
+        },
+        "hotwords_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "redaction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null until the transcript is redacted"
+        },
+        "processed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     },
     "speakers": {
@@ -46,13 +128,39 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "role", "role_source", "channel"],
+        "required": [
+          "id",
+          "role",
+          "role_source",
+          "channel"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "integer", "minimum": 0 },
-          "role": { "enum": ["agent", "customer", "unknown"] },
-          "role_source": { "enum": ["channel", "model"] },
-          "channel": { "type": ["integer", "null"], "minimum": 0, "maximum": 1 }
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "role": {
+            "enum": [
+              "agent",
+              "customer",
+              "unknown"
+            ]
+          },
+          "role_source": {
+            "enum": [
+              "channel",
+              "model"
+            ]
+          },
+          "channel": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
         }
       }
     },
@@ -60,31 +168,81 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["start", "end", "speaker", "text"],
+        "required": [
+          "start",
+          "end",
+          "speaker",
+          "text"
+        ],
         "additionalProperties": false,
         "properties": {
-          "start": { "type": "number", "minimum": 0 },
-          "end": { "type": "number", "minimum": 0 },
-          "speaker": { "type": ["integer", "null"], "minimum": 0, "description": "null for non-speech tags such as [Music]" },
-          "text": { "type": "string", "minLength": 1 },
-          "model_speaker": { "type": ["integer", "null"], "description": "the ASR model's own speaker id inside the channel, kept for debugging" }
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "speaker": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "null for non-speech tags such as [Music]"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_speaker": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "the ASR model's own speaker id inside the channel, kept for debugging"
+          }
         }
       }
     },
     "stats": {
       "type": "object",
-      "required": ["hold_time_s", "hold_method", "agent_talk_s", "customer_talk_s"],
+      "required": [
+        "hold_time_s",
+        "hold_method",
+        "agent_talk_s",
+        "customer_talk_s"
+      ],
       "additionalProperties": false,
       "properties": {
-        "hold_time_s": { "type": "number", "minimum": 0 },
-        "hold_method": { "enum": ["music_tags", "both_silent", "none"] },
-        "agent_talk_s": { "type": "number", "minimum": 0 },
-        "customer_talk_s": { "type": "number", "minimum": 0 }
+        "hold_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hold_method": {
+          "enum": [
+            "music_tags",
+            "both_silent",
+            "none"
+          ]
+        },
+        "agent_talk_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "customer_talk_s": {
+          "type": "number",
+          "minimum": 0
+        }
       }
     },
     "redactions": {
       "type": "object",
-      "additionalProperties": { "type": "integer", "minimum": 0 }
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
     }
   }
 }

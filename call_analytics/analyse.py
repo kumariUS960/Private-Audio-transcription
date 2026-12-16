@@ -54,6 +54,25 @@ def analysis_schema(rubric: dict) -> dict:
     return schema
 
 
+def without_sentiment(schema: dict) -> dict:
+    """The schema the model gets when the call has no customer speech or unknown roles."""
+    s = copy.deepcopy(schema)
+    s["properties"].pop("sentiment", None)
+    s["required"] = [k for k in s["required"] if k != "sentiment"]
+    return s
+
+
+def speech_status(doc: dict) -> str:
+    """customer_present, no_customer_speech (customer channel silent or no customer lines),
+    or roles_unknown (mono_mix: nobody is known to be agent or customer)."""
+    roles = {s["id"]: s["role"] for s in doc["speakers"]}
+    if not any(r in ("agent", "customer") for r in roles.values()):
+        return "roles_unknown"
+    if not any(roles.get(seg["speaker"]) == "customer" for seg in doc["segments"]):
+        return "no_customer_speech"
+    return "customer_present"
+
+
 # ---- evidence checks --------------------------------------------------------------
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
 
@@ -88,8 +107,9 @@ def evidence_items(result: dict) -> list[tuple[str, str, float | None, str | Non
         items.append((f"problems/{i}/evidence", p["evidence"]["quote"], p["evidence"]["start"], None))
     for i, s in enumerate(result["resolution"]["steps"]):
         items.append((f"resolution/steps/{i}/evidence", s["evidence"]["quote"], s["evidence"]["start"], None))
-    for part in ("start", "middle", "end"):
-        items.append((f"sentiment/{part}/evidence", result["sentiment"][part]["evidence"], None, "customer"))
+    if result.get("sentiment"):
+        for part in ("start", "middle", "end"):
+            items.append((f"sentiment/{part}/evidence", result["sentiment"][part]["evidence"], None, "customer"))
     return items
 
 
@@ -130,15 +150,27 @@ def flags_for(result: dict, checks: list[dict]) -> list[str]:
 # ---- one call -----------------------------------------------------------------------
 def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, tolerance_s: float = 2.0,
                  scenarios: ScenarioList | None = None) -> dict:
-    """Two LLM calls: extraction (fields of analysis.schema.json), then the scenario (M5)."""
-    messages = build_messages(doc, rubric)
-    res = llm.complete_json(messages, schema, name="call_analysis")
-    checks = check_evidence(res.data, doc, tolerance_s)
+    """Two LLM calls: extraction (fields of analysis.schema.json), then the scenario (M5).
+
+    Without customer speech, or with unknown roles (mono_mix), sentiment is not asked for and
+    is stored as null; the call gets a `no_customer_speech` or `roles_unknown` flag instead of
+    quote flags for sentiment it could not have."""
+    speech = speech_status(doc)
+    with_sentiment = speech == "customer_present"
+    messages = build_messages(doc, rubric, speech)
+    res = llm.complete_json(messages, schema if with_sentiment else without_sentiment(schema), name="call_analysis")
+    data = dict(res.data)
+    if not with_sentiment:
+        data["sentiment"] = None
+    checks = check_evidence(data, doc, tolerance_s)
+    flags = flags_for(data, checks) + ([] if with_sentiment else [speech])
     result = {
         "call_id": doc["call_id"],
-        **res.data,
+        **data,
         "meta": {
             "synthetic": doc["synthetic"],
+            "origin": doc.get("origin", "synthetic_text" if doc["synthetic"] else "real"),
+            "speech": speech,
             "model": llm.model,
             "prompt_version": PROMPT_VERSION,
             "classify_prompt_version": CLASSIFY_PROMPT_VERSION,
@@ -151,7 +183,7 @@ def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, toleranc
             "evidence_checks": checks,
             "quotes_found": sum(c["match"] in ("exact", "normalised") for c in checks),
             "quotes_total": len(checks),
-            "flags": flags_for(res.data, checks),
+            "flags": flags,
         },
     }
     if scenarios is not None:
