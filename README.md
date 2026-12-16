@@ -124,6 +124,10 @@ python -m call_analytics analyse --reanalyse               # again, e.g. after a
 python -m call_analytics classify                          # reclassify scenarios after editing config/scenarios.yaml
 python -m call_analytics analysis-report                   # compare with the fixtures' expected labels, Other share
 python -m call_analytics discover-scenarios                # not built yet: needs 200+ real calls
+python -m call_analytics load-db                           # analysed calls into data/analytics.sqlite (rerun any time)
+python -m call_analytics aggregates                        # dashboard numbers with their call ids
+python -m call_analytics aggregates --origin real --json   # only real calls; --scenario NAME lists a bar's calls
+python -m call_analytics aggregates --backend mock-llm      # only calls analysed by one backend
 python -m pytest call_analytics/tests
 ```
 

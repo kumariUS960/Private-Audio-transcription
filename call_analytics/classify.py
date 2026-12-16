@@ -69,7 +69,7 @@ def classify_call(doc: dict, llm: LLMClient, scenarios: ScenarioList) -> tuple[s
     """(scenario name, meta) for one redacted transcript."""
     order = option_order(doc["call_id"], scenarios)
     res = llm.complete_json(build_classify_messages(doc, order), classify_schema(order), name="call_scenario")
-    meta = {"list_version": scenarios.version, "options_order": [s["name"] for s in order],
+    meta = {"list_version": scenarios.version, "backend": llm.backend, "options_order": [s["name"] for s in order],
             "attempts": res.attempts, "temperature": res.temperature, "failed_attempts": res.errors}
     return res.data["scenario"], meta
 

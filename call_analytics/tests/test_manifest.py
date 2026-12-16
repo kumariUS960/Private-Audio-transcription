@@ -1,10 +1,11 @@
+import re
 import hashlib
 import sqlite3
 import threading
 
 import pytest
 
-from call_analytics.manifest import Manifest, file_id_for
+from call_analytics.manifest import Manifest
 
 
 def add(m, sha, **kw):
@@ -22,7 +23,7 @@ def m(tmp_path):
 
 def test_add_and_duplicate(m):
     fid, inserted = add(m, "a" * 64)
-    assert inserted and fid == file_id_for("a" * 64) == "call_" + "a" * 16
+    assert inserted and re.fullmatch(r"call_[0-9a-f]{16}", fid) and "aaaa" * 4 not in fid
     row = m.get(fid)
     assert row["status"] == "new" and row["created_at"] and row["error"] is None
     assert add(m, "a" * 64, source_ref="other.wav") == (fid, False)
@@ -122,3 +123,20 @@ def test_ingest_errors_cleared_on_success(m):
     assert [e["error"] for e in m.ingest_errors()] == ["PermissionError again"]
     add(m, "a" * 64, source_ref="bad.wav")
     assert m.ingest_errors() == []
+
+
+def test_call_ids_are_random_not_from_name_or_content(tmp_path):
+    """Ids must reveal nothing: not the file name, not a hash of the file."""
+    import hashlib
+    ids = []
+    for run in ("one", "two"):
+        with Manifest(tmp_path / f"{run}.sqlite") as m:
+            sha = hashlib.sha256(b"same audio").hexdigest()
+            fid, _ = m.add(sha256=sha, file_name="John_Smith_refund.wav", size=10, source_type="local_folder",
+                           source_ref="John_Smith_refund.wav")
+            ids.append(fid)
+            again, inserted = m.add(sha256=sha, file_name="copy.wav", size=10, source_type="local_folder",
+                                    source_ref="copy.wav")
+            assert (again, inserted) == (fid, False)             # duplicate still found by content
+            assert sha[:8] not in fid and "john" not in fid.lower() and "smith" not in fid.lower()
+    assert ids[0] != ids[1]                                      # same file, different ids

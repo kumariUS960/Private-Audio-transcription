@@ -86,3 +86,22 @@ def test_empty_gateway_reply_is_a_failed_attempt(make_config):
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **b: next(replies))))
     res = LLMClient(make_config(), client=client).complete_json([], SCHEMA, "t")
     assert res.attempts == 2 and "empty reply" in res.errors[0]
+
+
+def test_backend_comes_from_the_gateway(make_config):
+    import httpx
+    from call_analytics.llm import gateway_backend
+    cfg = make_config()
+
+    def client(status=200, data=None):
+        def handler(request):
+            assert request.url.path == "/model/info" and request.headers["authorization"] == "Bearer k"
+            return httpx.Response(status, json={"data": data or []})
+        return httpx.Client(transport=httpx.MockTransport(handler))
+
+    rows = [{"model_name": "call-analytics-llm", "litellm_params": {"model": "openai/mock-llm"}},
+            {"model_name": "vibevoice-asr", "litellm_params": {"model": "openai/vibevoice"}}]
+    assert gateway_backend(cfg, "k", client(data=rows)) == "mock-llm"
+    assert gateway_backend(cfg, "k", client(status=401)) == "unknown"
+    assert gateway_backend(cfg, "k", client(data=[])) == "unknown"
+    assert LLMClient(cfg, client=object()).backend == "unknown"          # never guessed

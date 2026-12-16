@@ -6,6 +6,8 @@
     python -m call_analytics analyse [--reanalyse]
     python -m call_analytics classify
     python -m call_analytics analysis-report
+    python -m call_analytics load-db
+    python -m call_analytics aggregates [--origin real] [--json] [--scenario NAME]
     python -m call_analytics status
 
 Every command reads config/call_analytics.yaml (or --config) and is safe to rerun.
@@ -125,6 +127,92 @@ def cmd_analysis_report(args, cfg) -> int:
     return 0
 
 
+def cmd_load_db(args, cfg) -> int:
+    from .db import load_db
+    db = cfg.path("manifest_db")
+    if db.exists():
+        with Manifest(db) as m:
+            summary = load_db(cfg, m)
+    else:
+        summary = load_db(cfg)
+    print(f"Load DB ({cfg.path('analytics_db')}): {summary.line()}")
+    return 0
+
+
+def _ids(ids: list[str], limit: int = 6) -> str:
+    return ", ".join(ids[:limit]) + (f", +{len(ids) - limit} more" if len(ids) > limit else "")
+
+
+def cmd_aggregates(args, cfg) -> int:
+    import json as _json
+    from .aggregates import Filters, all_aggregates, drill_down
+    from .db import connect
+    path = cfg.path("analytics_db")
+    if not path.exists():
+        print(f"No analytics database yet ({path}). Run: python -m call_analytics load-db")
+        return 0
+    f = Filters(origins=args.origin, backends=args.backend,
+                scenario=args.scenario, min_group_size=int(cfg.get("aggregates.min_group_size", 5)))
+    conn = connect(path)
+    try:
+        if args.scenario or args.severity or args.outcome:
+            rows = drill_down(conn, f, args.severity, args.outcome)
+            if args.json:
+                print(_json.dumps(rows, indent=2))
+            else:
+                print(f"{len(rows)} calls")
+                for r in rows:
+                    print(f"  {r['call_id']}  [{r['origin']}, {r['backend']}] {r['scenario']} | "
+                          f"{r['worst_severity']} | {r['outcome']} | {r['call_reason']}")
+            return 0
+        agg = all_aggregates(conn, f)
+    finally:
+        conn.close()
+    if args.json:
+        print(_json.dumps(agg, indent=2))
+        return 0
+    s = agg["summary"]
+    print(f"Origins: {', '.join(agg['origins'])}  (calls: " +
+          ", ".join(f"{k} {v}" for k, v in s["by_origin"].items()) + ")")
+    print(f"Analysis backends: {', '.join(agg['backends']) or 'none'}")
+    print(f"Groups under {agg['min_group_size']} calls show counts only.\n")
+
+    def pct(card: dict) -> str:
+        if card["value"] is None:
+            return f"{card['count']} of {card['n']} (too few for a percentage)"
+        return f"{card['value']:.0%} ({card['count']} of {card['n']})"
+
+    def avg(value, n: int, unit: str = "") -> str:
+        return f"not shown (n={n})" if value is None else f"{value}{unit} (n={n})"
+
+    print(f"Calls analysed: {s['calls_analysed']['value']}")
+    print(f"Resolved on the call: {pct(s['share_resolved_on_call'])}")
+    c = s["avg_sentiment_change"]
+    print(f"Average sentiment change: {avg(c['value'], c['n'])}; "
+          f"{len(c['excluded_call_ids'])} calls without sentiment left out")
+    print(f"Share with a Critical problem: {pct(s['share_critical'])}")
+    h = s["avg_hold_time_s"]
+    print(f"Average hold time: {avg(h['value'], h['n'], ' s')}\n")
+    print("| Scenario | Calls | Resolved | Avg sentiment start / end / change | Avg hold (s) | Call ids |")
+    print("|---|---|---|---|---|---|")
+    res = {r["scenario"]: r for r in agg["resolution_rate"]}
+    sen = {r["scenario"]: r for r in agg["sentiment_change"]}
+    hold = {r["scenario"]: r for r in agg["hold_time"]["by_scenario"]}
+    for r in agg["calls_by_scenario"]:
+        sc = r["scenario"]
+        x, se, ho = res[sc], sen[sc], hold[sc]
+        rate = f"{x['resolved']} of {x['n']}" + ("" if x["rate"] is None else f" ({x['rate']:.0%})")
+        mood = f"n={se['n']}" if se["small_group"] else (
+            f"{se['avg_start']} / {se['avg_end']} / {se['avg_change']} (n={se['n']})")
+        hold_txt = f"n={ho['n']}" if ho["small_group"] else f"{ho['avg_hold_time_s']} (n={ho['n']})"
+        print(f"| {sc} | {r['calls']} | {rate} | {mood} | {hold_txt} | {_ids(r['call_ids'])} |")
+    print("\n| Scenario | Worst severity | Calls | Call ids |\n|---|---|---|---|")
+    for r in agg["severity_mix"]:
+        print(f"| {r['scenario']} | {r['severity']} | {r['calls']} | {_ids(r['call_ids'])} |")
+    print("\n" + agg["resolution_definition"])
+    return 0
+
+
 def cmd_check_gateway(args, cfg) -> int:
     from .gateway_check import check_gateway
     from .llm import LLMError
@@ -222,6 +310,22 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Compare analyses with the expected labels of the synthetic calls")
     pv.add_argument("--analysis-dir", type=Path, default=None, help="Folder of analysis files (default paths.analysis)")
     pv.set_defaults(func=cmd_analysis_report, quiet_channels=True)
+
+    pl = sub.add_parser("load-db", parents=[common],
+                        help="Load analysed calls into the analytics database (replaces each call's rows)")
+    pl.set_defaults(func=cmd_load_db, quiet_channels=True)
+
+    pq = sub.add_parser("aggregates", parents=[common],
+                        help="Dashboard numbers from the analytics database, each with its call ids")
+    pq.add_argument("--origin", action="append", choices=["real", "synthetic_text", "synthetic_audio"],
+                    help="Only calls of this origin (repeat for several; default all)")
+    pq.add_argument("--backend", action="append",
+                    help="Only calls analysed by this backend, e.g. mock-llm (repeat for several)")
+    pq.add_argument("--json", action="store_true", help="Print JSON with every call id")
+    pq.add_argument("--scenario", help="Drill down: list the calls of this scenario")
+    pq.add_argument("--severity", help="Drill down: calls whose worst problem has this severity")
+    pq.add_argument("--outcome", help="Drill down: calls with this outcome")
+    pq.set_defaults(func=cmd_aggregates, quiet_channels=True)
 
     pg = sub.add_parser("check-gateway", parents=[common],
                         help="Check the gateway sees the batch key, and refuses an invalid key")

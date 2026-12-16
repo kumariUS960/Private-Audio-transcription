@@ -172,6 +172,7 @@ def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, toleranc
             "origin": doc.get("origin", "synthetic_text" if doc["synthetic"] else "real"),
             "speech": speech,
             "model": llm.model,
+            "backend": llm.backend,
             "prompt_version": PROMPT_VERSION,
             "classify_prompt_version": CLASSIFY_PROMPT_VERSION,
             "severity_rubric_version": rubric.get("version"),

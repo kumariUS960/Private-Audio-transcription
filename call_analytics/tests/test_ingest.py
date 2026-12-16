@@ -5,7 +5,7 @@ import pytest
 
 from call_analytics.__main__ import main
 from call_analytics.ingest import ingest, make_source
-from call_analytics.manifest import Manifest, file_id_for
+from call_analytics.manifest import Manifest
 from call_analytics.sources import LocalFolderSource, SharePointSource
 
 from .conftest import write_audio
@@ -44,7 +44,7 @@ def test_ingest_and_rerun(incoming, tmp_path):
     with Manifest(tmp_path / "m.sqlite") as m:
         s = ingest(source(incoming), m, tmp_path)
         assert (s.found, s.added, s.already) == (2, 2, 0)
-        row = m.get(file_id_for(hashlib.sha256(b"aaa").hexdigest()))
+        row = next(r for r in m.rows() if r["sha256"] == hashlib.sha256(b"aaa").hexdigest())
         assert row["file_name"] == "a.wav" and row["size"] == 3 and row["status"] == "new"
         assert row["audio_path"] == str(a.resolve())
 

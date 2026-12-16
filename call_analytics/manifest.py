@@ -10,6 +10,7 @@ another name or folder is not processed twice.
 """
 from __future__ import annotations
 
+import secrets
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -82,8 +83,11 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def file_id_for(sha256: str) -> str:
-    return f"call_{sha256[:16]}"
+def new_file_id() -> str:
+    """A random call id. Never derived from the file name or its contents: ids appear in
+    analysis files, the database and the dashboard, and must reveal nothing about the recording.
+    Which file an id belongs to is stored only in the manifest (under data/)."""
+    return f"call_{secrets.token_hex(8)}"
 
 
 class Manifest:
@@ -155,11 +159,12 @@ class Manifest:
             file_id: str | None = None) -> tuple[str, bool]:
         """Register a recording. Returns (file_id, inserted). inserted is False for a duplicate.
 
-        file_id defaults to one derived from sha256; fixtures pass their own call_id.
+        file_id defaults to a new random id; fixtures pass their own call_id. Duplicates are
+        found by sha256 (kept in the manifest only) and return the existing row's id.
         """
         if status not in STATUSES or status == "failed":
             raise ValueError(f"cannot add a recording with status {status!r}")
-        fid = file_id or file_id_for(sha256)
+        fid = file_id or new_file_id()
         origin = origin or ("synthetic_text" if synthetic else "real")
         if origin not in ORIGINS:
             raise ValueError(f"unknown origin {origin!r}")
@@ -174,6 +179,9 @@ class Manifest:
                 (fid, file_name, sha256, size, source_type, source_ref, source_modified, audio_path,
                  int(synthetic), origin, status, ts, ts))
             inserted = cur.rowcount == 1
+            if not inserted:
+                row = self.conn.execute("SELECT file_id FROM manifest WHERE sha256=?", (sha256,)).fetchone()
+                fid = row[0] if row else fid
             if inserted and status in stamps:
                 self.conn.execute(f"UPDATE manifest SET {stamps[status]}=? WHERE file_id=?", (ts, fid))
             self.conn.execute("DELETE FROM ingest_errors WHERE source_type=? AND source_ref=?",
@@ -195,7 +203,7 @@ class Manifest:
         """Rows a stage should process: waiting for it, or failed in it before."""
         need, _ = _stage(stage)
         sql = ("SELECT * FROM manifest WHERE status=? OR (status='failed' AND failed_stage=?) "
-               "ORDER BY created_at, file_id")
+               "ORDER BY created_at, rowid")
         args: tuple = (need, stage)
         if limit is not None:
             sql += " LIMIT ?"
@@ -235,7 +243,7 @@ class Manifest:
         return self.conn.execute("SELECT * FROM manifest WHERE file_id=?", (file_id,)).fetchone()
 
     def rows(self) -> Iterator[sqlite3.Row]:
-        yield from self.conn.execute("SELECT * FROM manifest ORDER BY created_at, file_id")
+        yield from self.conn.execute("SELECT * FROM manifest ORDER BY created_at, rowid")
 
     def counts(self) -> dict[str, int]:
         out = {s: 0 for s in STATUSES}

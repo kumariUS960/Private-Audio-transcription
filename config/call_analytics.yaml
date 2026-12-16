@@ -60,6 +60,10 @@ analysis:
   scenarios_file: config/scenarios.yaml # scenario list for the classification call (M5)
   quote_start_tolerance_s: 2.0          # evidence start time may be this far off the line's start
 
+# Dashboard and `aggregates` numbers (M6, M7)
+aggregates:
+  min_group_size: 5                  # groups smaller than this show counts only, no percentage or average
+
 # Redaction (M3): Microsoft Presidio plus our own recognisers. Found details are replaced by
 # their type, e.g. <PERSON>. Raw transcripts stay in paths.raw_transcripts; redacted ones go to
 # paths.transcripts, and every later stage reads only those.

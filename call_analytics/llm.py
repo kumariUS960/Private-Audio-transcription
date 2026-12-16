@@ -76,8 +76,27 @@ def batch_key(cfg: Config) -> str:
     return key
 
 
+def gateway_backend(cfg: Config, key: str, http=None) -> str:
+    """The model behind the llm.model alias, as the gateway reports it (GET /model/info), e.g.
+    "mock-llm" for the mock. "unknown" if it cannot be read; never guessed from config."""
+    import httpx
+    base = cfg.require("gateway.base_url").rstrip("/")
+    root = base[:-3] if base.endswith("/v1") else base
+    alias = cfg.require("llm.model")
+    try:
+        resp = (http or httpx).get(f"{root}/model/info", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+        resp.raise_for_status()
+        names = sorted({m["litellm_params"]["model"].split("/", 1)[-1]
+                        for m in resp.json()["data"] if m["model_name"] == alias})
+    except (httpx.HTTPError, KeyError, ValueError) as e:
+        log.warning("Could not ask the gateway which model is behind %s: %s", alias, e)
+        return "unknown"
+    return "+".join(names) or "unknown"
+
+
 class LLMClient:
-    def __init__(self, cfg: Config, client=None, sleep: Callable[[float], None] = time.sleep) -> None:
+    def __init__(self, cfg: Config, client=None, sleep: Callable[[float], None] = time.sleep,
+                 backend: str | None = None) -> None:
         self.model = cfg.require("llm.model")
         self.max_attempts = int(cfg.get("llm.max_attempts", 5))
         self.temperature = float(cfg.get("llm.temperature", 0.0))
@@ -85,10 +104,12 @@ class LLMClient:
         self.max_tokens = int(cfg.get("llm.max_tokens", 4096))
         self.max_rate_waits = int(cfg.get("llm.max_rate_waits", 10))
         self.sleep = sleep
+        self.backend = backend or "unknown"
         if client is None:
             from openai import OpenAI
             load_dotenv()
             api_key = batch_key(cfg)
+            self.backend = backend or gateway_backend(cfg, api_key)
             client = OpenAI(base_url=cfg.require("gateway.base_url"), api_key=api_key,
                             timeout=float(cfg.get("llm.timeout_s", 300)), max_retries=0)
         self.client = client

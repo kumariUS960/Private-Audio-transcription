@@ -1,0 +1,338 @@
+"""M6: analytics database and aggregates, checked against the analysis files by hand."""
+import json
+import shutil
+from collections import defaultdict
+
+import pytest
+
+from call_analytics.analyse import run_analysis
+from call_analytics.config import load_config
+from call_analytics.aggregates import (Filters, all_aggregates, backends_present, call_detail, calls_by_scenario,
+                                       drill_down, hold_time, resolution_definition, resolution_rate,
+                                       sentiment_change, severity_mix, summary)
+from call_analytics.db import connect, load_db
+from call_analytics.llm import LLMClient
+
+from .conftest import FakeClient
+
+LEVELS = ["Critical", "High", "Medium", "Low"]
+ALL = Filters(min_group_size=1)
+
+
+@pytest.fixture
+def loaded(redacted_fixtures):
+    cfg, m = redacted_fixtures
+    run_analysis(cfg, m, llm=LLMClient(cfg, client=FakeClient(), backend="mock-llm"))
+    shutil.rmtree(cfg.path("raw_transcripts"))            # the database never needs the raw folder
+    s = load_db(cfg, m)
+    assert (s.loaded, s.removed, s.skipped) == (12, 0, [])
+    conn = connect(cfg.path("analytics_db"))
+    files = {p.stem: json.loads(p.read_text()) for p in cfg.path("analysis").glob("*.json")}
+    docs = {p.stem: json.loads(p.read_text()) for p in cfg.path("transcripts").glob("*.json")}
+    yield cfg, m, conn, files, docs
+    conn.close()
+
+
+def worst(a):
+    return min((p["severity"] for p in a["problems"]), key=LEVELS.index)
+
+
+def by_scenario(files):
+    groups = defaultdict(list)
+    for cid, a in files.items():
+        groups[a["scenario"]].append(cid)
+    return groups
+
+
+def test_tables_and_row_counts(loaded):
+    cfg, m, conn, files, docs = loaded
+    count = lambda t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]  # noqa: E731
+    assert count("calls") == count("call_analysis") == 12
+    assert count("segments") == sum(len(d["segments"]) for d in docs.values())
+    assert count("problems") == sum(len(a["problems"]) for a in files.values())
+    n_evidence = sum(len(a["problems"]) + len(a["resolution"]["steps"]) + (3 if a["sentiment"] else 0)
+                     for a in files.values())
+    assert count("evidence") == n_evidence
+    assert count("scenarios") == 12                         # 11 from config plus Unclassified
+    assert {r[0] for r in conn.execute("SELECT origin FROM calls")} == {"synthetic_text"}
+
+
+def test_no_agent_identifiers_or_file_names(loaded):
+    conn = loaded[2]
+    cols = [(t, c[1]) for t in ("calls", "segments", "call_analysis", "scenarios", "problems", "evidence")
+            for c in conn.execute(f"PRAGMA table_info({t})")]
+    bad = [f"{t}.{c}" for t, c in cols if any(w in c.lower() for w in ("agent_name", "agent_id", "agent_ref",
+                                                                         "employee", "file_name", "sha256"))]
+    assert bad == []
+
+
+def test_text_is_redacted(make_config):
+    """Real redaction (Presidio, small model) then load: no planted detail reaches the database."""
+    import yaml
+    from call_analytics.ingest import ingest_fixtures
+    from call_analytics.manifest import Manifest
+    from call_analytics.redact import Redactor, run_redaction
+    cfg = make_config()
+    m = Manifest(cfg.path("manifest_db"))
+    ingest_fixtures(cfg, m)
+    run_redaction(cfg, m, redactor=Redactor(cfg, nlp_model="en_core_web_sm"))
+    run_analysis(cfg, m, llm=LLMClient(cfg, client=FakeClient()))
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    from call_analytics.config import REPO_ROOT
+    planted = [i[1] for items in yaml.safe_load((REPO_ROOT / "fixtures" / "pii_labels.yaml").read_text()).values()
+               for i in items if len(i) < 3]
+    texts = [r[0] for r in conn.execute("SELECT text FROM segments UNION ALL SELECT quote FROM evidence "
+                                        "UNION ALL SELECT call_reason FROM call_analysis")]
+    assert len(texts) > 100
+    assert not [p for p in planted if any(p in t for t in texts)]
+    conn.close()
+    m.close()
+
+
+def test_calls_by_scenario(loaded):
+    conn, files = loaded[2], loaded[3]
+    got = {r["scenario"]: r for r in calls_by_scenario(conn)}
+    for sc, ids in by_scenario(files).items():
+        assert got[sc]["calls"] == len(ids) and got[sc]["call_ids"] == sorted(ids)
+    assert sum(r["calls"] for r in got.values()) == 12
+    counts = [r["calls"] for r in calls_by_scenario(conn)]
+    assert counts == sorted(counts, reverse=True)
+
+
+def test_severity_mix(loaded):
+    conn, files = loaded[2], loaded[3]
+    expected = defaultdict(list)
+    for cid, a in files.items():
+        expected[(a["scenario"], worst(a))].append(cid)
+    got = {(r["scenario"], r["severity"]): r["call_ids"] for r in severity_mix(conn)}
+    assert got == {k: sorted(v) for k, v in expected.items()}
+
+
+def test_resolution_rate(loaded):
+    conn, files = loaded[2], loaded[3]
+    for r in resolution_rate(conn, ALL):
+        ids = by_scenario(files)[r["scenario"]]
+        resolved = sorted(c for c in ids if files[c]["resolution"]["outcome"] == "resolved_on_call")
+        assert r["resolved_call_ids"] == resolved and r["rate"] == round(len(resolved) / len(ids), 3)
+
+
+def test_sentiment_change(loaded):
+    conn, files = loaded[2], loaded[3]
+    for r in sentiment_change(conn, ALL):
+        ids = [c for c in by_scenario(files)[r["scenario"]] if files[c]["sentiment"]]
+        changes = [files[c]["sentiment"]["end"]["score"] - files[c]["sentiment"]["start"]["score"] for c in ids]
+        assert r["call_ids"] == sorted(ids)
+        assert r["avg_change"] == round(sum(changes) / len(changes), 2)
+
+
+def test_hold_time(loaded):
+    conn, docs = loaded[2], loaded[4]
+    h = hold_time(conn, ALL)
+    holds = {c: d["stats"]["hold_time_s"] for c, d in docs.items()}
+    assert h["overall"]["avg_hold_time_s"] == round(sum(holds.values()) / 12, 2)
+    assert h["overall"]["hold_call_ids"] == sorted(c for c, v in holds.items() if v > 0)
+    assert sum(r["calls"] for r in h["by_scenario"]) == 12
+
+
+def test_every_aggregate_traces_to_its_call_ids(loaded):
+    conn = loaded[2]
+    agg = all_aggregates(conn, ALL)
+    for name in ("calls_by_scenario", "severity_mix", "resolution_rate"):
+        for r in agg[name]:
+            assert len(r["call_ids"]) == r["calls"]
+    for r in agg["sentiment_change"]:
+        assert len(r["call_ids"]) == r["n"]
+        assert len(r["call_ids"]) + len(r["excluded_call_ids"]) == r["calls"]
+    s = agg["summary"]
+    assert len(s["calls_analysed"]["call_ids"]) == 12
+    # every listed id exists and drill-down returns the same calls as the bar
+    for r in agg["severity_mix"]:
+        rows = drill_down(conn, Filters(scenario=r["scenario"]), severity=r["severity"])
+        assert [x["call_id"] for x in rows] == r["call_ids"]
+
+
+def test_calls_without_sentiment_count_in_totals_not_averages(loaded):
+    cfg, m, conn, files, docs = loaded
+    cid = "syn_001"
+    a = files[cid]
+    a["sentiment"] = None
+    a["meta"]["speech"] = "no_customer_speech"
+    (cfg.path("analysis") / f"{cid}.json").write_text(json.dumps(a))
+    conn.close()
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    s = summary(conn)
+    assert s["calls_analysed"]["value"] == 12
+    assert cid in s["avg_sentiment_change"]["excluded_call_ids"] and cid not in s["avg_sentiment_change"]["call_ids"]
+    row = conn.execute("SELECT speech, sentiment_change FROM call_analysis WHERE call_id=?", (cid,)).fetchone()
+    assert tuple(row) == ("no_customer_speech", None)
+    conn.close()
+
+
+def test_reload_is_idempotent_and_prunes(loaded):
+    cfg, m, conn, files, docs = loaded
+    before = json.dumps(all_aggregates(conn), sort_keys=True)
+    conn.close()
+    assert load_db(cfg, m).loaded == 12
+    conn = connect(cfg.path("analytics_db"))
+    assert json.dumps(all_aggregates(conn), sort_keys=True) == before
+    assert conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0] == sum(len(d["segments"]) for d in docs.values())
+    conn.close()
+    (cfg.path("analysis") / "syn_012.json").unlink()
+    assert load_db(cfg, m).removed == 1
+    conn = connect(cfg.path("analytics_db"))
+    assert conn.execute("SELECT COUNT(*) FROM calls").fetchone()[0] == 11
+    assert conn.execute("SELECT COUNT(*) FROM evidence WHERE call_id='syn_012'").fetchone()[0] == 0
+    conn.close()
+
+
+def test_origin_filter(loaded):
+    cfg, m, conn, files, docs = loaded
+    conn.execute("UPDATE calls SET origin='synthetic_audio' WHERE call_id IN ('syn_001', 'syn_002')")
+    conn.commit()
+    only = lambda *o: Filters(origins=o)  # noqa: E731
+    s = summary(conn, only("synthetic_audio"))
+    assert s["calls_analysed"]["call_ids"] == ["syn_001", "syn_002"]
+    assert summary(conn, only("real"))["calls_analysed"]["value"] == 0
+    assert summary(conn, only("synthetic_text", "synthetic_audio"))["calls_analysed"]["value"] == 12
+    assert sum(r["calls"] for r in calls_by_scenario(conn, only("synthetic_text"))) == 10
+    with pytest.raises(ValueError, match="unknown origin"):
+        only("fake")
+
+
+def test_skips_unredacted_and_missing_transcripts(loaded):
+    cfg, m, conn, files, docs = loaded
+    t = cfg.path("transcripts") / "syn_003.json"
+    d = json.loads(t.read_text())
+    d["processing"]["redaction"] = None
+    t.write_text(json.dumps(d))
+    (cfg.path("transcripts") / "syn_004.json").unlink()
+    s = load_db(cfg, m)
+    assert s.loaded == 10 and s.removed == 2 and len(s.skipped) == 2
+
+
+def test_cli(loaded, capsys):
+    from call_analytics.__main__ import main
+    cfg = loaded[0]
+    import yaml
+    path = cfg.path("data_dir").parent / "test_config.yaml"
+    path.write_text(yaml.safe_dump(cfg.data))
+    assert main(["aggregates", "--config", str(path)]) == 0
+    out = capsys.readouterr().out
+    assert "Calls analysed: 12" in out and "| Scenario | Calls |" in out
+    assert main(["aggregates", "--config", str(path), "--json", "--origin", "synthetic_text"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["summary"]["calls_analysed"]["value"] == 12
+    assert main(["aggregates", "--config", str(path), "--scenario", "Other"]) == 0
+    assert "calls" in capsys.readouterr().out
+
+
+# ---- small groups -----------------------------------------------------------------
+def walk(value):
+    """Every result row (dict with a list of call ids) in an aggregates result."""
+    if isinstance(value, dict):
+        if "call_ids" in value:
+            yield value
+        for v in value.values():
+            yield from walk(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from walk(v)
+
+
+RATIOS = ("rate", "avg_start", "avg_end", "avg_change", "avg_hold_time_s")
+
+
+def test_small_groups_give_counts_only_and_every_ratio_has_n(loaded):
+    conn = loaded[2]
+    agg = all_aggregates(conn)                              # default threshold 5
+    assert agg["min_group_size"] == 5
+    rows = agg["resolution_rate"] + agg["sentiment_change"] + agg["hold_time"]["by_scenario"]
+    assert any(r["n"] < 5 for r in rows)                    # the fixtures have small scenarios
+    for r in rows:
+        assert "n" in r and r["small_group"] == (r["n"] < 5)
+        for key in RATIOS:
+            if key in r:
+                assert (r[key] is None) == (r["n"] < 5), (r, key)
+        assert r["call_ids"] is not None
+    for name, card in agg["summary"].items():
+        if name.startswith(("share_", "avg_")):
+            assert "n" in card and (card["value"] is None) == (card["n"] < 5)
+
+
+def test_threshold_is_configurable(loaded):
+    conn = loaded[2]
+    assert all(r["rate"] is not None for r in resolution_rate(conn, ALL))
+    none = resolution_rate(conn, Filters(min_group_size=100))
+    assert all(r["rate"] is None and r["resolved"] is not None for r in none)
+    s = summary(conn, Filters(min_group_size=100))
+    assert s["share_critical"]["value"] is None and s["share_critical"]["count"] >= 0
+    assert load_config().get("aggregates.min_group_size") == 5
+
+
+# ---- resolution definition ----------------------------------------------------------
+def test_resolution_rate_follows_the_definition(loaded):
+    cfg, m, conn, files, docs = loaded
+    a = files["syn_001"]
+    a["meta"]["speech"] = "no_customer_speech"
+    a["sentiment"] = None
+    a["resolution"]["outcome"] = "resolved_on_call"
+    (cfg.path("analysis") / "syn_001.json").write_text(json.dumps(a))
+    conn.close()
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    card = summary(conn, ALL)["share_resolved_on_call"]
+    assert card["n"] == 11 and "syn_001" in card["excluded_call_ids"] and "syn_001" not in card["call_ids"]
+    expected = sorted(c for c, x in files.items() if c != "syn_001" and x["resolution"]["outcome"] == "resolved_on_call")
+    assert card["call_ids"] == expected and card["value"] == round(len(expected) / 11, 3)
+    by = {r["scenario"]: r for r in resolution_rate(conn, ALL)}
+    r = by[a["scenario"]]
+    assert "syn_001" in r["excluded_call_ids"] and r["n"] == r["calls"] - 1
+    assert summary(conn, ALL)["calls_analysed"]["value"] == 12          # still counted in totals
+    conn.close()
+    text = resolution_definition(7)
+    for words in ("resolved_on_call", "denominator", "no customer speech", "unknown roles", "Escalated",
+                  "callback promised", "unresolved", "7 calls"):
+        assert words in text
+    assert all_aggregates(connect(cfg.path("analytics_db")))["resolution_definition"] == resolution_definition(5)
+
+
+# ---- backends -----------------------------------------------------------------------
+def test_backend_stored_filtered_and_reported(loaded):
+    cfg, m, conn, files, docs = loaded
+    assert backends_present(conn) == ["mock-llm"]
+    for cid, backend, scen_backend in (("syn_001", "gpt-oss-20b", "gpt-oss-20b"), ("syn_002", "gpt-oss-20b", "mock-llm"),
+                                       ("syn_003", None, None)):
+        a = files[cid]
+        a["meta"]["backend"], a["meta"]["scenario"]["backend"] = backend, scen_backend
+        (cfg.path("analysis") / f"{cid}.json").write_text(json.dumps(a))
+    conn.close()
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    assert backends_present(conn) == ["gpt-oss-20b", "gpt-oss-20b+mock-llm", "mock-llm", "unknown"]
+    f = Filters(backends=("gpt-oss-20b",), min_group_size=1)
+    assert summary(conn, f)["calls_analysed"]["call_ids"] == ["syn_001"]
+    agg = all_aggregates(conn, f)
+    assert agg["backends"] == ["gpt-oss-20b"]
+    assert all(r["backends"] == ["gpt-oss-20b"] for r in walk(agg) if "backends" in r)
+    assert summary(conn)["backends"] == ["gpt-oss-20b", "gpt-oss-20b+mock-llm", "mock-llm", "unknown"]
+    conn.close()
+
+
+def test_old_database_layout_is_rebuilt(loaded):
+    cfg, m, conn, files, docs = loaded
+    conn.execute("PRAGMA user_version = 1")
+    conn.commit()
+    conn.close()
+    assert load_db(cfg, m).loaded == 12
+    conn = connect(cfg.path("analytics_db"))
+    assert conn.execute("SELECT COUNT(*) FROM calls").fetchone()[0] == 12
+    conn.close()
+
+
+def test_call_detail(loaded):
+    conn, files = loaded[2], loaded[3]
+    d = call_detail(conn, "syn_002")
+    assert len(d["problems"]) == len(files["syn_002"]["problems"])
+    assert {e["kind"] for e in d["evidence"]} >= {"problem", "sentiment"}

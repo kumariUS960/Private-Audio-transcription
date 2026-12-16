@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3, M4 and M5 done and committed. M2b done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M2b, M3, M4 and M5 done and committed. M6 done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -263,6 +263,33 @@ Add:
   plus a drill-down query (call ids behind any bar)
 - Tests: `test_db.py` (load all 12 fixtures through mock analysis, check aggregates by hand, reload is idempotent,
   no column name contains "agent_name" or "agent_id")
+- Built (2026-12-16): `data/analytics.sqlite` (`paths.analytics_db`), loaded only from the analysis files and the
+  redacted transcripts. `load-db` replaces each call's rows and removes calls whose analysis file is gone.
+  - `calls.origin` (`real`, `synthetic_text`, `synthetic_audio`) for the dashboard filter; every aggregate takes
+    an origin filter.
+  - No agent identifiers and no file names or hashes (a real file name can hold a name); calls are known by
+    call_id only. Call ids are random (`call_` + 16 random hex characters, set at ingest), never derived from
+    the file name or contents; which file an id belongs to is stored only in the manifest under `data/`, which
+    finds duplicates by SHA-256. Fixtures keep their `syn_NNN` ids. `agent_behaviours` are stored per call and only ever counted across calls.
+  - Aggregates (`db.py`): summary cards (calls analysed, share resolved on the call, average sentiment change,
+    share with a Critical problem, average hold time), calls by scenario, severity mix per scenario (each call
+    once, by its worst problem), resolution rate per scenario, sentiment start, end and change per scenario,
+    hold time overall and per scenario. Every row carries the call ids behind it; `drill_down` lists the calls
+    for any scenario, severity and outcome.
+  - Small groups (`aggregates.min_group_size`, default 5): every percentage and average carries its `n`; below
+    the threshold only counts and call ids are returned (`small_group: true`).
+  - Resolution rate: defined once, in `aggregates.RESOLUTION_DEFINITION` (shown by `aggregates` and the
+    dashboard). Resolved on the call / analysed calls with customer speech; escalated, callback promised,
+    unresolved and unrecognised outcomes are in the denominator only; `no_customer_speech` calls are in neither;
+    `roles_unknown` calls are included.
+  - Backend: each analysis file records the model behind the gateway alias (asked from `/model/info`, never
+    taken from config; `unknown` if it cannot be read). Stored in `call_analysis.backend`, filterable
+    (`aggregates --backend`), and every result row lists the `backends` in it. Query code is in
+    `aggregates.py`; `db.py` holds the schema and loading.
+  - Calls without sentiment (`no_customer_speech`, `roles_unknown`) count in every total and are left out of
+    sentiment averages; their ids are listed as `excluded_call_ids`.
+  - Commands: `load-db`; `aggregates` (tables, `--json` with every call id, `--origin`, and drill-down with
+    `--scenario`, `--severity`, `--outcome`).
 
 ### M7: Dashboard
 Add:
