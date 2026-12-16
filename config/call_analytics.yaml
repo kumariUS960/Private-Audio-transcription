@@ -1,0 +1,48 @@
+# Call analytics settings. Relative paths are resolved from the repo root.
+# Edit this file, not the code. See docs/call-analytics-plan.md.
+
+paths:
+  data_dir: data
+  incoming: data/incoming                # default --source for `ingest`
+  manifest_db: data/manifest.sqlite
+  raw_transcripts: data/restricted/raw   # unredacted; only the redaction step reads it
+  transcripts: data/transcripts          # redacted; every later stage reads only these
+  analysis: data/analysis
+  analytics_db: data/analytics.sqlite
+  fixtures: fixtures/transcripts
+
+ingest:
+  source_type: local_folder              # local_folder | sharepoint (stub, not implemented)
+  extensions: [".wav", ".flac"]
+  recursive: true
+
+# Which stereo channel holds the agent. NOT CONFIRMED with the business yet:
+# a warning is logged on every run until `confirmed` is set to true.
+channels:
+  agent_channel: 0
+  confirmed: false
+
+gateway:
+  base_url: http://localhost:4000/v1
+  api_key_env: CALL_ANALYTICS_API_KEY    # the dedicated batch key (see docs/runbook.md)
+
+asr:
+  model: vibevoice-asr
+  transcription_mode: per_channel        # per_channel | mono_mix (mono_mix halves ASR work)
+  resample_hz: null                      # null = send audio at its own sample rate
+  hotwords_file: config/hotwords.txt
+  hotwords_version: v1
+  workers: 2
+
+non_speech_tags: ["[Music]", "[Silence]", "[Noise]"]
+
+hold:
+  music_tags: ["[Music]"]
+  silence_threshold_s: 10                # fallback: both channels silent longer than this
+
+llm:
+  model: call-analytics-llm
+  max_attempts: 5
+  temperature: 0.0
+  temperature_step: 0.1
+  workers: 2

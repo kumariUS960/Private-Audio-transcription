@@ -1,0 +1,224 @@
+# Call Analytics Extension: Plan
+
+Status: approved 2026-12-16 with the changes in section 0. M1 done (2026-12-16), waiting for review.
+Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
+
+## 0. Review decisions (2026-12-16)
+
+1. **Scale is to be measured.** vLLM processes each file in one pass and batches concurrent requests, so throughput
+   on a GPU cannot be inferred from the mock. New config switch `transcription_mode: per_channel | mono_mix`
+   (default `per_channel`); `mono_mix` sends one mixed file and halves ASR work if needed later.
+2. **One batch key, not one per stage.** One dedicated key for all call_analytics jobs, with its own higher limits
+   set in the gateway config. Existing demo keys and defaults unchanged.
+3. **Gateway folder may be changed** (`gateway/mock_backend.py`, new `gateway/mock_llm.py`). New modes are opt-in
+   and off by default; every change to `gateway/` is listed in the milestone summary.
+4. **Hold time:** from `[Music]` tags when present, else periods where both channels are silent for more than
+   10 s (`hold.silence_threshold_s` in config). The method used is recorded in `stats.hold_method`
+   (`music_tags`, `both_silent` or `none`).
+5. **Two LLM calls per recording.** `scenario` is removed from the M4 extraction schema; M5 adds it.
+6. **pytest** for the new package; existing test scripts unchanged.
+7. **Order:** the synthetic fixtures are built first in M2 (M2a), before stereo transcription (M2b), so M3 to M7
+   can be developed against them.
+
+## 1. What exists today (checked in the repo)
+
+| Brief says | Where it lives | How it runs | Notes |
+|---|---|---|---|
+| VibeVoice-ASR on vLLM, mock for now | `serving/start_vllm.sh` (real), `gateway/mock_backend.py` (mock, port 8001) | `python gateway/mock_backend.py` | Mock returns the real VibeVoice format (one JSON array, `Start time`, `End time`, `Speaker ID`, `Content`) with 5 fixed meeting lines, stretched to the audio length. Hotwords are echoed into the text. |
+| LiteLLM gateway, keys, 30 RPM limiter | `gateway/litellm_config.yaml`, `gateway/rate_limit.py`, `gateway/create_key.py` | `litellm --config gateway/litellm_config.yaml --port 4000 --num_workers 1` | Own sliding-window hook: 30 RPM **and 30k TPM** per key. Per-key limits need Postgres + virtual keys; without a DB everyone shares the master key's budget. Only one model is configured: `vibevoice-asr`. |
+| Demo web app | `app/streamlit_app.py`, `app/brand.css`, `app/highlight.py`, `.streamlit/config.toml` | `streamlit run app/streamlit_app.py` or `./run_ui.command` | Single page, Streamlit 1.47. Upload, hotwords, streaming segments, stats card, JSON/SRT/VTT/TXT export (`client/exports.py`). |
+| Repetition-loop recovery | `client/transcribe.py` (`segments_with_recovery`) | used by `transcribe()` / `transcribe_bytes()` | Reusable as is: I will call `transcribe_bytes()` per channel. |
+| Evaluation tool | `eval/evaluate.py` | `python eval/evaluate.py ...` | WER, cpWER, DER, RTF. |
+| Output format | `schema.json` | | Client output is `{"speaker": "S1", "start", "end", "text"}`. The raw model output uses `Start time` / `End time` / `Speaker ID` / `Content`; the client converts it. |
+
+**Tests** are plain assert scripts, one per folder, run from inside that folder:
+`cd client && python3 test_parser.py` (same for `app/test_highlight.py`, `eval/test_evaluate.py`,
+`gateway/test_rate_limit.py`). All four pass today on system Python 3.13.
+pytest 8 is installed but not used. For the new package I will use **pytest** (`python3 -m pytest call_analytics/tests`), because fixtures and temp folders make the batch and DB tests much shorter. The existing scripts stay as they are.
+
+**Environment found:** no `.venv` in the repo (the README and `run_ui.command` create one). System Python 3.13 has
+PyYAML, jsonschema, spaCy 3.8 (only `en_core_web_sm`), pandas, altair, numpy. Missing: `presidio-analyzer`,
+`presidio-anonymizer`, `soundfile` (a pip dry run shows Presidio installs on 3.13).
+
+## 2. Conflicts and risks to decide on
+
+1. **Throughput: to be measured.** 2,000 calls with two channels is about 270 to 530 hours of audio. How long
+   that takes depends on how well vLLM batches concurrent requests on the real GPU, so it will be measured, not
+   estimated from the mock. `transcription_mode: mono_mix` is the switch to halve ASR work if needed.
+2. **Rate limits will throttle batches.** The gateway allows 30 requests and 30k tokens per minute per key. One
+   analysis call is about 3k tokens (transcript plus schema plus output), so one key manages about 10 calls per
+   minute. Decision: one batch key `call-analytics-batch` with its own higher limits, used by every call_analytics
+   job; the client backs off on HTTP 429 using `Retry-After`. Demo keys keep 30 RPM / 30k TPM.
+3. **No LLM is chosen or served.** The gateway has no text model. I will add a `call-analytics-llm` entry pointing
+   at a new mock LLM. The real model name, endpoint and GPU (it competes with ASR for VRAM) are open.
+4. **8 kHz telephone audio.** VibeVoice-ASR was not described as trained on 8 kHz telephony. The client will send
+   each channel at a configurable rate (`asr.resample_hz`, default: keep the original). Accuracy on 8 kHz must be
+   measured with `eval/evaluate.py` once a GPU exists.
+5. **Non-speech tags (`[Music]`, `[Silence]`, `[Noise]`) are unverified.** I could not confirm from the repo that
+   VibeVoice-ASR emits them, and the mock does not. I will make the tag list configurable, add an optional mock
+   mode that emits `[Music]`, and compute hold time from whatever tags arrive.
+6. **One channel can still produce several speaker IDs.** The model diarizes inside each channel, so crosstalk or
+   echo can give `Speaker ID` 1 on the agent channel. Role always comes from the channel; the model's own ID is
+   kept only as `model_speaker` for debugging.
+7. **Scenario in two places.** Decided: two LLM calls. The M4 extraction schema has no `scenario`; M5 classifies
+   and adds `scenario` to `analysis.json`.
+8. **Guided choice through LiteLLM.** The gateway sets `drop_params: true`, which may drop vLLM-only params like
+   `guided_choice`. To avoid that, both steps use the standard `response_format: {"type": "json_schema"}`; the
+   scenario is a JSON schema `enum` in shuffled order, which vLLM enforces the same way. To be confirmed on the real
+   stack.
+9. **Transcript schema versus `schema.json`.** The brief's transcript uses integer speaker IDs with roles; the
+   existing contract uses `S1`, `S2`. I will not touch `schema.json` (team rule) and add a separate
+   `call_analytics/schemas/transcript.schema.json`.
+10. **Web fonts.** `.streamlit/config.toml` loads Google Sans from `fonts.googleapis.com`. That is not a model call,
+    but the dashboard will show call content, so you may want the font bundled locally. Not changed unless you say so.
+11. **spaCy model.** Presidio works best with `en_core_web_lg` (about 560 MB download, once). Only `en_core_web_sm`
+    is installed. The model name will be a config value; tests use the small model.
+
+## 3. Design overview
+
+```
+data/incoming/*.wav ─► ingest ─► transcribe (2 channels via gateway) ─► redact ─► analyse ─► classify ─► load DB ─► dashboard
+                       │          data/restricted/raw/<id>.json         data/transcripts/<id>.json   data/analysis/<id>.json
+                       └──────── SQLite manifest (status per file) ─────────────────────────────────────────────────┘
+```
+
+- New Python package `call_analytics/` at the repo root, run as `python -m call_analytics <command>`.
+- Every stage is a batch command that picks files by status from the manifest, so reruns skip finished work,
+  retry `failed` files and can be stopped at any time. `--limit N` and `--workers N` on every stage.
+- All settings in `config/call_analytics.yaml`; scenarios and severity in their own YAML files the business edits.
+- ASR and LLM both go through the gateway (`base_url` + `api_key` + model name from config). Swapping mocks for real
+  models is a config change only.
+- Data folders (`data/`) are git-ignored. `data/restricted/` holds raw (unredacted) transcripts; nothing after
+  redaction reads from it.
+- No agent names or IDs anywhere in analysis tables, and no per-agent views.
+
+### Config files (new)
+
+`config/call_analytics.yaml` (paths, gateway, models, channel mapping, hotwords, retries, workers):
+```yaml
+paths: { data_dir: data, incoming: data/incoming, raw_dir: data/restricted/raw, ... }
+gateway: { base_url: http://localhost:4000/v1, api_key_env: CALL_ANALYTICS_API_KEY }   # the batch key
+asr: { model: vibevoice-asr, transcription_mode: per_channel, resample_hz: null, hotwords_file: config/hotwords.txt, hotwords_version: v1 }
+hold: { silence_threshold_s: 10 }
+channels: { agent_channel: 0, confirmed: false }   # warning logged while confirmed is false
+non_speech_tags: ["[Music]", "[Silence]", "[Noise]"]
+hold_tags: ["[Music]"]
+llm: { model: call-analytics-llm, max_attempts: 5, temperature: 0.0, temperature_step: 0.1 }
+redaction: { nlp_model: en_core_web_lg, entities: [...], custom_patterns: { ACCOUNT_ID: ..., ORDER_ID: ..., TICKET_ID: ... } }
+```
+plus `config/hotwords.txt`, `config/scenarios.yaml`, `config/severity.yaml`.
+
+## 4. Files per milestone
+
+Every milestone ends with passing tests (new and the four existing scripts), a short summary, and a stop for review.
+
+### M1: Ingest from a local folder
+Add:
+- `call_analytics/__init__.py`, `__main__.py` (argparse CLI: `ingest`, later `transcribe`, `redact`, `analyse`, `classify`, `load-db`, `run`, `status`)
+- `call_analytics/config.py`: loads and validates the YAML, resolves paths, warns when `channels.confirmed` is false
+- `call_analytics/sources.py`: `RecordingSource` interface (`list_items()`, `fetch(item, dest)`), `LocalFolderSource`,
+  `SharePointSource` stub with the TODO (app registration with `Lists.SelectedOperations.Selected`, `driveItem`
+  delta query, `deltaLink` stored between runs)
+- `call_analytics/manifest.py`: SQLite `manifest` table (file_id, file_name, sha256, size, status, error,
+  created_at, updated_at, plus stage timestamps); status moves `new` > `transcribed` > `redacted` > `analysed`,
+  any stage can set `failed` with the stage name, reruns retry failed items from that stage. File id is the sha256,
+  so a renamed copy is not processed twice.
+- `config/call_analytics.yaml`, `config/hotwords.txt`
+- `call_analytics/tests/test_sources.py`, `test_manifest.py`, `conftest.py`
+Change: `.gitignore` (add `data/`), `requirements.txt` (PyYAML, jsonschema, pytest), README (short section).
+
+### M2a: Synthetic fixtures (first)
+Add:
+- `call_analytics/schemas/transcript.schema.json` (section 7 of the brief, plus `stats.hold_method`)
+- `fixtures/transcripts/*.json`: 12 hand-written synthetic calls, `"synthetic": true`, covering billing dispute,
+  double charge, delivery delay, login problem, refund status, plan change, cancellation, technical fault and
+  repeats with different outcomes (resolved, escalated, angry customer). They include fake names, phone and
+  account numbers (some spoken as words) so redaction has something to find.
+- `--from-fixtures` flag: registers fixtures in the manifest as already transcribed so later stages run on them
+- `call_analytics/tests/test_fixtures.py` (every fixture validates, ids unique, all synthetic)
+
+### M2b: Stereo transcription
+Add:
+- `call_analytics/audio.py`: read stereo file, split into two mono WAVs in memory (numpy + soundfile), optional
+  resample, reject files that are not 2-channel with a clear error
+- `call_analytics/transcribe_calls.py`: `per_channel` mode calls the existing `client/transcribe.transcribe_bytes()`
+  once per channel (keeps hotwords and loop recovery), maps channel to role, tags non-speech segments
+  (`speaker: null`), merges by start time; `mono_mix` mode sends one mixed file and keeps the model's speaker IDs
+  with `role_source: "model"` and role `unknown`. Computes `agent_talk_s`, `customer_talk_s` and hold time
+  (`[Music]` tags, else both channels silent over the threshold, measured from the audio; `hold_method` recorded).
+  Writes raw transcript JSON to `data/restricted/raw/`; HTTP 429 back-off
+- Batch key: `gateway/rate_limit.py` gets optional per-alias limits read from `gateway/key_limits.yaml`
+  (`call-analytics-batch`: higher rpm/tpm); keys without an entry behave exactly as today.
+  `gateway/create_key.py` gets `--models` so one key covers ASR and LLM. `.env.example` gets
+  `CALL_ANALYTICS_API_KEY`.
+- `fixtures/audio/make_stereo.py`: builds a short synthetic stereo WAV (tones and silence) for tests; no real audio
+- Tests: `test_audio.py`, `test_transcribe_calls.py` (ASR mocked, both modes, both hold methods)
+Change: `gateway/mock_backend.py`: opt-in `MOCK_TAGS=1` that adds a `[Music]` segment. Off by default.
+
+### M3: Redaction
+Add:
+- `call_analytics/redact.py`: one Presidio `AnalyzerEngine` + `AnonymizerEngine` per batch; replace findings with
+  `<ENTITY_TYPE>`; custom regex recognisers for `ACCOUNT_ID`, `ORDER_ID`, `TICKET_ID` from config; a spoken-number
+  recogniser that finds runs of number words ("four five one two", "double seven") and redacts them as the
+  matching ID type or `NUMBER_SEQUENCE`; counts per entity type into `redactions`; writes the redacted transcript
+  to `data/transcripts/` and never copies raw text forward
+- Tests: `test_redact.py` (names, phones, emails, account and order numbers, spoken digits, counts, raw text
+  absent from output). Uses `en_core_web_sm` so tests run without the large model.
+Change: `requirements.txt` (presidio-analyzer, presidio-anonymizer).
+
+### M4: Per-call analysis
+Add:
+- `call_analytics/schemas/analysis.schema.json` (section 7 without `scenario`; enums for outcome and severity filled from config at load)
+- `call_analytics/llm.py`: OpenAI client to the gateway, `response_format` JSON schema, validation, up to 5 attempts
+  with temperature +0.1 each, 429 back-off
+- `call_analytics/analyse.py`: builds the prompt from the redacted transcript (segments with times and roles),
+  checks every evidence quote appears in the transcript (exact match, and a second check ignoring case and spacing),
+  stores `quote_found` per quote and a `flags` list, writes `data/analysis/<id>.json`; `--reanalyse` reruns without
+  re-transcribing
+- `gateway/mock_llm.py`: OpenAI-compatible mock text model (port 8002) that reads the transcript in the prompt and
+  returns schema-valid, plausible output using keyword rules (scenario words, outcome phrases, quotes copied from
+  real customer lines). Optional `MOCK_LLM_BAD=1` returns invalid JSON first to exercise retries.
+- Tests: `test_llm.py` (retry ladder, failure after 5), `test_analyse.py` (quote checks, file output), `test_mock_llm.py`
+Change: `gateway/litellm_config.yaml` (add the `call-analytics-llm` model pointing at port 8002), `run_ui.command`
+(also start the mock LLM).
+
+### M5: Scenarios and severity
+Add:
+- `config/scenarios.yaml` (11 placeholder scenarios with a one-line description each, `Other` last),
+  `config/severity.yaml` (4 placeholder levels with the rubric text, fed into the analysis prompt)
+- `call_analytics/classify.py`: one call per transcript, scenario as a shuffled `enum` (seeded by call id, so runs
+  are repeatable), writes into `analysis.json`; `report` prints the share of calls in `Other`
+- `call_analytics/discover.py`: `discover_scenarios` stub with the TnT-LLM docstring (20-word summaries, taxonomy
+  built and revised over batches of 200, review pass, about 10 labels); exits with "needs 200+ real calls"
+- Tests: `test_classify.py` (only allowed labels, shuffle is per call and repeatable, Other share)
+
+### M6: Database and aggregates
+Add:
+- `call_analytics/db.py`: SQLite schema `calls`, `segments`, `call_analysis`, `scenarios`, `problems`, `evidence`
+  (no agent columns), idempotent loader (`load-db` replaces a call's rows), aggregate queries: calls by scenario,
+  severity mix per scenario, resolution rate per scenario, average sentiment change per scenario, average hold time,
+  plus a drill-down query (call ids behind any bar)
+- Tests: `test_db.py` (load all 12 fixtures through mock analysis, check aggregates by hand, reload is idempotent,
+  no column name contains "agent_name" or "agent_id")
+
+### M7: Dashboard
+Add:
+- `app/pages/1_Call_analytics.py`: cards (calls analysed, share resolved on call, average sentiment change, share
+  Critical, average hold time), four Altair charts (calls by scenario, severity mix, resolution rate, sentiment
+  start versus end), bar click opens the call list (Streamlit `on_select`), call view shows the redacted transcript
+  with evidence quotes highlighted; "Synthetic data" banner when any loaded call has `synthetic: true`
+- `app/analytics_view.py`: HTML helpers (escaped text, quote highlighting) reusing `brand.css` classes
+- Tests: `app/test_analytics_view.py`
+Change: rename nothing. Streamlit turns `app/pages/` into a page list; `streamlit_app.py` stays the first page, so
+the existing demo is unchanged. Small additions to `brand.css` for cards and the banner.
+
+## 5. How I will check each milestone
+
+- New: `python3 -m pytest call_analytics/tests app/test_analytics_view.py`
+- Existing: the four assert scripts, unchanged.
+- End to end with mocks: `python -m call_analytics run --from-fixtures` then the dashboard in the browser.
+- M2 also end to end through the gateway (mock ASR on 8001, LiteLLM on 4000) with the synthetic stereo WAV.
+
+## 6. Questions for you
+
+Answered in section 0.

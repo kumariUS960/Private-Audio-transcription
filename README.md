@@ -79,6 +79,18 @@ python eval/evaluate.py --hyp outputs/meeting.json --ref reference.json   # exis
 
 References can be `.json` (schema.json segments), `.txt` (`S1: text` per line) or `.rttm`.
 
+## Call analytics (in progress)
+
+Batch pipeline for customer care calls: ingest, stereo transcription, redaction, per-call
+analysis, scenarios, dashboard. Plan and status: [docs/call-analytics-plan.md](docs/call-analytics-plan.md).
+Settings: `config/call_analytics.yaml`. Data goes to `data/` (git-ignored).
+
+```bash
+python -m call_analytics ingest --source ./data/incoming   # register recordings (safe to rerun)
+python -m call_analytics status                            # how many at each stage
+python3 -m pytest call_analytics/tests
+```
+
 ## Real model (GPU machine)
 
 See [serving/README.md](serving/README.md).

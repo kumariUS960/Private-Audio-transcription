@@ -1,0 +1,10 @@
+# Hotwords sent to the ASR model with every call: product names, plan names, terms
+# the model should spell exactly. One per line. Lines starting with # are ignored.
+# Placeholder list: replace with the business's real terms.
+# Bump asr.hotwords_version in config/call_analytics.yaml when you change this file.
+direct debit
+refund
+chargeback
+two-factor authentication
+broadband
+router

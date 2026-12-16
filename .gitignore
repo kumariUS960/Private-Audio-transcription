@@ -25,4 +25,15 @@ models/
 
 # Outputs
 outputs/
+
+# Call analytics data: recordings, raw (unredacted) and redacted transcripts, databases.
+# Everything lives under data/ by default. The extra patterns catch databases and restricted
+# folders moved elsewhere in config/call_analytics.yaml; call_analytics/tests/test_gitignore.py
+# checks every configured data path is covered, and the CLI warns if one is not.
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+**/restricted/
 *.log
