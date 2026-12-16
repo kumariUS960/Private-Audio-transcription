@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3 done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -170,6 +170,9 @@ Add:
 - Tests: `test_redact.py` (names, phones, emails, account and order numbers, spoken digits, counts, raw text
   absent from output). Uses `en_core_web_sm` so tests run without the large model.
 Change: `requirements.txt` (presidio-analyzer, presidio-anonymizer).
+- Built: `call_analytics/redact.py` (Presidio plus config patterns and spoken numbers; overlapping findings merged
+  so nothing leaks), `call_analytics/redaction_eval.py` and `fixtures/pii_labels.yaml` (every planted detail),
+  commands `redact` and `redaction-report`. All recogniser patterns are in `config/call_analytics.yaml`.
 
 ### M4: Per-call analysis
 Add:

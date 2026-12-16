@@ -1,6 +1,7 @@
 """Command line entry point.
 
     python -m call_analytics ingest --source ./data/incoming
+    python -m call_analytics redact
     python -m call_analytics status
 
 Every command reads config/call_analytics.yaml (or --config) and is safe to rerun.
@@ -30,6 +31,28 @@ def cmd_ingest(args, cfg) -> int:
         summary = ingest(source, m, cfg.path("data_dir") / "downloads", limit=args.limit)
     print(f"Ingest: {summary.line()}")
     return 1 if summary.failed else 0
+
+
+def cmd_redact(args, cfg) -> int:
+    from .redact import run_redaction
+    with Manifest(cfg.path("manifest_db")) as m:
+        summary = run_redaction(cfg, m, limit=args.limit)
+    print(f"Redact: {summary.line()}")
+    return 1 if summary.failed else 0
+
+
+def cmd_redaction_report(args, cfg) -> int:
+    from .redaction_eval import evaluate, evaluate_keep
+    from .redact import Redactor
+    redactor = Redactor(cfg, nlp_model=args.model)
+    report = evaluate(redactor, cfg.path("fixtures"))
+    keep = evaluate_keep(redactor, cfg.path("fixtures"))
+    print(f"Redaction on the synthetic fixtures ({redactor.label})\n")
+    print("## Recall: personal details removed\n")
+    print(report.markdown())
+    print("\n## Over-redaction: details the analysis needs, kept\n")
+    print(keep.markdown())
+    return 0
 
 
 def cmd_status(args, cfg) -> int:
@@ -79,6 +102,16 @@ def build_parser() -> argparse.ArgumentParser:
                          "so later stages can run without audio or a GPU")
     pi.add_argument("--limit", type=int, default=None, help="Add at most N new recordings")
     pi.set_defaults(func=cmd_ingest)
+
+    pr = sub.add_parser("redact", parents=[common],
+                        help="Remove personal details from transcribed calls (Presidio)")
+    pr.add_argument("--limit", type=int, default=None, help="Redact at most N calls")
+    pr.set_defaults(func=cmd_redact)
+
+    pe = sub.add_parser("redaction-report", parents=[common],
+                        help="Check redaction against the details planted in the synthetic fixtures")
+    pe.add_argument("--model", default=None, help="spaCy model (default redaction.nlp_model)")
+    pe.set_defaults(func=cmd_redaction_report, quiet_channels=True)
 
     ps = sub.add_parser("status", parents=[common], help="Show how many recordings are at each stage")
     ps.set_defaults(func=cmd_status, quiet_channels=True)

@@ -1,0 +1,122 @@
+# Over-redaction check (M3): details that are NOT personal and must survive redaction,
+# because the analysis needs them. Reported next to recall by
+#   python -m call_analytics redaction-report
+#
+# Categories
+#   MONEY           amounts in pounds, dollars and rupees, written and spoken
+#   DATE            order, delivery and billing dates (not dates of birth)
+#   COUNT_DURATION  counts and durations spoken as words, some next to "mobile" or "account"
+#   PRODUCT         plan, product and add-on names (all invented)
+#   CITY            city names in a delivery context (see redaction.redact_place_names)
+#
+# `fixtures`: phrases in the 12 synthetic transcripts.
+# `sentences`: extra test sentences, harder on purpose. `prev` is the line said just before,
+# which the spoken-number rules use as context.
+
+fixtures:
+  syn_001:
+    - [MONEY, "twelve pounds ninety nine"]
+    - [MONEY, "twelve ninety nine"]
+    - [PRODUCT, "Premium Sports Pass"]
+    - [DATE, "the second of this month"]
+  syn_002:
+    - [MONEY, "Eighty four pounds fifty"]
+    - [MONEY, "one hundred and sixty nine pounds"]
+    - [MONEY, "ten pounds"]
+    - [COUNT_DURATION, "two working days"]
+    - [COUNT_DURATION, "three to five days"]
+    - [COUNT_DURATION, "three minutes apart"]
+    - [DATE, "both on the fourteenth"]
+  syn_003:
+    - [DATE, "Tuesday morning"]
+    - [DATE, "five o'clock tomorrow"]
+    - [DATE, "Friday morning"]
+    - [COUNT_DURATION, "a few hours"]
+  syn_005:
+    - [MONEY, "three hundred and nineteen pounds"]
+    - [MONEY, "eighteen pounds a month"]
+    - [COUNT_DURATION, "three to five working days"]
+    - [COUNT_DURATION, "ten days ago"]
+    - [DATE, "next Wednesday, the twenty second"]
+  syn_006:
+    - [PRODUCT, "Fibre Fifty"]
+    - [PRODUCT, "Fibre Two Hundred"]
+    - [PRODUCT, "Fibre Five Hundred"]
+    - [MONEY, "thirty two pounds a month"]
+    - [COUNT_DURATION, "eighteen month contract"]
+    - [COUNT_DURATION, "two to three days"]
+  syn_007:
+    - [MONEY, "twenty seven pounds a month"]
+    - [COUNT_DURATION, "twelve months"]
+  syn_008:
+    - [COUNT_DURATION, "twenty three times"]
+    - [COUNT_DURATION, "last seven days"]
+    - [COUNT_DURATION, "three days away"]
+    - [DATE, "Thursday between eight and one"]
+    - [PRODUCT, "fifty gigabytes"]
+  syn_009:
+    - [MONEY, "thirty five pounds"]
+    - [COUNT_DURATION, "three to five working days"]
+  syn_010:
+    - [COUNT_DURATION, "the third time"]
+    - [COUNT_DURATION, "three weeks ago"]
+    - [COUNT_DURATION, "forty eight hours"]
+    - [MONEY, "four hundred and fifty pounds"]
+  syn_011:
+    - [MONEY, "forty pounds a month"]
+    - [COUNT_DURATION, "five working days"]
+  syn_012:
+    - [MONEY, "fifteen pounds"]
+    - [DATE, "the first and second of the month"]
+    - [DATE, "between ten and twelve"]
+
+sentences:
+  - text: "The plan costs ₹499 a month, and the router was ₹2,999."
+    keep: [[MONEY, "₹499"], [MONEY, "₹2,999"]]
+  - text: "I was charged Rs. 1,299 twice on my account."
+    keep: [[MONEY, "Rs. 1,299"]]
+  - text: "That's four thousand five hundred rupees for a mobile I never received."
+    keep: [[MONEY, "four thousand five hundred rupees"]]
+  - prev: "What's the amount on your mobile bill?"
+    text: "It's one nine nine nine rupees every month."
+    keep: [[MONEY, "one nine nine nine rupees"]]
+  - text: "The refund of $84.50 went back on December 3rd."
+    keep: [[MONEY, "$84.50"], [DATE, "December 3rd"]]
+  - text: "You were billed USD 1,250.00 for the annual plan, about eighty four dollars and fifty cents a month."
+    keep: [[MONEY, "USD 1,250.00"], [MONEY, "eighty four dollars and fifty cents"]]
+  - text: "It was £12.99, and the bill was £41 in total, so 2,500 pounds a year."
+    keep: [[MONEY, "£12.99"], [MONEY, "£41"], [MONEY, "2,500 pounds"]]
+  - text: "The parcel was due on 14/12/2026 but now it says 18 December 2026, or 2026-12-21 at the latest."
+    keep: [[DATE, "14/12/2026"], [DATE, "18 December 2026"], [DATE, "2026-12-21"]]
+  - text: "I ordered it on the fourteenth of November, two thousand and twenty six, and it still hasn't come."
+    keep: [[DATE, "fourteenth of November, two thousand and twenty six"]]
+  - prev: "Can you confirm the mobile number on the account?"
+    text: "Sorry, this is the third time I've called about my mobile in two weeks."
+    keep: [[COUNT_DURATION, "the third time"], [COUNT_DURATION, "two weeks"]]
+  - prev: "What's your account number?"
+    text: "It's on the letter. My account has been blocked for five days now."
+    keep: [[COUNT_DURATION, "five days"]]
+  - text: "My mobile drops out five, six times a day."
+    keep: [[COUNT_DURATION, "five, six times a day"]]
+  - prev: "Have you tried logging in on the mobile app?"
+    text: "Yes, I tried one, two, three, four times and it kept failing."
+    keep: [[COUNT_DURATION, "one, two, three, four times"]]
+  - text: "The account was opened three years ago and I've paid for thirty six months."
+    keep: [[COUNT_DURATION, "three years ago"], [COUNT_DURATION, "thirty six months"]]
+  - prev: "And the account number?"
+    text: "Hang on, I've got two accounts. Give me one second, it's been two or three years."
+    keep: [[COUNT_DURATION, "two accounts"], [COUNT_DURATION, "one second"], [COUNT_DURATION, "two or three years"]]
+  - text: "I'd like to move from Fibre Fifty to the Unlimited Max plan with the Family Share bundle."
+    keep: [[PRODUCT, "Fibre Fifty"], [PRODUCT, "Unlimited Max"], [PRODUCT, "Family Share"]]
+  - text: "The new Halo Router 3 keeps restarting, and so did the old Hub Two."
+    keep: [[PRODUCT, "Halo Router 3"], [PRODUCT, "Hub Two"]]
+  - text: "Can I add the Premium Sports Pass and Cloud Backup Plus to my account?"
+    keep: [[PRODUCT, "Premium Sports Pass"], [PRODUCT, "Cloud Backup Plus"]]
+  - text: "The parcel is stuck at the Manchester depot and the courier says it goes out from Birmingham tomorrow."
+    keep: [[CITY, "Manchester"], [CITY, "Birmingham"]]
+  - text: "It was shipped from our Pune warehouse to the Mumbai hub on Monday."
+    keep: [[CITY, "Pune"], [CITY, "Mumbai"], [DATE, "Monday"]]
+  - text: "The courier left Chicago yesterday and arrives in Toronto on Friday."
+    keep: [[CITY, "Chicago"], [CITY, "Toronto"]]
+  - text: "Delivery to Delhi takes three to five working days."
+    keep: [[CITY, "Delhi"], [COUNT_DURATION, "three to five working days"]]

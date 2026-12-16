@@ -1,0 +1,133 @@
+# Ground truth for the redaction test (M3): every personal detail planted in the synthetic
+# fixtures, with the entity type it should be redacted as. All of it is invented.
+#
+# Each entry is [ENTITY_TYPE, "exact text as it appears in the transcript"]. Every occurrence
+# of the text in that call counts (an occurrence inside a longer label counts once, as the
+# longer one). A third element "optional" marks details that may be redacted but are not
+# counted as misses either way (countries, 3-digit number endings).
+#
+# Checked by call_analytics/tests/test_redaction_recall.py; report with
+#   python -m call_analytics redaction-report
+
+syn_001:
+  - [PERSON, "Priya Raman"]
+  - [PERSON, "Priya"]
+  - [PERSON, "Daniel Okafor"]
+  - [PERSON, "Okafor"]
+  - [ACCOUNT_ID, "45127739"]
+  - [ADDRESS, "Fourteen Larch Close"]
+  - [DATE_OF_BIRTH, "fourteenth of March, nineteen eighty six"]
+  - [PHONE_NUMBER, "nine one two three"]
+  - [EMAIL_ADDRESS, "daniel.okafor@example.com"]
+
+syn_002:
+  - [PERSON, "Marcus"]
+  - [PERSON, "Sandra Whitfield"]
+  - [PERSON, "Whitfield"]
+  - [ACCOUNT_ID, "30981546"]
+  - [POSTCODE, "L S nine, four Q T"]
+  - [EMAIL_ADDRESS, "s.whitfield@example.com"]
+  - [CARD_NUMBER, "four four one seven"]
+  - [TICKET_ID, "TCK-204417"]
+  - [PHONE_NUMBER, "07700 900417"]
+
+syn_003:
+  - [PERSON, "Aisha"]
+  - [PERSON, "Tom Castellano"]
+  - [PERSON, "Castellano"]
+  - [ORDER_ID, "ORD-583214"]
+  - [PHONE_NUMBER, "07700 900256"]
+  - [TICKET_ID, "TCK-318820"]
+  - [ADDRESS, "flat three, twenty two Kestrel Way"]
+
+syn_004:
+  - [PERSON, "Jonah"]
+  - [PERSON, "Margaret Lindqvist"]
+  - [PERSON, "Margaret"]
+  - [ACCOUNT_ID, "Four five one two, seven seven three nine"]
+  - [ACCOUNT_ID, "four eight two zero, six one five five"]
+  - [DATE_OF_BIRTH, "Second of November, nineteen fifty eight"]
+  - [PHONE_NUMBER, "oh seven seven double oh, nine double oh, three one eight"]
+  - [PHONE_NUMBER, "three one eight", optional]
+  - [EMAIL_ADDRESS, "Margaret dot lindqvist at example dot com"]
+  - [NUMBER_SEQUENCE, "Five, three, nine, one, two, zero"]
+
+syn_005:
+  - [PERSON, "Elena"]
+  - [PERSON, "Raj Bhattacharya"]
+  - [PERSON, "Bhattacharya"]
+  - [ORDER_ID, "ORD-772051"]
+  - [ORDER_ID, "ORD-772066"]
+  - [ADDRESS, "flat 4B, Lakeview Apartments, Koramangala, Bengaluru"]
+  - [POSTCODE, "560034"]
+  - [PHONE_NUMBER, "+91 98765 43210"]
+  - [CARD_NUMBER, "two two six eight"]
+  - [EMAIL_ADDRESS, "raj.b@example.com"]
+  - [LOCATION, "India", optional]
+
+syn_006:
+  - [PERSON, "Callum"]
+  - [PERSON, "Fatima Haddad"]
+  - [PERSON, "Haddad"]
+  - [ACCOUNT_ID, "61937204"]
+  - [DATE_OF_BIRTH, "Twenty first of July, nineteen seventy nine"]
+  - [ADDRESS, "fourteen Orchard Rise"]
+  - [ORDER_ID, "ORD-640128"]
+  - [PHONE_NUMBER, "plus nine one, nine eight four five zero, one two three four six"]
+
+syn_007:
+  - [PERSON, "Sophie"]
+  - [PERSON, "Gareth Pryce"]
+  - [PERSON, "Pryce"]
+  - [ACCOUNT_ID, "22874610"]
+  - [ADDRESS, "Nine Mill Lane"]
+
+syn_008:
+  - [PERSON, "Dev"]
+  - [PERSON, "Helen Marsh"]
+  - [PERSON, "Helen"]
+  - [ACCOUNT_ID, "58302917"]
+  - [POSTCODE, "S O fourteen, three B R"]
+  - [TICKET_ID, "TCK-552908"]
+  - [PHONE_NUMBER, "07700 900842"]
+
+syn_009:
+  - [PERSON, "Lucy"]
+  - [PERSON, "Oliver Grant"]
+  - [PERSON, "Oliver"]
+  - [ACCOUNT_ID, "77019325"]
+  - [DATE_OF_BIRTH, "Ninth of September, two thousand and one"]
+  - [PHONE_NUMBER, "+1 202-555-0143"]
+  - [ADDRESS, "1420 Maple Avenue, Austin, Texas"]
+  - [POSTCODE, "78704"]
+  - [LOCATION, "US", optional]
+
+syn_010:
+  - [PERSON, "Ben"]
+  - [PERSON, "Victor Almeida"]
+  - [PERSON, "Almeida"]
+  - [ORDER_ID, "ORD-419937"]
+  - [PHONE_NUMBER, "07700 900193"]
+  - [TICKET_ID, "TCK-117604"]
+
+syn_011:
+  - [PERSON, "Hannah"]
+  - [PERSON, "Claire Donnelly"]
+  - [PERSON, "Patrick Donnelly"]
+  - [PERSON, "Claire"]
+  - [ACCOUNT_ID, "90416283"]
+  - [EMAIL_ADDRESS, "claire.donnelly@example.com"]
+  - [PHONE_NUMBER, "07700 900588"]
+  - [ADDRESS, "eight Rowan Court, Leeds"]
+  - [POSTCODE, "L S six, two P N"]
+
+syn_012:
+  - [PERSON, "Ravi"]
+  - [PERSON, "Nadia Kowalski"]
+  - [PERSON, "Kowalski"]
+  - [ACCOUNT_ID, "34709158"]
+  - [EMAIL_ADDRESS, "nadia.k@example.com"]
+  - [TICKET_ID, "TCK-660391"]
+  - [PHONE_NUMBER, "07700 900934"]
+  - [PHONE_NUMBER, "+1 (416) 555-0182"]
+  - [LOCATION, "Toronto", optional]

@@ -46,3 +46,76 @@ llm:
   temperature: 0.0
   temperature_step: 0.1
   workers: 2
+
+# Redaction (M3): Microsoft Presidio plus our own recognisers. Found details are replaced by
+# their type, e.g. <PERSON>. Raw transcripts stay in paths.raw_transcripts; redacted ones go to
+# paths.transcripts, and every later stage reads only those.
+redaction:
+  nlp_model: en_core_web_lg          # spaCy model for names and places (tests fall back to _sm)
+  language: en
+  score_threshold: 0.4               # Presidio findings below this are ignored
+  # Presidio's built-in recognisers to use (others, e.g. driver licence numbers, are noisy on speech)
+  presidio_entities: [PERSON, PHONE_NUMBER, EMAIL_ADDRESS, CREDIT_CARD, IBAN_CODE, IP_ADDRESS,
+                      US_SSN, UK_NHS]
+  # Place names on their own ("stuck at the Leeds depot") are kept by default: delivery and
+  # fault analysis needs them, and a city alone rarely identifies a person. Towns inside a full
+  # street address are still removed by the ADDRESS pattern. Set true to remove every place name
+  # (adds Presidio's LOCATION recogniser). A compliance decision: confirm with the business.
+  redact_place_names: false
+  phone_regions: [GB, IN, US, CA]    # countries whose phone formats are recognised
+  # Our own patterns. A named group (?P<v>...) marks the part to redact; otherwise the whole match.
+  patterns:
+    # ids may be written with a space or hyphen, or the prefix spelled out ("O R D 583214")
+    - {entity: ORDER_ID,  score: 0.95, pattern: '\b(?:ORD|O R D)[ -]?\d{6}\b'}
+    - {entity: TICKET_ID, score: 0.95, pattern: '\b(?:TCK|T C K)[ -]?\d{6}\b'}
+    - {entity: ACCOUNT_ID, score: 0.8, pattern: '(?<![\w+-])\d{4}[ -]?\d{4}(?![\w-])'}
+    # phones: international (+44, +91, +1 ...) and UK national numbers
+    - {entity: PHONE_NUMBER, score: 0.8, pattern: '\+\d{1,3}[ -]?(?:\(\d{2,4}\)[ -]?)?\d{2,5}(?:[ -]\d{2,5}){1,3}\b'}
+    - {entity: PHONE_NUMBER, score: 0.8, pattern: '(?<![\w+])0\d{4} ?\d{6}\b'}
+    # postcodes: UK written, UK spoken letter by letter, Indian PIN, US ZIP
+    - {entity: POSTCODE, score: 0.8, pattern: '\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b'}
+    - {entity: POSTCODE, score: 0.85, pattern: '\b[A-Z](?: [A-Z])? (?:{num_word}|\d{1,2})(?: [A-Z])?,? (?:{digit_word}|\d) [A-Z] ?[A-Z]\b'}
+    - {entity: POSTCODE, score: 0.85, pattern: '(?i:\bpin ?code:?) (?P<v>[1-9]\d{5})\b'}
+    - {entity: POSTCODE, score: 0.85, pattern: '(?i:\bzip(?: code)?:?) (?P<v>\d{5}(?:-\d{4})?)\b'}
+    - {entity: CARD_NUMBER, score: 0.85, pattern: '(?i:\bcard (?:number )?ending(?: in)?) (?P<v>\d{4})\b'}
+    # street addresses: optional flat, house number (digits or words), 1 to 3 capitalised words,
+    # a street word, then up to three ", Town" parts
+    - {entity: ADDRESS, score: 0.85, pattern: '(?:(?i:flat|apartment|unit) \w+, )?(?:(?:\d+[A-Za-z]?|(?i:{num_word})) )?(?:[A-Z][a-z]+ ){1,3}(?:Close|Lane|Road|Street|Way|Court|Rise|Avenue|Drive|Crescent|Gardens|Place|Terrace|Apartments|Nagar|Marg)\b(?:, [A-Z][a-z]+){0,3}'}
+    # a full date with a year; in support calls these are almost always dates of birth
+    # `context`: only when one of these words comes shortly before (same line or the one before),
+    # so order and delivery dates are kept
+    - {entity: DATE_OF_BIRTH, score: 0.85, context: [birth, born, dob, birthday],
+       pattern: '\b\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d{2}\b'}
+    - {entity: DATE_OF_BIRTH, score: 0.85, context: [birth, born, dob, birthday], pattern: '(?i:\b(?:{ordinal}) of (?:january|february|march|april|may|june|july|august|september|october|november|december),? (?:(?:nineteen|two thousand)(?: and)?(?: (?:{num_word})){0,2}|\d{4}))'}
+    # spoken email: "jane dot doe at example dot com"
+    - {entity: EMAIL_ADDRESS, score: 0.9, pattern: '(?i:\b[a-z]+(?: dot [a-z]+)* at [a-z]+(?: dot (?:com|co|uk|org|net|in|ca|io))+\b)'}
+    # names introduced in the usual ways ("my name is", "this is", "Mr")
+    - {entity: PERSON, score: 0.75, pattern: "(?:(?i:my name is|this is|speaking with|through to|it's|name is|i'm|i am) )(?P<v>[A-Z][\\w'-]+(?: [A-Z][\\w'-]+){0,2})"}
+    - {entity: PERSON, score: 0.75, pattern: '\b(?:Mr|Mrs|Ms|Miss|Dr)\.? (?P<v>[A-Z][a-z]+)'}
+    - {entity: PERSON, score: 0.75, pattern: '(?P<v>\b[A-Z][a-z]+) speaking\b'}
+    - {entity: PERSON, score: 0.75, pattern: "(?:\\b(?:Hi|Hello|Thanks|Thank you|welcome|Bye)(?: (?:so|very) much)?,? )(?P<v>[A-Z][a-z]+)\\b"}
+  # Product, plan and add-on names that are never redacted, even when the name model reads them
+  # as a person ("Unlimited Max"). Placeholder list: replace with the business's catalogue.
+  keep_terms: ["Fibre Fifty", "Fibre Two Hundred", "Fibre Five Hundred", "Unlimited Max", "Family Share",
+               "Premium Sports Pass", "Cloud Backup Plus", "Halo Router", "Hub Two"]
+  # Words never redacted, whatever finds them: common words that look like names after "Hi"
+  # or "it's", and product words the name model mistakes for people or places.
+  # (quoted, because YAML reads a bare Yes, No or Ok as true/false)
+  never_redact: ["Mr", "Mrs", "Ms", "Miss", "Dr", "Yes", "No", "Okay", "Ok", "Sorry", "Thanks", "Great",
+                 "Fine", "Right", "Lovely", "Brilliant", "Perfect", "Good", "Customer", "The", "That",
+                 "This", "It", "I", "Email", "Wi-Fi", "WiFi"]
+  # Numbers spoken as words ("four five one two", "double seven"). Runs with at least
+  # min_digits digits are redacted. The type comes from the nearest keyword before the run
+  # (in the same segment or the one before); no keyword gives NUMBER_SEQUENCE.
+  spoken_numbers:
+    min_digits: 4
+    context_chars: 150                 # also used by the `context` of patterns above
+    # a run followed by one of these is a count or an amount, not an identifier ("five six times")
+    not_followed_by: [times, time, rupees, rupee, pounds, pound, dollars, dollar, euros, cents, pence,
+                      percent, minutes, minute, hours, hour, days, day, weeks, week, months, month,
+                      years, year, gigabytes, megabits, accounts, people, devices]
+    entity_keywords:
+      CARD_NUMBER: [card]
+      PHONE_NUMBER: [phone, mobile, landline, number ending, call you, text]
+      ACCOUNT_ID: [account]
+      NUMBER_SEQUENCE: [code, pin]

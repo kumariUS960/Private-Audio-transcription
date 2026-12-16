@@ -30,14 +30,38 @@ converts each segment to the format above as it streams in. The mock returns the
 | `docs/`     | Both                          | Runbook, measurements                       |
 | `samples/`  | Both                          | Test audio (git-ignored)                    |
 
+## Setup (once)
+
+Python 3.12 or 3.13. Everything goes into a project virtual environment, `.venv/` (git-ignored),
+including the spaCy English models used for redaction (`en_core_web_lg`, the default, and
+`en_core_web_sm` for fast tests). The models are listed in `requirements.txt` as packages, so no
+separate download step is needed; the first install fetches about 600 MB.
+
+macOS / Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Windows (PowerShell): `python -m venv .venv`, `.venv\Scripts\activate`, then the same `pip` lines and
+`copy .env.example .env`.
+
+Check it works:
+
+```bash
+python -m pytest call_analytics/tests -q
+```
+
+After that, run every command below with the environment active (`source .venv/bin/activate`).
+`run_ui.command` uses the same `.venv`.
+
 ## Quick start (no GPU needed – uses the mock backend)
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-
 # Terminal 1 – mock model (pretends to be vLLM)
 python gateway/mock_backend.py
 
@@ -89,6 +113,8 @@ Settings: `config/call_analytics.yaml`. Data goes to `data/` (git-ignored).
 python -m call_analytics ingest --source ./data/incoming   # register recordings (safe to rerun)
 python -m call_analytics status                            # how many at each stage
 python -m call_analytics ingest --from-fixtures            # 12 synthetic calls, no audio or GPU needed
+python -m call_analytics redact                            # remove personal details (Presidio)
+python -m call_analytics redaction-report                  # recall on the planted fixture details
 python3 -m pytest call_analytics/tests
 ```
 

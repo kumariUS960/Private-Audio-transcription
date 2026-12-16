@@ -12,3 +12,11 @@ prisma>=0.15            # LiteLLM virtual keys (Postgres); run `prisma generate`
 # Call analytics (call_analytics/, run with python -m call_analytics)
 PyYAML>=6.0
 pytest>=8.0             # tests for call_analytics/: python3 -m pytest call_analytics/tests
+jsonschema>=4.0
+presidio-analyzer>=2.2      # redaction (M3)
+presidio-anonymizer>=2.2
+spacy>=3.8,<3.9
+# spaCy English models (installed as packages, no separate download step):
+# en_core_web_lg is the default for redaction (redaction.nlp_model); _sm keeps the tests fast.
+en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
