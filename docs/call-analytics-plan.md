@@ -2,6 +2,7 @@
 
 Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done (2026-12-16), waiting for review.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
+Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
 ## 0. Review decisions (2026-12-16)
 
