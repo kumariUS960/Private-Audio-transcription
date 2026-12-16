@@ -2,8 +2,9 @@
 
 Reads ONLY redacted transcripts (paths.transcripts), never the restricted raw folder. For each
 call: build the prompt (severity rubric included), ask the model through the gateway for JSON
-matching analysis.schema.json, retry bad answers (llm.py), then check every evidence quote
-against the redacted transcript text and store the result as paths.analysis/<call_id>.json.
+matching analysis.schema.json, retry bad answers (llm.py), check every evidence quote against
+the redacted transcript text, then ask a second time for the scenario (classify.py, M5), and
+store the result as paths.analysis/<call_id>.json.
 The analysis file is separate from the transcript, so calls can be re-analysed without
 transcribing or redacting again:
 
@@ -24,9 +25,10 @@ from pathlib import Path
 import yaml
 
 from .config import Config
-from .llm import LLMClient
+from .llm import LLMClient, LLMError
 from .manifest import Manifest
-from .prompts import PROMPT_VERSION, build_messages
+from .classify import ScenarioList, classify_call, load_scenarios, set_scenario
+from .prompts import CLASSIFY_PROMPT_VERSION, PROMPT_VERSION, build_messages
 from .schemas import load_schema
 
 log = logging.getLogger("call_analytics")
@@ -126,17 +128,20 @@ def flags_for(result: dict, checks: list[dict]) -> list[str]:
 
 
 # ---- one call -----------------------------------------------------------------------
-def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, tolerance_s: float = 2.0) -> dict:
+def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, tolerance_s: float = 2.0,
+                 scenarios: ScenarioList | None = None) -> dict:
+    """Two LLM calls: extraction (fields of analysis.schema.json), then the scenario (M5)."""
     messages = build_messages(doc, rubric)
     res = llm.complete_json(messages, schema, name="call_analysis")
     checks = check_evidence(res.data, doc, tolerance_s)
-    return {
+    result = {
         "call_id": doc["call_id"],
         **res.data,
         "meta": {
             "synthetic": doc["synthetic"],
             "model": llm.model,
             "prompt_version": PROMPT_VERSION,
+            "classify_prompt_version": CLASSIFY_PROMPT_VERSION,
             "severity_rubric_version": rubric.get("version"),
             "transcript_redaction": doc["processing"].get("redaction"),
             "attempts": res.attempts,
@@ -149,6 +154,16 @@ def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, toleranc
             "flags": flags_for(res.data, checks),
         },
     }
+    if scenarios is not None:
+        try:
+            scenario, meta = classify_call(doc, llm, scenarios)
+        except LLMError as e:
+            # keep the extraction; mark the scenario so it is counted apart from Other and retried
+            # by `classify`
+            log.warning("Scenario failed for %s, stored as %s: %s", doc["call_id"], scenarios.unclassified, e)
+            scenario, meta = scenarios.unclassified, {"list_version": scenarios.version, "error": str(e)}
+        result = set_scenario(result, scenario, meta)
+    return result
 
 
 # ---- batch stage --------------------------------------------------------------------
@@ -157,9 +172,14 @@ class AnalyseSummary:
     done: int = 0
     failed: int = 0
     flagged: int = 0
+    in_other: int = 0
+    other: str = "Other"
+    unclassified: int = 0
 
     def line(self) -> str:
-        return f"analysed {self.done} ({self.flagged} with flags), failed {self.failed}"
+        share = f"; {self.in_other} of {self.done} in {self.other} ({self.in_other / self.done:.0%})" if self.done else ""
+        uncl = f"; {self.unclassified} Unclassified (scenario call failed; rerun classify)" if self.unclassified else ""
+        return f"analysed {self.done} ({self.flagged} with flags), failed {self.failed}{share}{uncl}"
 
 
 def run_analysis(cfg: Config, manifest: Manifest, limit: int | None = None, llm: LLMClient | None = None,
@@ -173,31 +193,35 @@ def run_analysis(cfg: Config, manifest: Manifest, limit: int | None = None, llm:
         return s
     rubric = load_rubric(cfg)
     schema = analysis_schema(rubric)
+    scenarios = load_scenarios(cfg)
+    s.other = scenarios.other
     llm = llm or LLMClient(cfg)
     in_dir, out_dir = cfg.path("transcripts"), cfg.path("analysis")
     out_dir.mkdir(parents=True, exist_ok=True)
     tolerance = float(cfg.get("analysis.quote_start_tolerance_s", 2.0))
 
-    def one(row) -> tuple[str, bool, int]:
+    def one(row) -> tuple[str, bool, int, str | None]:
         fid = row["file_id"]
         try:
             doc = json.loads((in_dir / f"{fid}.json").read_text(encoding="utf-8"))
             if not doc["processing"].get("redaction"):
                 raise ValueError("transcript is not redacted; refusing to analyse it")
-            result = analyse_call(doc, llm, rubric, schema, tolerance)
+            result = analyse_call(doc, llm, rubric, schema, tolerance, scenarios)
             _write(out_dir / f"{fid}.json", result)
             manifest.mark_done(fid, "analyse")
-            return fid, True, len(result["meta"]["flags"])
+            return fid, True, len(result["meta"]["flags"]), result["scenario"]
         except Exception as e:  # one bad call must not stop the batch
             manifest.mark_failed(fid, "analyse", f"{type(e).__name__}: {e}")
             log.error("Analysis failed for %s: %s", fid, e)
-            return fid, False, 0
+            return fid, False, 0, None
 
     with ThreadPoolExecutor(max_workers=workers or int(cfg.get("llm.workers", 2))) as pool:
-        for fid, ok, n_flags in pool.map(one, rows):
+        for fid, ok, n_flags, scenario in pool.map(one, rows):
             if ok:
                 s.done += 1
                 s.flagged += bool(n_flags)
+                s.in_other += scenario == scenarios.other
+                s.unclassified += scenario == scenarios.unclassified
             else:
                 s.failed += 1
     return s

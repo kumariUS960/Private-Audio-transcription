@@ -7,6 +7,7 @@ from jsonschema import Draft202012Validator
 from call_analytics.analyse import (analysis_schema, check_evidence, find_quote, flags_for, load_rubric,
                                     run_analysis)
 from call_analytics.analysis_eval import evaluate_analysis
+from call_analytics.classify import load_scenarios
 from call_analytics.config import REPO_ROOT, load_config
 from call_analytics.llm import LLMClient
 from call_analytics.prompts import build_messages
@@ -15,6 +16,7 @@ from .conftest import FakeClient
 
 CFG = load_config()
 RUBRIC = load_rubric(CFG)
+SCENARIOS = load_scenarios(CFG)
 DOC = json.loads((REPO_ROOT / "fixtures" / "transcripts" / "syn_001.json").read_text())
 
 
@@ -106,16 +108,21 @@ def test_stage_analyses_all_redacted_calls(redacted_fixtures, tmp_path):
     schema = analysis_schema(RUBRIC)
     for path in sorted(cfg.path("analysis").glob("*.json")):
         a = json.loads(path.read_text())
-        llm_part = {k: v for k, v in a.items() if k not in ("call_id", "meta")}
+        llm_part = {k: v for k, v in a.items() if k not in ("call_id", "meta", "scenario")}
         assert list(Draft202012Validator(schema).iter_errors(llm_part)) == []
         meta = a["meta"]
         assert a["call_id"] == path.stem and meta["synthetic"] is True
         assert meta["quotes_found"] == meta["quotes_total"] > 0
         assert meta["severity_rubric_version"] == RUBRIC["version"] and meta["attempts"] == 1
+        assert a["scenario"] in SCENARIOS.names and list(a)[:3] == ["call_id", "call_reason", "scenario"]
+        assert meta["scenario"]["list_version"] == SCENARIOS.version and meta["scenario"]["attempts"] == 1
     assert run_analysis(cfg, m, llm=LLMClient(cfg, client=fake)).done == 0          # nothing left
 
-    report = evaluate_analysis(cfg.path("analysis"), [l["name"] for l in RUBRIC["levels"]])
-    assert len(report.rows) == 12 and report.missing == []
+    report = evaluate_analysis(cfg.path("analysis"), [l["name"] for l in RUBRIC["levels"]], SCENARIOS)
+    assert len(report.rows) == 12 and report.missing == [] and report.not_in_list == []
+    assert len(report.scenarios_seen) == 12 and 0 <= report.other_share <= 1
+    assert f"Calls in Other: " in report.markdown()
+    assert "in Other" in s.line()
     assert report.quotes_found == report.quotes_total
 
 
@@ -155,5 +162,5 @@ def test_reanalyse(redacted_fixtures):
     run_analysis(cfg, m, llm=LLMClient(cfg, client=FakeClient()))
     fake = FakeClient()
     s = run_analysis(cfg, m, llm=LLMClient(cfg, client=fake), reanalyse=True)
-    assert s.done == 12 and len(fake.requests) == 12
+    assert s.done == 12 and len(fake.requests) == 24              # extraction + scenario per call
     assert m.counts()["analysed"] == 12

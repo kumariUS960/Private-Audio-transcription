@@ -1,0 +1,35 @@
+# Customer scenarios a call can be classified into: one per call, picked by the LLM from this list.
+# PLACEHOLDER from the brief (section 7): the business edits this file. The real list is meant to come
+# from `discover-scenarios` once 200+ real calls exist (about 10 labels).
+# - The descriptions go into the classification prompt; keep them to one line.
+# - `Other` must stay, and stay last: it is the fallback when nothing fits.
+# - Change `version` whenever you edit the list, then run `python -m call_analytics classify`
+#   to reclassify analysed calls without re-running the rest of the analysis.
+version: v1-placeholder
+other: Other
+# Stored when the scenario call fails on a call's first run (extraction is kept). Not a scenario the
+# model can pick, and counted apart from Other. `classify` retries these calls.
+unclassified: Unclassified
+scenarios:
+  - name: Billing dispute
+    description: The customer disagrees with an amount or item on a bill or invoice.
+  - name: Payment or double charge
+    description: A payment failed, was taken twice, or was taken when it should not have been.
+  - name: Delivery or order delay
+    description: An order, parcel, device or installation is late, missing or stuck.
+  - name: Refund status
+    description: The customer asks where a refund is or when it will arrive.
+  - name: Account access or login
+    description: The customer cannot log in, is locked out, or needs a password or security reset.
+  - name: Plan or product change
+    description: The customer wants to upgrade, downgrade, add or switch a plan, product or add-on.
+  - name: Cancellation request
+    description: The customer wants to cancel or leave, or asks how to.
+  - name: Technical fault
+    description: A service or device is not working properly (no connection, dropping, errors).
+  - name: Information request
+    description: The customer asks a question and reports no fault.
+  - name: Complaint about previous service
+    description: The customer complains about how an earlier contact or promise was handled.
+  - name: Other
+    description: None of the above fits.

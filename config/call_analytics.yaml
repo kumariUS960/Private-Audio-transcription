@@ -53,6 +53,7 @@ llm:
 # Per-call analysis (M4)
 analysis:
   severity_file: config/severity.yaml   # rubric put into the prompt word for word
+  scenarios_file: config/scenarios.yaml # scenario list for the classification call (M5)
   quote_start_tolerance_s: 2.0          # evidence start time may be this far off the line's start
 
 # Redaction (M3): Microsoft Presidio plus our own recognisers. Found details are replaced by

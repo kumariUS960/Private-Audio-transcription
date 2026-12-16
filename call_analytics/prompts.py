@@ -8,6 +8,7 @@ so a mock model can find it the same way a real one reads it.
 from __future__ import annotations
 
 PROMPT_VERSION = "analysis-v1"
+CLASSIFY_PROMPT_VERSION = "scenario-v1"
 TRANSCRIPT_START = "=== TRANSCRIPT START ==="
 TRANSCRIPT_END = "=== TRANSCRIPT END ==="
 
@@ -73,6 +74,27 @@ Evidence rules:
 
 Severity rubric (version {rubric.get('version', 'unversioned')}):
 {levels}
+
+Transcript, one line per turn: [start time in seconds] ROLE: words.
+{TRANSCRIPT_START}
+{chr(10).join(transcript_lines(doc))}
+{TRANSCRIPT_END}"""
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+
+
+def build_classify_messages(doc: dict, options: list[dict]) -> list[dict]:
+    """Pick one scenario. `options` are already in this call's order (classify.option_order)."""
+    listed = "\n".join(f"- {o['name']}: {o['description']}" for o in options)
+    other = options[-1]["name"]
+    user = f"""Which ONE scenario best describes the main reason the customer called?
+
+Scenarios:
+{listed}
+
+Rules:
+- Choose by the customer's main reason for calling, not by side topics or how the call ended.
+- Answer with the scenario name exactly as written above.
+- Choose {other} only if no other scenario fits.
 
 Transcript, one line per turn: [start time in seconds] ROLE: words.
 {TRANSCRIPT_START}

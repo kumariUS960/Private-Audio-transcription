@@ -1,6 +1,6 @@
 # Call Analytics Extension: Plan
 
-Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3 done and committed. M4 done (2026-12-16), waiting for review.
+Status: approved 2026-12-16 with the changes in section 0. M1 done and committed. M2a done and committed. M3, M4 and M5 done and committed. M2b in progress.
 Branch: `feat/call-analytics` (from `origin/main` at `6825361`).
 Brief: [call-analytics-brief.md](call-analytics-brief.md).
 
@@ -214,6 +214,18 @@ Add:
 - `call_analytics/discover.py`: `discover_scenarios` stub with the TnT-LLM docstring (20-word summaries, taxonomy
   built and revised over batches of 200, review pass, about 10 labels); exits with "needs 200+ real calls"
 - Tests: `test_classify.py` (only allowed labels, shuffle is per call and repeatable, Other share)
+- Built: the scenario call runs inside `analyse`, right after extraction, on the same redacted transcript. The
+  named options are shuffled per call (seed from the call id) and `Other` stays last as the fallback; the answer is
+  an `enum` in the JSON schema, validated and retried like extraction. `scenario` is stored after `call_reason`,
+  with the list version, option order and attempts in `meta.scenario`. `classify` reclassifies analysed calls
+  without re-extracting (after a list change); a failed reclassification keeps the old scenario. If the scenario
+  call fails on a call's first run, the extraction is kept and the scenario is stored as `Unclassified` (set in
+  `config/scenarios.yaml`, never offered to the model), counted apart from `Other`; `classify` retries it.
+  `analysis-report` adds scenario accuracy, the share of calls in `Other` (over all analysis files), and a check
+  that the list covers every expected scenario in `fixtures/dialogues.yaml` (it does: 10 used of 11 names). The
+  severity rubric was already wired in M4. `discover-scenarios` prints that it needs 200+ real calls.
+  Note: run with the batch key. With the master key the two prompts per call go over the default 30k tokens
+  per minute and the client waits on 429s (seen on the 12 fixtures: 61 s instead of under 1 s).
 
 ### M6: Database and aggregates
 Add:

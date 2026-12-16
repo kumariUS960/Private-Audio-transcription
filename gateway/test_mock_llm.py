@@ -29,3 +29,12 @@ body = {"messages": [{"role": "user", "content": PROMPT}],
         "response_format": {"type": "json_schema", "json_schema": {"name": "a", "schema": SCHEMA}}}
 assert json.loads(respond(body)) == out
 print("mock llm OK")
+
+# scenario choice: only names offered in the enum, keyword match on customer lines, else the last (Other)
+pick = {"type": "object", "properties": {"scenario": {"enum": ["Refund status", "Payment or double charge", "Other"]}}}
+body = {"messages": [{"role": "user", "content": PROMPT}],
+        "response_format": {"type": "json_schema", "json_schema": {"name": "s", "schema": pick}}}
+assert json.loads(respond(body)) == {"scenario": "Payment or double charge"}
+pick["properties"]["scenario"]["enum"] = ["Account access or login", "Other"]
+assert json.loads(respond(body)) == {"scenario": "Other"}
+print("mock llm scenarios OK")

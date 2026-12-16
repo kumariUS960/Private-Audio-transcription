@@ -117,7 +117,9 @@ python -m call_analytics redact                            # remove personal det
 python -m call_analytics redaction-report                  # recall on planted details, and what must be kept
 python -m call_analytics analyse                           # per-call LLM analysis through the gateway
 python -m call_analytics analyse --reanalyse               # again, e.g. after a prompt or rubric change
-python -m call_analytics analysis-report                   # compare with the fixtures' expected labels
+python -m call_analytics classify                          # reclassify scenarios after editing config/scenarios.yaml
+python -m call_analytics analysis-report                   # compare with the fixtures' expected labels, Other share
+python -m call_analytics discover-scenarios                # not built yet: needs 200+ real calls
 python -m pytest call_analytics/tests
 ```
 
@@ -133,7 +135,8 @@ and put the printed `sk-...` in `.env` as `CALL_ANALYTICS_API_KEY`. For a quick 
 you may set it to the master key; call_analytics then warns that it shares the default limits.
 Without a GPU, run the mock text model
 (`python gateway/mock_llm.py`, port 8002) and the gateway; the mock's answers are valid but not accurate,
-so `analysis-report` scores against it mean nothing. Severity levels: `config/severity.yaml`.
+so `analysis-report` scores against it mean nothing. Severity levels: `config/severity.yaml`. Scenarios:
+`config/scenarios.yaml` (one per call, picked by a second LLM call; `Other` is the fallback).
 
 ## Real model (GPU machine)
 

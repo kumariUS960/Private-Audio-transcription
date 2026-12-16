@@ -3,6 +3,7 @@
     python -m call_analytics ingest --source ./data/incoming
     python -m call_analytics redact
     python -m call_analytics analyse [--reanalyse]
+    python -m call_analytics classify
     python -m call_analytics analysis-report
     python -m call_analytics status
 
@@ -70,12 +71,39 @@ def cmd_analyse(args, cfg) -> int:
     return 1 if summary.failed else 0
 
 
+def cmd_classify(args, cfg) -> int:
+    from .classify import run_classify
+    from .llm import LLMError
+    try:
+        summary = run_classify(cfg, limit=args.limit)
+    except LLMError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 2
+    print(f"Classify: {summary.line()}")
+    return 1 if summary.failed else 0
+
+
+def cmd_discover(args, cfg) -> int:
+    from .discover import NotReady, discover_scenarios
+    real = 0
+    if cfg.path("manifest_db").exists():
+        with Manifest(cfg.path("manifest_db")) as m:
+            real = sum(1 for r in m.rows() if not r["synthetic"] and r["status"] == "analysed")
+    try:
+        discover_scenarios(real)
+    except NotReady as e:
+        print(str(e))
+        return 0
+    return 0
+
+
 def cmd_analysis_report(args, cfg) -> int:
     from .analyse import load_rubric
     from .analysis_eval import evaluate_analysis
     folder = args.analysis_dir or cfg.path("analysis")
+    from .classify import load_scenarios
     levels = [lvl["name"] for lvl in load_rubric(cfg)["levels"]]
-    report = evaluate_analysis(folder, levels)
+    report = evaluate_analysis(folder, levels, load_scenarios(cfg))
     print(f"Analysis compared with the expected labels of the synthetic calls ({folder})\n")
     print(report.markdown())
     if not report.rows:
@@ -147,6 +175,15 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--reanalyse", action="store_true",
                     help="Analyse already analysed calls again (for example after a prompt change)")
     pa.set_defaults(func=cmd_analyse)
+
+    pc = sub.add_parser("classify", parents=[common],
+                        help="Reclassify analysed calls into scenarios (after editing config/scenarios.yaml)")
+    pc.add_argument("--limit", type=int, default=None, help="Classify at most N calls")
+    pc.set_defaults(func=cmd_classify)
+
+    pd = sub.add_parser("discover-scenarios", parents=[common],
+                        help="Propose a scenario list from real calls (not built yet; needs 200+ calls)")
+    pd.set_defaults(func=cmd_discover, quiet_channels=True)
 
     pv = sub.add_parser("analysis-report", parents=[common],
                         help="Compare analyses with the expected labels of the synthetic calls")

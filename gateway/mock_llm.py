@@ -146,6 +146,31 @@ def analyse(prompt: str, schema: dict) -> dict:
     }
 
 
+# Scenario keywords: generic phrases for the placeholder names. Only names present in the request's
+# enum can be chosen; anything else falls back to the last option (Other).
+SCENARIO_WORDS = {
+    "Payment or double charge": ["charged twice", "twice", "double", "payment failed", "taken my money"],
+    "Billing dispute": ["bill", "invoice", "overcharged", "charge on"],
+    "Delivery or order delay": ["delivery", "parcel", "arrived", "courier", "order", "dispatch"],
+    "Refund status": ["refund"],
+    "Account access or login": ["log in", "login", "locked out", "password", "sign in"],
+    "Plan or product change": ["upgrade", "downgrade", "change my plan", "switch", "add-on"],
+    "Cancellation request": ["cancel", "leave", "end my contract"],
+    "Technical fault": ["not working", "dropping", "drops", "router", "signal", "no internet", "broadband"],
+    "Information request": ["wondering", "quick question", "just calling to check"],
+    "Complaint about previous service": ["complaint", "last time", "nobody ever called", "promised"],
+}
+
+
+def classify(prompt: str, options: list[str]) -> dict:
+    """Score each allowed scenario by keyword hits in the customer's first lines."""
+    lines = [l for l in parse_transcript(prompt) if l["role"] == "CUSTOMER"][:6]
+    text = " ".join(l["text"] for l in lines).lower()
+    scores = {name: sum(text.count(w) for w in SCENARIO_WORDS.get(name, [])) for name in options}
+    best = max(options, key=lambda n: (scores[n], -options.index(n)))
+    return {"scenario": best if scores[best] > 0 else options[-1]}
+
+
 def respond(body: dict) -> str:
     """The text the model sends back for one chat request."""
     messages = body.get("messages", [])
@@ -156,6 +181,9 @@ def respond(body: dict) -> str:
         return '{"call_reason": "broken'                 # cut off, like a model that ran out
     if not schema:
         return "I can only answer with a JSON schema in response_format."
+    options = schema.get("properties", {}).get("scenario", {}).get("enum")
+    if options and "problems" not in schema.get("properties", {}):
+        return json.dumps(classify(prompt, options), ensure_ascii=False)
     return json.dumps(analyse(prompt, schema), ensure_ascii=False)
 
 
