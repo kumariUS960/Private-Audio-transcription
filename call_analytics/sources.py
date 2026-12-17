@@ -63,7 +63,7 @@ class LocalFolderSource(RecordingSource):
 
     def list_items(self) -> Iterator[RecordingItem]:
         pattern = "**/*" if self.recursive else "*"
-        for p in sorted(self.folder.glob(pattern)):
+        for p in sorted(self.folder.glob(pattern), key=lambda f: f.relative_to(self.folder).as_posix()):
             if not p.is_file() or p.suffix.lower() not in self.extensions or p.name.startswith("."):
                 continue
             st = p.stat()

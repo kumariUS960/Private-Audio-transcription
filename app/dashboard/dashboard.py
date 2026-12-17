@@ -37,7 +37,7 @@ ALL = "All"
 
 st.set_page_config(page_title="Call Analytics | GenAI Protos", page_icon=str(ASSETS / "favicon.png"),
                    layout="wide", initial_sidebar_state="expanded")
-st.markdown(f"<style>{dd.local_css((APP_DIR / 'brand.css').read_text())}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>{dd.local_css((APP_DIR / 'brand.css').read_text(encoding='utf-8'))}</style>", unsafe_allow_html=True)
 # The demo page has no sidebar; make room for it under the fixed top bar.
 st.markdown("""<style>
 :root { --gp-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }

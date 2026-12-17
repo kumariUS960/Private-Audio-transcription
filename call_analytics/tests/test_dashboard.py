@@ -223,7 +223,7 @@ def imported_files(path):
         if f in seen:
             continue
         seen.add(f)
-        for node in ast.walk(ast.parse(f.read_text())):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             if not isinstance(node, ast.ImportFrom):
                 continue
             if node.level:                                   # from .x import y / from . import x
@@ -244,10 +244,10 @@ def test_dashboard_has_no_external_asset_urls():
     names = {f.name for f in files}
     assert {"dashboard.py", "dashboard_data.py", "aggregates.py", "db.py", "config.py"} <= names
     for f in files:
-        assert not ASSET_URL.search(f.read_text()), f"external URL in {f.name}"
-    css = dd.local_css((REPO_ROOT / "app" / "brand.css").read_text())
+        assert not ASSET_URL.search(f.read_text(encoding="utf-8")), f"external URL in {f.name}"
+    css = dd.local_css((REPO_ROOT / "app" / "brand.css").read_text(encoding="utf-8"))
     assert not re.search(r"https?://|@import", css) and ".gp-stats" in css
-    config = (REPO_ROOT / "app" / "dashboard" / ".streamlit" / "config.toml").read_text()
+    config = (REPO_ROOT / "app" / "dashboard" / ".streamlit" / "config.toml").read_text(encoding="utf-8")
     assert not re.search(r"https?://", config)
     assert 'font = "sans-serif"' in config and "gatherUsageStats = false" in config
     # the check itself catches what it is meant to catch
