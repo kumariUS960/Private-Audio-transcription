@@ -119,7 +119,8 @@ def test_stage_analyses_all_redacted_calls(redacted_fixtures, tmp_path):
     assert run_analysis(cfg, m, llm=LLMClient(cfg, client=fake)).done == 0          # nothing left
 
     report = evaluate_analysis(cfg.path("analysis"), [l["name"] for l in RUBRIC["levels"]], SCENARIOS)
-    assert len(report.rows) == 12 and report.missing == [] and report.not_in_list == []
+    assert len(report.rows) == 12 and report.not_in_list == []
+    assert len(report.missing) == 90 and min(report.missing) == "syn_013"      # generated calls, not loaded here
     assert len(report.scenarios_seen) == 12 and 0 <= report.other_share <= 1
     assert f"Calls in Other: " in report.markdown()
     assert "in Other" in s.line()

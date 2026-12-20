@@ -331,6 +331,15 @@ Open questions (need an answer from the business before real calls are processed
     real model's name, so `gateway/litellm_config.yaml` labels it (`model_info.backend: mock-vibevoice`);
     remove that label when pointing at the real vLLM. Hand-written fixtures are `fixture`.
   - `aggregates` prints a warning when origins are mixed and `--origin` was not given.
+  - Presentation mode (`dashboard.presentation_mode`, default true): no sidebar, banner or "Showing" line; one
+    origin, `dashboard.default_origin` (default synthetic_text); scenario dropdown beside the title; the data
+    details and the warning are in a closed "About this data" panel at the bottom; `dashboard.show_demo_tag`
+    (default false) adds a "Demo data" pill for synthetic data or a mock or unknown model. With
+    presentation_mode false the page is as described above.
+  - Dashboard volume: 90 generated calls (`build_fixtures.py --generate-bulk`, written into `dialogues.yaml`
+    with `bulk: true`, transcripts in `fixtures/transcripts/bulk/`), loaded by `ingest --from-fixtures` with the
+    12 hand-written ones. They are templated, so they are for filling the dashboard, not for judging accuracy;
+    the mock LLM never reads them or their labels.
   - Loads nothing from the internet: system fonts, local images, and `app/dashboard/.streamlit/config.toml`
     (bundled theme font, 127.0.0.1 only, no usage statistics), which applies to the dashboard alone.
   - Five cards; calls, severity mix, resolution rate, sentiment change and hold time per scenario; `n` on every

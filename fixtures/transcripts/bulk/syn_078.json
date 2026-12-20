@@ -1,0 +1,206 @@
+{
+  "call_id": "syn_078",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_078.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 186.23,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.09,
+      "end": 9.27,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
+    },
+    {
+      "start": 9.8,
+      "end": 11.19,
+      "speaker": 1,
+      "text": "It's William Foster."
+    },
+    {
+      "start": 11.86,
+      "end": 15.39,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 15.86,
+      "end": 16.86,
+      "speaker": 1,
+      "text": "It's 87753832."
+    },
+    {
+      "start": 17.28,
+      "end": 22.54,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 23.65,
+      "end": 24.65,
+      "speaker": 1,
+      "text": "May."
+    },
+    {
+      "start": 25.92,
+      "end": 30.11,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.14,
+      "end": 41.03,
+      "speaker": 1,
+      "text": "I want to make a complaint about how my last call was handled. I'm really not happy, to be honest."
+    },
+    {
+      "start": 41.56,
+      "end": 45.96,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 47.1,
+      "end": 51.88,
+      "speaker": 1,
+      "text": "That money matters to me, I have rent to cover."
+    },
+    {
+      "start": 52.77,
+      "end": 55.44,
+      "speaker": 0,
+      "text": "What were you told would happen?"
+    },
+    {
+      "start": 56.06,
+      "end": 60.25,
+      "speaker": 1,
+      "text": "That someone would write to me within five days."
+    },
+    {
+      "start": 61.64,
+      "end": 64.19,
+      "speaker": 0,
+      "text": "Do you remember when you called?"
+    },
+    {
+      "start": 65.55,
+      "end": 70.0,
+      "speaker": 1,
+      "text": "It was about two weeks ago, in the afternoon."
+    },
+    {
+      "start": 70.48,
+      "end": 74.16,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 75.45,
+      "end": 76.45,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 82.92,
+      "end": 89.57,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 90.17,
+      "end": 141.17,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 142.16,
+      "end": 143.94,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 145.18,
+      "end": 150.42,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 151.11,
+      "end": 154.33,
+      "speaker": 1,
+      "text": "That's not really good enough, is it."
+    },
+    {
+      "start": 154.89,
+      "end": 163.92,
+      "speaker": 0,
+      "text": "I've logged your feedback and sent the letter you were expecting. You should see that within a couple of days."
+    },
+    {
+      "start": 164.81,
+      "end": 167.14,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 167.8,
+      "end": 173.0,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 174.09,
+      "end": 177.77,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 178.5,
+      "end": 180.79,
+      "speaker": 1,
+      "text": "Fine. Thanks, I appreciate that."
+    },
+    {
+      "start": 181.92,
+      "end": 184.73,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 51.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 67.85,
+    "customer_talk_s": 35.54
+  },
+  "redactions": {}
+}

@@ -1,0 +1,206 @@
+{
+  "call_id": "syn_086",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_086.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 356.48,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.68,
+      "end": 8.62,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 9.4,
+      "end": 10.93,
+      "speaker": 1,
+      "text": "It's David Mitchell."
+    },
+    {
+      "start": 11.76,
+      "end": 15.22,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.2,
+      "end": 17.2,
+      "speaker": 1,
+      "text": "It's 74274443."
+    },
+    {
+      "start": 18.58,
+      "end": 23.45,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.37,
+      "end": 25.37,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 25.85,
+      "end": 29.68,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 30.12,
+      "end": 39.18,
+      "speaker": 1,
+      "text": "There's an item on this month's invoice that I never asked for. I'm honestly fed up with this."
+    },
+    {
+      "start": 40.44,
+      "end": 44.56,
+      "speaker": 0,
+      "text": "Do you have the bill in front of you?"
+    },
+    {
+      "start": 45.41,
+      "end": 49.46,
+      "speaker": 1,
+      "text": "Yes, I've got it open on my laptop now."
+    },
+    {
+      "start": 50.32,
+      "end": 53.06,
+      "speaker": 0,
+      "text": "Has anything changed at home recently?"
+    },
+    {
+      "start": 53.81,
+      "end": 59.06,
+      "speaker": 1,
+      "text": "Not that I know of, it's the same as every month."
+    },
+    {
+      "start": 59.58,
+      "end": 62.6,
+      "speaker": 0,
+      "text": "Which line on the bill is it?"
+    },
+    {
+      "start": 63.02,
+      "end": 69.44,
+      "speaker": 1,
+      "text": "It's the one near the bottom marked as a one off service fee."
+    },
+    {
+      "start": 70.02,
+      "end": 74.03,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 74.91,
+      "end": 78.13,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 84.75,
+      "end": 91.11,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 91.71,
+      "end": 309.71,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 310.78,
+      "end": 312.65,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 313.36,
+      "end": 318.78,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 319.6,
+      "end": 322.42,
+      "speaker": 1,
+      "text": "Right. I've been through hoops already."
+    },
+    {
+      "start": 322.92,
+      "end": 333.15,
+      "speaker": 0,
+      "text": "I can see the fee was added by mistake, so I've adjusted the bill. You should see that within a couple of days."
+    },
+    {
+      "start": 334.0,
+      "end": 336.48,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 337.29,
+      "end": 342.88,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 343.84,
+      "end": 347.94,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 348.53,
+      "end": 351.25,
+      "speaker": 1,
+      "text": "Great, thank you, that's a relief."
+    },
+    {
+      "start": 352.19,
+      "end": 354.98,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 218.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 69.35,
+    "customer_talk_s": 39.55
+  },
+  "redactions": {}
+}

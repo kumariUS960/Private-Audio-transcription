@@ -30,8 +30,14 @@ def cmd_ingest(args, cfg) -> int:
     if args.from_fixtures:
         with Manifest(cfg.path("manifest_db")) as m:
             summary = ingest_fixtures(cfg, m, args.source)
-        print(f"Ingest fixtures (synthetic): {summary.line()}")
-        return 1 if summary.failed else 0
+            failed = summary.failed
+            print(f"Ingest fixtures (synthetic): {summary.line()}")
+            bulk = cfg.path("fixtures") / "bulk"
+            if args.source is None and bulk.is_dir():        # the generated calls
+                more = ingest_fixtures(cfg, m, bulk)
+                failed += more.failed
+                print(f"Ingest generated fixtures (synthetic): {more.line()}")
+        return 1 if failed else 0
     source = make_source(cfg, args.source)
     with Manifest(cfg.path("manifest_db")) as m:
         summary = ingest(source, m, cfg.path("data_dir") / "downloads", limit=args.limit)
@@ -280,7 +286,7 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--source", type=Path, default=None,
                     help="Folder to read (default paths.incoming, or paths.fixtures with --from-fixtures)")
     pi.add_argument("--from-fixtures", action="store_true",
-                    help="Load the synthetic transcripts in fixtures/transcripts/ as already transcribed, "
+                    help="Load the synthetic transcripts in fixtures/transcripts/ (and bulk/) as already transcribed, "
                          "so later stages can run without audio or a GPU")
     pi.add_argument("--limit", type=int, default=None, help="Add at most N new recordings")
     pi.set_defaults(func=cmd_ingest)

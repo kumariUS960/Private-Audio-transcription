@@ -1,0 +1,212 @@
+{
+  "call_id": "syn_070",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_070.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 133.88,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.65,
+      "end": 8.97,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
+    },
+    {
+      "start": 9.62,
+      "end": 11.0,
+      "speaker": 1,
+      "text": "It's Emma Clarke."
+    },
+    {
+      "start": 12.16,
+      "end": 15.45,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.49,
+      "end": 17.51,
+      "speaker": 1,
+      "text": "It's 51749862."
+    },
+    {
+      "start": 18.05,
+      "end": 23.37,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.24,
+      "end": 25.24,
+      "speaker": 1,
+      "text": "August."
+    },
+    {
+      "start": 26.34,
+      "end": 30.07,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.01,
+      "end": 39.63,
+      "speaker": 1,
+      "text": "I was wondering whether the service works if I travel abroad. I hope you can help me with it."
+    },
+    {
+      "start": 40.58,
+      "end": 42.74,
+      "speaker": 0,
+      "text": "Are you going away soon?"
+    },
+    {
+      "start": 43.98,
+      "end": 48.49,
+      "speaker": 1,
+      "text": "In a few weeks, so I wanted to know beforehand."
+    },
+    {
+      "start": 49.61,
+      "end": 51.65,
+      "speaker": 0,
+      "text": "Would an email summary help?"
+    },
+    {
+      "start": 52.06,
+      "end": 54.61,
+      "speaker": 1,
+      "text": "That would be handy, yes."
+    },
+    {
+      "start": 55.15,
+      "end": 57.63,
+      "speaker": 0,
+      "text": "Is this about a particular product?"
+    },
+    {
+      "start": 58.44,
+      "end": 62.07,
+      "speaker": 1,
+      "text": "Just the one I already have with you."
+    },
+    {
+      "start": 63.37,
+      "end": 67.86,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 68.54,
+      "end": 70.41,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 76.54,
+      "end": 81.02,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 81.58,
+      "end": 83.03,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 87.9,
+      "end": 93.42,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 93.92,
+      "end": 95.82,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 97.11,
+      "end": 104.84,
+      "speaker": 0,
+      "text": "I've sent the details over to you by email. You should see that within a couple of days."
+    },
+    {
+      "start": 105.52,
+      "end": 107.86,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 108.69,
+      "end": 113.98,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 114.65,
+      "end": 117.91,
+      "speaker": 0,
+      "text": "Which email should the summary go to?"
+    },
+    {
+      "start": 119.05,
+      "end": 120.56,
+      "speaker": 1,
+      "text": "emma.clarke@example.com is fine."
+    },
+    {
+      "start": 121.64,
+      "end": 125.86,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 126.79,
+      "end": 128.76,
+      "speaker": 1,
+      "text": "Lovely, thanks a lot."
+    },
+    {
+      "start": 129.64,
+      "end": 132.38,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 64.07,
+    "customer_talk_s": 33.75
+  },
+  "redactions": {}
+}

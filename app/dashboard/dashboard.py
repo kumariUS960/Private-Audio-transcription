@@ -6,6 +6,10 @@ so it matches `python -m call_analytics aggregates`. Separate from the demo app.
 Loads nothing from the internet: system fonts, local images, and its own Streamlit config in
 .streamlit/ next to this file (bundled theme font, localhost only, no usage statistics).
 
+config/call_analytics.yaml, `dashboard:`: presentation_mode (default) is a clean page with one pinned
+origin and the data details folded away at the bottom; false gives the working view with a sidebar,
+origin selector and warning banner.
+
 Run from the repo root (serves http://127.0.0.1:8502):
     .venv/bin/streamlit run app/dashboard/dashboard.py
 """
@@ -35,8 +39,10 @@ INK, MUTED, GRID = "#2B2828", "#605C5C", "#E2E8F0"
 PAGE_SIZE = 25
 ALL = "All"
 
+cfg = load_config(os.getenv("CALL_ANALYTICS_CONFIG") or None)     # default config/call_analytics.yaml
+UI = dd.settings(cfg)
 st.set_page_config(page_title="Call Analytics | GenAI Protos", page_icon=str(ASSETS / "favicon.png"),
-                   layout="wide", initial_sidebar_state="expanded")
+                   layout="wide", initial_sidebar_state="collapsed" if UI.presentation_mode else "expanded")
 st.markdown(f"<style>{dd.local_css((APP_DIR / 'brand.css').read_text(encoding='utf-8'))}</style>", unsafe_allow_html=True)
 # The demo page has no sidebar; make room for it under the fixed top bar.
 st.markdown("""<style>
@@ -50,60 +56,102 @@ header[data-testid="stHeader"] { height: auto; top: var(--gp-nav-h); }
 .gp-stat .s { color: var(--gp-muted-text); font: 400 13px var(--gp-font); margin-top: 2px; }
 </style>""", unsafe_allow_html=True)
 
-logo = base64.b64encode((ASSETS / "genai_protos_logo.png").read_bytes()).decode()
-st.markdown(f"""<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">
-<span class="gp-pill"><span class="dot"></span>Private by design</span></div>
-<h1 class="gp-eyebrow">Call analytics</h1>
-<p class="gp-lead">What customers call about, how severe it is and whether it gets resolved. Insights across
-calls only: no agent is named or ranked.</p>""", unsafe_allow_html=True)
+if UI.presentation_mode:
+    st.markdown("""<style>
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"]
+  { display: none; }
+.gp-pills { display: flex; gap: 8px; }
+/* style blocks and the fixed top bar take no room, so the title sits where the demo's does */
+[data-testid="stElementContainer"]:has(style) { display: none; }
+[data-testid="stElementContainer"]:has(.gp-nav) { position: absolute; }
+</style>""", unsafe_allow_html=True)
 
-cfg = load_config(os.getenv("CALL_ANALYTICS_CONFIG") or None)     # default config/call_analytics.yaml
+logo = base64.b64encode((ASSETS / "genai_protos_logo.png").read_bytes()).decode()
+INTRO = ("""<h1 class="gp-eyebrow">Call analytics</h1>
+<p class="gp-lead">What customers call about, how severe it is and whether it gets resolved. Insights across
+calls only: no agent is named or ranked.</p>""")
+
+
+def nav(demo_tag: bool = False) -> None:
+    demo = '<span class="gp-pill">Demo data</span>' if demo_tag else ""
+    st.markdown(f'<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">'
+                f'<span class="gp-pills">{demo}<span class="gp-pill"><span class="dot"></span>Private by design'
+                '</span></span></div>', unsafe_allow_html=True)
+
+
 DB = cfg.path("analytics_db")
 MIN_GROUP = int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE))
 
 
-def empty(message: str) -> None:
-    st.markdown(f"<div class='gp-empty'>{html.escape(message)}<br>Build the database with: "
-                "<b>python -m call_analytics load-db</b></div>", unsafe_allow_html=True)
+def empty(message: str, hint: str = "Build the database with: <b>python -m call_analytics load-db</b>") -> None:
+    st.markdown(f"<div class='gp-empty'>{html.escape(message)}<br>{hint}</div>", unsafe_allow_html=True)
     st.stop()
+
+
+def start_empty(message: str, *args) -> None:
+    nav()
+    st.markdown(INTRO, unsafe_allow_html=True)
+    empty(message, *args)
 
 
 try:
     origins, default_origin = dd.origin_options(DB)
 except NoDatabase:
-    empty("No analytics database yet.")
+    start_empty("No analytics database yet.")
 if not origins:
-    empty("The analytics database has no calls yet.")
+    start_empty("The analytics database has no calls yet.")
 
-# ---- sidebar ----------------------------------------------------------------
-with st.sidebar:
-    origin = st.radio("Origin", origins, index=origins.index(default_origin),
-                      format_func=dd.ORIGIN_LABELS.get, key="origin",
-                      help="One origin at a time; real and synthetic calls are never mixed.")
+if UI.presentation_mode:
+    # ---- pinned origin, scenario filter beside the title --------------------
+    origin = UI.default_origin
+    if origin not in origins:
+        start_empty(f"There are no calls of the origin this dashboard shows ({dd.ORIGIN_LABELS[origin]}).",
+                    "Change <b>dashboard.default_origin</b> in config/call_analytics.yaml.")
     base = dd.load_view(DB, origin, None, MIN_GROUP)
-    scenario = st.selectbox("Scenario", [ALL] + base.scenarios, key=f"scenario_{origin}")
-    st.caption(f"Percentages and averages need at least {MIN_GROUP} calls. Smaller groups show counts.")
+    nav(UI.show_demo_tag and bool(dd.warning_reasons(base)))
+    title, pick = st.columns([4, 1], vertical_alignment="bottom")
+    title.markdown(INTRO, unsafe_allow_html=True)
+    scenario = pick.selectbox("Scenario", [ALL] + base.scenarios, key=f"scenario_{origin}")
+    view = base if scenario == ALL else dd.load_view(DB, origin, scenario, MIN_GROUP)
+else:
+    nav()
+    st.markdown(INTRO, unsafe_allow_html=True)
+    # ---- sidebar ------------------------------------------------------------
+    with st.sidebar:
+        origin = st.radio("Origin", origins, index=origins.index(default_origin),
+                          format_func=dd.ORIGIN_LABELS.get, key="origin",
+                          help="One origin at a time; real and synthetic calls are never mixed.")
+        base = dd.load_view(DB, origin, None, MIN_GROUP)
+        scenario = st.selectbox("Scenario", [ALL] + base.scenarios, key=f"scenario_{origin}")
+        st.caption(f"Percentages and averages need at least {MIN_GROUP} calls. Smaller groups show counts.")
 
-view = base if scenario == ALL else dd.load_view(DB, origin, scenario, MIN_GROUP)
+    view = base if scenario == ALL else dd.load_view(DB, origin, scenario, MIN_GROUP)
 
-# ---- banner -----------------------------------------------------------------
-reasons = dd.warning_reasons(view)
-if reasons:
-    st.markdown(f"<div class='gp-warn' role='alert'>&#9888; {dd.WARNING}"
-                f"<small>{html.escape('; '.join(reasons))}</small></div>", unsafe_allow_html=True)
-st.caption(f"Showing: {dd.ORIGIN_LABELS[origin]} · scenario: {scenario} · analysis backend: "
-           f"{', '.join(view.agg['backends']) or 'none'} · transcription backend: "
-           f"{', '.join(view.agg['asr_backends']) or 'none'}")
+    # ---- banner -------------------------------------------------------------
+    reasons = dd.warning_reasons(view)
+    if reasons:
+        st.markdown(f"<div class='gp-warn' role='alert'>&#9888; {dd.WARNING}"
+                    f"<small>{html.escape('; '.join(reasons))}</small></div>", unsafe_allow_html=True)
+    st.caption(f"Showing: {dd.ORIGIN_LABELS[origin]} · scenario: {scenario} · analysis backend: "
+               f"{', '.join(view.agg['backends']) or 'none'} · transcription backend: "
+               f"{', '.join(view.agg['asr_backends']) or 'none'}")
 
 # ---- cards ------------------------------------------------------------------
 cards = dd.cards(view)
 st.markdown("<div class='gp-stats'>" + "".join(
     f"<div class='gp-stat'><div class='n'>{html.escape(c['value'])}</div><div class='l'>{c['label']}</div>"
     f"<div class='s'>{html.escape(c['note'])}</div></div>" for c in cards) + "</div>", unsafe_allow_html=True)
-with st.expander("Call ids behind the cards"):
-    for c in cards:
-        st.markdown(f"**{c['label']}** ({len(c['call_ids'])} calls)")
-        st.text(", ".join(c["call_ids"]) or "none")
+
+
+def card_ids() -> None:
+    with st.expander("Call ids behind the cards"):
+        for c in cards:
+            st.markdown(f"**{c['label']}** ({len(c['call_ids'])} calls)")
+            st.text(", ".join(c["call_ids"]) or "none")
+
+
+if not UI.presentation_mode:
+    card_ids()
 
 
 # ---- charts -----------------------------------------------------------------
@@ -234,9 +282,14 @@ with left:
     st.altair_chart(bar_chart(rows, "seconds", [0, upper(rows, 10)], "d"), theme=None, width="stretch")
     table(rows)
 
+if UI.presentation_mode:
+    st.caption(dd.small_group_rule(MIN_GROUP))
+
 # ---- drill-down -------------------------------------------------------------
 st.divider()
 heading("Drill-down", "The calls behind a bar. Text is redacted: from the redacted transcripts only.")
+if UI.presentation_mode:
+    card_ids()
 a, b, c, d = st.columns(4)
 levels = sorted(view.severity_ranks, key=view.severity_ranks.get)
 pick_scenario = a.selectbox("Scenario", [ALL] + view.scenarios if scenario == ALL else [scenario],
@@ -273,3 +326,13 @@ for call in calls:
 
 st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
             unsafe_allow_html=True)
+
+if UI.presentation_mode:
+    with st.expander("About this data"):
+        reasons = dd.warning_reasons(base)
+        if reasons:
+            st.markdown(f"**{dd.WARNING}**")
+        for name, value in dd.about_lines(base):
+            st.markdown(f"**{name}:** {value}")
+        st.markdown(base.agg["resolution_definition"])
+        st.markdown(f"**Small groups:** {dd.small_group_rule(MIN_GROUP)}")

@@ -1,0 +1,212 @@
+{
+  "call_id": "syn_082",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_082.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 140.7,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.39,
+      "end": 9.9,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 10.54,
+      "end": 12.05,
+      "speaker": 1,
+      "text": "It's Anil Sharma."
+    },
+    {
+      "start": 13.37,
+      "end": 16.74,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.51,
+      "end": 18.51,
+      "speaker": 1,
+      "text": "It's 32463644."
+    },
+    {
+      "start": 19.57,
+      "end": 25.08,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 26.23,
+      "end": 27.23,
+      "speaker": 1,
+      "text": "January."
+    },
+    {
+      "start": 28.49,
+      "end": 32.15,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.86,
+      "end": 41.0,
+      "speaker": 1,
+      "text": "The parcel tracking has said dispatched for over a week now. I'm honestly fed up with this."
+    },
+    {
+      "start": 42.37,
+      "end": 47.21,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.42,
+      "end": 54.58,
+      "speaker": 1,
+      "text": "It has cost me money and I'm thinking of going to other providers."
+    },
+    {
+      "start": 55.23,
+      "end": 57.65,
+      "speaker": 0,
+      "text": "Did the courier leave a card?"
+    },
+    {
+      "start": 58.86,
+      "end": 62.6,
+      "speaker": 1,
+      "text": "No card, no text, nothing through the door."
+    },
+    {
+      "start": 63.83,
+      "end": 67.79,
+      "speaker": 0,
+      "text": "Is the delivery address the one on your account?"
+    },
+    {
+      "start": 68.45,
+      "end": 71.71,
+      "speaker": 1,
+      "text": "Yes, it's the same address as always."
+    },
+    {
+      "start": 72.9,
+      "end": 76.07,
+      "speaker": 0,
+      "text": "Is anyone usually home in the daytime?"
+    },
+    {
+      "start": 77.44,
+      "end": 80.77,
+      "speaker": 1,
+      "text": "Yes, I work from home most days."
+    },
+    {
+      "start": 81.45,
+      "end": 85.63,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 86.38,
+      "end": 88.17,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 95.45,
+      "end": 100.71,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 101.33,
+      "end": 104.36,
+      "speaker": 1,
+      "text": "Right. I've been through hoops already."
+    },
+    {
+      "start": 105.39,
+      "end": 111.84,
+      "speaker": 0,
+      "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
+    },
+    {
+      "start": 112.77,
+      "end": 115.02,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 115.8,
+      "end": 120.23,
+      "speaker": 0,
+      "text": "Expect that callback by five, and your reference is TCK-417428."
+    },
+    {
+      "start": 121.21,
+      "end": 125.39,
+      "speaker": 0,
+      "text": "Is there a number we can reach you on?"
+    },
+    {
+      "start": 126.04,
+      "end": 127.04,
+      "speaker": 1,
+      "text": "07700 900311."
+    },
+    {
+      "start": 127.53,
+      "end": 131.66,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 133.01,
+      "end": 135.38,
+      "speaker": 1,
+      "text": "I'm still frustrated, but fine."
+    },
+    {
+      "start": 136.66,
+      "end": 139.2,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 65.61,
+    "customer_talk_s": 38.58
+  },
+  "redactions": {}
+}

@@ -1,0 +1,230 @@
+{
+  "call_id": "syn_080",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_080.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 190.07,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.28,
+      "end": 9.41,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Owen. Who do I have on the line?"
+    },
+    {
+      "start": 10.06,
+      "end": 11.53,
+      "speaker": 1,
+      "text": "It's James Carter."
+    },
+    {
+      "start": 12.69,
+      "end": 15.97,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.05,
+      "end": 18.05,
+      "speaker": 1,
+      "text": "It's 39539468."
+    },
+    {
+      "start": 18.66,
+      "end": 24.01,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.91,
+      "end": 25.91,
+      "speaker": 1,
+      "text": "March."
+    },
+    {
+      "start": 26.73,
+      "end": 30.95,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.58,
+      "end": 41.18,
+      "speaker": 1,
+      "text": "I'd like to change my plan to something cheaper from next month. You've been great before, so I thought I'd ring."
+    },
+    {
+      "start": 41.94,
+      "end": 44.2,
+      "speaker": 0,
+      "text": "When should the change start?"
+    },
+    {
+      "start": 45.47,
+      "end": 49.52,
+      "speaker": 1,
+      "text": "From the start of next month would suit me."
+    },
+    {
+      "start": 49.98,
+      "end": 53.39,
+      "speaker": 0,
+      "text": "How many people use the service at home?"
+    },
+    {
+      "start": 53.98,
+      "end": 58.56,
+      "speaker": 1,
+      "text": "There are four of us, mostly in the evenings."
+    },
+    {
+      "start": 59.35,
+      "end": 63.32,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 64.21,
+      "end": 65.21,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 70.38,
+      "end": 75.03,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 75.96,
+      "end": 77.91,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 86.31,
+      "end": 90.1,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 91.31,
+      "end": 94.62,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 103.44,
+      "end": 106.05,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 106.76,
+      "end": 108.76,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 117.29,
+      "end": 120.96,
+      "speaker": 0,
+      "text": "One moment while I look into that for you."
+    },
+    {
+      "start": 141.82,
+      "end": 146.73,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 147.73,
+      "end": 150.12,
+      "speaker": 1,
+      "text": "Lovely, I appreciate you checking."
+    },
+    {
+      "start": 150.8,
+      "end": 159.33,
+      "speaker": 0,
+      "text": "I've set the new plan to start on your next cycle. You should see that within a couple of days."
+    },
+    {
+      "start": 160.0,
+      "end": 162.23,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 163.6,
+      "end": 168.79,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 169.82,
+      "end": 173.72,
+      "speaker": 0,
+      "text": "Is there a number we can reach you on?"
+    },
+    {
+      "start": 174.92,
+      "end": 175.92,
+      "speaker": 1,
+      "text": "07700 900171."
+    },
+    {
+      "start": 177.08,
+      "end": 181.08,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 182.45,
+      "end": 184.73,
+      "speaker": 1,
+      "text": "Perfect, I'm thrilled. Thank you."
+    },
+    {
+      "start": 185.76,
+      "end": 188.57,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 20.86,
+    "hold_method": "both_silent",
+    "agent_talk_s": 73.68,
+    "customer_talk_s": 37.86
+  },
+  "redactions": {}
+}

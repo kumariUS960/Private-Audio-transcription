@@ -1,0 +1,188 @@
+{
+  "call_id": "syn_095",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_095.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 126.24,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.25,
+      "end": 10.12,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Ravi. Who do I have on the line?"
+    },
+    {
+      "start": 10.73,
+      "end": 12.19,
+      "speaker": 1,
+      "text": "It's Robert Hughes."
+    },
+    {
+      "start": 12.94,
+      "end": 16.69,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.45,
+      "end": 18.45,
+      "speaker": 1,
+      "text": "It's 75607583."
+    },
+    {
+      "start": 19.04,
+      "end": 24.27,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.67,
+      "end": 25.67,
+      "speaker": 1,
+      "text": "January."
+    },
+    {
+      "start": 26.46,
+      "end": 30.07,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.42,
+      "end": 39.85,
+      "speaker": 1,
+      "text": "I want to end my contract, I've found a better deal elsewhere. I'm honestly fed up with this."
+    },
+    {
+      "start": 40.96,
+      "end": 45.95,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 47.07,
+      "end": 51.67,
+      "speaker": 1,
+      "text": "That money matters to me, I have rent to cover."
+    },
+    {
+      "start": 52.96,
+      "end": 55.86,
+      "speaker": 0,
+      "text": "Are you still within the minimum term?"
+    },
+    {
+      "start": 57.16,
+      "end": 61.49,
+      "speaker": 1,
+      "text": "I don't think so, it's been over two years."
+    },
+    {
+      "start": 62.47,
+      "end": 65.52,
+      "speaker": 0,
+      "text": "May I ask what has prompted this?"
+    },
+    {
+      "start": 66.79,
+      "end": 71.5,
+      "speaker": 1,
+      "text": "The price went up and it doesn't feel worth it."
+    },
+    {
+      "start": 72.54,
+      "end": 74.99,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 76.05,
+      "end": 77.93,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 85.47,
+      "end": 90.95,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 91.7,
+      "end": 94.69,
+      "speaker": 1,
+      "text": "Right. I've been through hoops already."
+    },
+    {
+      "start": 95.6,
+      "end": 103.34,
+      "speaker": 0,
+      "text": "I've put the cancellation through as you asked. You should see that within a couple of days."
+    },
+    {
+      "start": 104.66,
+      "end": 107.1,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 107.8,
+      "end": 113.19,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 114.25,
+      "end": 118.46,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 118.89,
+      "end": 121.74,
+      "speaker": 1,
+      "text": "Great, thank you, that's a relief."
+    },
+    {
+      "start": 122.29,
+      "end": 124.74,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 59.12,
+    "customer_talk_s": 35.69
+  },
+  "redactions": {}
+}

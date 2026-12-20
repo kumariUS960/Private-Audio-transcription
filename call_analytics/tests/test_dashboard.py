@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 from call_analytics import aggregates as ag
 from call_analytics import dashboard_data as dd
 from call_analytics.analyse import run_analysis
-from call_analytics.config import REPO_ROOT
+from call_analytics.config import REPO_ROOT, load_config
 from call_analytics.db import NoDatabase, connect, connect_readonly, load_db
 from call_analytics.llm import LLMClient
 
@@ -32,7 +32,8 @@ def built(redacted_fixtures):
     return cfg, cfg.path("analytics_db")
 
 
-def run_app(cfg, monkeypatch, tmp_path):
+def run_app(cfg, monkeypatch, tmp_path, presentation=False, **dashboard):
+    cfg.data["dashboard"] = {**cfg.data.get("dashboard", {}), "presentation_mode": presentation, **dashboard}
     path = tmp_path / "dashboard_config.yaml"
     path.write_text(yaml.safe_dump(cfg.data))
     monkeypatch.setenv("CALL_ANALYTICS_CONFIG", str(path))
@@ -269,3 +270,92 @@ def test_page_loads_without_data(make_config, monkeypatch, tmp_path, state):
     assert not at.exception
     assert "load-db" in page_text(at) and not at.radio
     assert cfg.path("analytics_db").exists() == (state == "empty")       # the page never creates it
+
+
+# ---- presentation mode ----------------------------------------------------------------
+def present(cfg, monkeypatch, tmp_path, **dashboard):
+    at = run_app(cfg, monkeypatch, tmp_path, presentation=True, **dashboard)
+    assert not at.exception
+    return at
+
+
+def test_settings_defaults_and_config(make_config):
+    assert dd.settings(load_config()) == dd.Settings(True, "synthetic_text", False)
+    with pytest.raises(ValueError, match="default_origin"):
+        dd.settings(make_config(**{"dashboard.default_origin": "fake"}))
+
+
+def test_presentation_has_no_sidebar_banner_or_showing_line(built, monkeypatch, tmp_path):
+    cfg, db = built
+    at = present(cfg, monkeypatch, tmp_path)
+    assert not at.radio and not at.sidebar.selectbox and not at.sidebar.markdown and not at.sidebar.caption
+    body = "\n".join(str(m.value) for m in at.main.markdown if "About this data" not in str(m.value))
+    assert "Showing:" not in page_text(at) and "gp-warn'" not in body and "class='gp-warn'" not in page_text(at)
+    assert "no agent is named or ranked" in page_text(at)
+    assert at.selectbox[0].label == "Scenario"                      # in the main area
+    assert dd.small_group_rule(5) in [c.value for c in at.caption]
+
+
+def test_presentation_scenario_filter_and_drill_down(built, monkeypatch, tmp_path):
+    cfg, db = built
+    at = present(cfg, monkeypatch, tmp_path)
+    name = at.selectbox[0].options[1]
+    at.selectbox[0].set_value(name).run()
+    assert not at.exception
+    assert at.selectbox(key="drill_severity").value == "All"
+
+
+def test_presentation_origin_is_pinned(built, monkeypatch, tmp_path):
+    cfg, db = built                                             # 10 synthetic_text, 2 synthetic_audio
+    text = page_text(present(cfg, monkeypatch, tmp_path, default_origin="synthetic_text"))
+    assert "syn_003" in text and "syn_001" not in text
+    text = page_text(present(cfg, monkeypatch, tmp_path, default_origin="synthetic_audio"))
+    assert "syn_001" in text and "syn_003" not in text          # even though it has fewer calls
+    conn = connect(db)                                          # real data does not change the pin
+    conn.execute("UPDATE calls SET origin='real' WHERE call_id='syn_004'")
+    conn.commit()
+    conn.close()
+    text = page_text(present(cfg, monkeypatch, tmp_path, default_origin="synthetic_text"))
+    assert "syn_003" in text and "syn_004" not in text
+    at = present(cfg, monkeypatch, tmp_path, default_origin="synthetic_audio")
+    assert "syn_004" not in page_text(at)
+
+
+def test_presentation_pinned_origin_without_calls(built, monkeypatch, tmp_path):
+    cfg, db = built
+    at = present(cfg, monkeypatch, tmp_path, default_origin="real")
+    assert "default_origin" in page_text(at) and "syn_0" not in page_text(at)
+
+
+def demo_pill(at) -> bool:
+    return any('<span class="gp-pill">Demo data</span>' in str(m.value) for m in at.markdown)
+
+
+def test_demo_tag_hidden_by_default_and_shown_when_asked(built, monkeypatch, tmp_path):
+    cfg, db = built
+    assert not demo_pill(present(cfg, monkeypatch, tmp_path))
+    assert demo_pill(present(cfg, monkeypatch, tmp_path, show_demo_tag=True))
+
+
+def test_demo_tag_not_shown_for_real_data_and_models(built, monkeypatch, tmp_path):
+    cfg, db = built
+    conn = connect(db)
+    conn.execute("UPDATE calls SET origin='real', asr_backend='vibevoice'")
+    conn.execute("UPDATE call_analysis SET backend='gpt-oss-20b'")
+    conn.commit()
+    conn.close()
+    at = present(cfg, monkeypatch, tmp_path, show_demo_tag=True, default_origin="real")
+    assert not demo_pill(at) and dd.WARNING not in page_text(at)
+
+
+def test_about_expander_holds_the_warning_and_definitions(built, monkeypatch, tmp_path):
+    cfg, db = built
+    at = present(cfg, monkeypatch, tmp_path)
+    about = at.expander[-1]
+    assert about.label == "About this data" and not about.proto.expanded
+    text = "\n".join(str(m.value) for m in about.markdown)
+    for words in (dd.WARNING, "Synthetic transcripts (fixtures)", "mock-llm", "Transcription backend:",
+                  "Resolution rate =", "at least 5 calls"):
+        assert words in text
+    assert sum(dd.WARNING in str(m.value) for m in at.markdown) == 1      # only there
+    assert [e.label for e in at.expander].index("Call ids behind the cards") > 0

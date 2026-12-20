@@ -1,0 +1,200 @@
+{
+  "call_id": "syn_048",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_048.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 139.86,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.04,
+      "end": 9.85,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 11.18,
+      "end": 12.68,
+      "speaker": 1,
+      "text": "It's William Foster."
+    },
+    {
+      "start": 13.19,
+      "end": 16.84,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.82,
+      "end": 18.82,
+      "speaker": 1,
+      "text": "It's 30426954."
+    },
+    {
+      "start": 20.12,
+      "end": 25.69,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 27.01,
+      "end": 28.01,
+      "speaker": 1,
+      "text": "June."
+    },
+    {
+      "start": 29.29,
+      "end": 33.19,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 34.33,
+      "end": 44.87,
+      "speaker": 1,
+      "text": "You've taken my money on the wrong date, before the direct debit was due. I hope you can help me with it."
+    },
+    {
+      "start": 45.7,
+      "end": 50.35,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 51.24,
+      "end": 57.84,
+      "speaker": 1,
+      "text": "If this isn't put right I'll cancel and take it to the ombudsman."
+    },
+    {
+      "start": 58.3,
+      "end": 60.98,
+      "speaker": 0,
+      "text": "What date does your bank show?"
+    },
+    {
+      "start": 61.98,
+      "end": 68.15,
+      "speaker": 1,
+      "text": "It shows the third, and there are two entries side by side."
+    },
+    {
+      "start": 69.22,
+      "end": 71.69,
+      "speaker": 0,
+      "text": "Did you get a confirmation email?"
+    },
+    {
+      "start": 72.85,
+      "end": 76.83,
+      "speaker": 1,
+      "text": "I got one, but only for the first attempt."
+    },
+    {
+      "start": 77.27,
+      "end": 79.41,
+      "speaker": 0,
+      "text": "Which card did you use?"
+    },
+    {
+      "start": 80.53,
+      "end": 84.74,
+      "speaker": 1,
+      "text": "The same debit card I always use for this."
+    },
+    {
+      "start": 86.14,
+      "end": 91.0,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 91.95,
+      "end": 93.49,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 101.47,
+      "end": 106.54,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 106.98,
+      "end": 108.86,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 109.96,
+      "end": 117.7,
+      "speaker": 0,
+      "text": "I've found the extra payment and reversed it. You should see that within a couple of days."
+    },
+    {
+      "start": 118.12,
+      "end": 120.59,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 121.84,
+      "end": 127.32,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 128.15,
+      "end": 132.38,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 132.85,
+      "end": 134.32,
+      "speaker": 1,
+      "text": "Perfect, thank you."
+    },
+    {
+      "start": 135.66,
+      "end": 138.36,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 62.95,
+    "customer_talk_s": 42.36
+  },
+  "redactions": {}
+}

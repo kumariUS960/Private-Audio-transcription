@@ -1,0 +1,200 @@
+{
+  "call_id": "syn_053",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_053.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 131.57,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.44,
+      "end": 10.34,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 11.03,
+      "end": 12.34,
+      "speaker": 1,
+      "text": "It's Michael Evans."
+    },
+    {
+      "start": 13.58,
+      "end": 17.04,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.9,
+      "end": 18.9,
+      "speaker": 1,
+      "text": "It's 75274587."
+    },
+    {
+      "start": 20.03,
+      "end": 24.95,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 26.14,
+      "end": 27.14,
+      "speaker": 1,
+      "text": "March."
+    },
+    {
+      "start": 27.81,
+      "end": 31.53,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.62,
+      "end": 41.83,
+      "speaker": 1,
+      "text": "I'm thinking of leaving and I want to know how to cancel. I hope you can help me with it."
+    },
+    {
+      "start": 42.65,
+      "end": 47.17,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.43,
+      "end": 53.44,
+      "speaker": 1,
+      "text": "That money matters to me, I have rent to cover."
+    },
+    {
+      "start": 53.91,
+      "end": 56.85,
+      "speaker": 0,
+      "text": "Are you still within the minimum term?"
+    },
+    {
+      "start": 57.35,
+      "end": 61.91,
+      "speaker": 1,
+      "text": "I don't think so, it's been over two years."
+    },
+    {
+      "start": 62.79,
+      "end": 65.91,
+      "speaker": 0,
+      "text": "Would a lower tariff make a difference?"
+    },
+    {
+      "start": 66.56,
+      "end": 69.69,
+      "speaker": 1,
+      "text": "It might, depending on what it includes."
+    },
+    {
+      "start": 70.3,
+      "end": 73.47,
+      "speaker": 0,
+      "text": "May I ask what has prompted this?"
+    },
+    {
+      "start": 74.62,
+      "end": 79.66,
+      "speaker": 1,
+      "text": "The price went up and it doesn't feel worth it."
+    },
+    {
+      "start": 80.19,
+      "end": 84.02,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 84.96,
+      "end": 88.43,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 93.69,
+      "end": 99.04,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 100.32,
+      "end": 102.32,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 103.43,
+      "end": 109.62,
+      "speaker": 0,
+      "text": "I'm not able to finish this myself, so I've raised it with our specialist team."
+    },
+    {
+      "start": 110.63,
+      "end": 112.9,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 113.95,
+      "end": 118.84,
+      "speaker": 0,
+      "text": "They have your notes on TCK-218626 and they'll take it from here."
+    },
+    {
+      "start": 120.04,
+      "end": 124.01,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 125.06,
+      "end": 126.54,
+      "speaker": 1,
+      "text": "Perfect, thank you."
+    },
+    {
+      "start": 127.26,
+      "end": 130.07,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 60.79,
+    "customer_talk_s": 39.48
+  },
+  "redactions": {}
+}

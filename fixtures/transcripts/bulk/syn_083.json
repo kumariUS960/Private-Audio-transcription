@@ -1,0 +1,230 @@
+{
+  "call_id": "syn_083",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_083.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 293.63,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.44,
+      "end": 9.94,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Aisha. Who do I have on the line?"
+    },
+    {
+      "start": 10.46,
+      "end": 11.94,
+      "speaker": 1,
+      "text": "It's Laura Bennett."
+    },
+    {
+      "start": 12.7,
+      "end": 16.35,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.5,
+      "end": 18.5,
+      "speaker": 1,
+      "text": "It's 27277961."
+    },
+    {
+      "start": 19.17,
+      "end": 24.02,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.52,
+      "end": 25.52,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 26.61,
+      "end": 30.54,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.69,
+      "end": 42.78,
+      "speaker": 1,
+      "text": "I can't log in to my account, it says my password is wrong every time. I hope you can help me with it."
+    },
+    {
+      "start": 43.31,
+      "end": 47.95,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 49.22,
+      "end": 54.79,
+      "speaker": 1,
+      "text": "This is the third time I've had to ring about it."
+    },
+    {
+      "start": 55.44,
+      "end": 58.19,
+      "speaker": 0,
+      "text": "Do you see an error message?"
+    },
+    {
+      "start": 59.17,
+      "end": 62.17,
+      "speaker": 1,
+      "text": "It only says something went wrong."
+    },
+    {
+      "start": 63.07,
+      "end": 66.71,
+      "speaker": 0,
+      "text": "Are you trying on a phone or a computer?"
+    },
+    {
+      "start": 67.54,
+      "end": 71.52,
+      "speaker": 1,
+      "text": "I've tried both, it's the same on each."
+    },
+    {
+      "start": 72.37,
+      "end": 75.66,
+      "speaker": 0,
+      "text": "Which email do you use to sign in?"
+    },
+    {
+      "start": 76.6,
+      "end": 80.29,
+      "speaker": 1,
+      "text": "The one I gave you a moment ago."
+    },
+    {
+      "start": 80.96,
+      "end": 85.49,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 86.81,
+      "end": 88.26,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 92.18,
+      "end": 98.63,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 99.23,
+      "end": 247.23,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 247.83,
+      "end": 249.62,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 250.38,
+      "end": 255.66,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 256.97,
+      "end": 259.01,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 260.38,
+      "end": 264.08,
+      "speaker": 0,
+      "text": "I'm sorry, I can't change that from here today."
+    },
+    {
+      "start": 265.38,
+      "end": 267.61,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 268.93,
+      "end": 274.95,
+      "speaker": 0,
+      "text": "There's nothing more I can do on this call, though your reference is TCK-646954."
+    },
+    {
+      "start": 275.72,
+      "end": 279.38,
+      "speaker": 0,
+      "text": "Is there a number we can reach you on?"
+    },
+    {
+      "start": 280.07,
+      "end": 281.07,
+      "speaker": 1,
+      "text": "07700 900837."
+    },
+    {
+      "start": 281.95,
+      "end": 285.78,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 286.9,
+      "end": 289.11,
+      "speaker": 1,
+      "text": "All right, thanks for trying."
+    },
+    {
+      "start": 289.54,
+      "end": 292.13,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 148.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 72.1,
+    "customer_talk_s": 39.74
+  },
+  "redactions": {}
+}

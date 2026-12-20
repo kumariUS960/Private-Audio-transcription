@@ -491,3 +491,3773 @@
     - "A: I understand. And I'm sorry again about last week. Is there anything else I can help with today?"
     - "C: No. Just make sure someone calls."
     - "A: I will. Thank you, Ms Kowalski."
+
+# ---- generated calls (python3 fixtures/build_fixtures.py --generate-bulk); edit the script, not these ----
+- call_id: syn_013
+  file_name: syn_013.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Emma Clarke.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 50887796.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I can''t log in to my account, it says my password is wrong every time. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve reset the security lock and sent a new link. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: emma.clarke@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_014
+  file_name: syn_014.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: callback_promised
+    severity: Low
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 68156079.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering about upgrading to the faster package. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It''s nothing urgent, I was only wondering while I had a minute.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 3'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 3'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-528547.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_015
+  file_name: syn_015.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 40505427.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve booked a new delivery slot for your order. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_016
+  file_name: syn_016.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 64320612.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m calling to find out where my refund has got to. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 46'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve released the refund to your card. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_017
+  file_name: syn_017.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 49058602.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m really not happy, to be honest.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 29'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve booked a new delivery slot for your order. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_018
+  file_name: syn_018.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 52251651.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was told a refund was on its way and I haven''t seen it. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Do you have the return reference?'
+  - 'C: I do, it''s on the slip in front of me.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 34'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''ve released the refund to your card. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: william.foster@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still worried, to be honest.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_019
+  file_name: syn_019.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Arjun Mehta.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 50290256.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m making a complaint, because what I was promised last time hasn''t happened. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I can work round it for now, but it''s a nuisance.'
+  - 'A: What were you told would happen?'
+  - 'C: That someone would write to me within five days.'
+  - 'A: Did you get a ticket number?'
+  - 'C: I did, I wrote it on the back of an envelope.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 6'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 27'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve logged your feedback and sent the letter you were expecting. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: arjun.mehta@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_020
+  file_name: syn_020.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: escalated
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 79908898.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to change my plan to something cheaper from next month. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: Nothing is wrong, I''m just calling to check.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-240644 and they''ll take it from here.'
+  - 'A: Which email should the summary go to?'
+  - 'C: charlotte.reed@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_021
+  file_name: syn_021.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: unresolved
+    severity: Medium
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Emma Clarke.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 19937203.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering about upgrading to the faster package. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-800224.'
+  - 'A: Which email should the summary go to?'
+  - 'C: emma.clarke@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, but I am worried about it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_022
+  file_name: syn_022.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 67389674.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 3'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-422319.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still frustrated, but fine.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_023
+  file_name: syn_023.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 40938928.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was told a refund was on its way and I haven''t seen it. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: Do you have the return reference?'
+  - 'C: I do, it''s on the slip in front of me.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 53'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-939912.'
+  - 'A: Which email should the summary go to?'
+  - 'C: william.foster@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Well, that''s better. Thank you for actually sorting it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_024
+  file_name: syn_024.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: unresolved
+    severity: High
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 77689802.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m locked out of the app and the reset email never arrives. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 5'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 144'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-178616.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still frustrated, but fine.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_025
+  file_name: syn_025.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Robert Hughes.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 55738346.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m looking at my bill and there''s a charge on it that I don''t recognise at all. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 119'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: robert.hughes@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_026
+  file_name: syn_026.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 32028311.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I can''t log in to my account, it says my password is wrong every time. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 3'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve reset the security lock and sent a new link. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: jessica.palmer@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_027
+  file_name: syn_027.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: callback_promised
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Robert Hughes.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 99717845.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The sign in page just loops back to itself whenever I try. I hope you can help me with it.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 86'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-554569.'
+  - 'A: Which email should the summary go to?'
+  - 'C: robert.hughes@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, thanks for trying.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_028
+  file_name: syn_028.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Rachel Cooper.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 21034650.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The router has a red light and there''s no internet at all. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: rachel.cooper@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_029
+  file_name: syn_029.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: escalated
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 96631217.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: Last time I rang I was promised a letter and nobody ever called or wrote. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Did you get a ticket number?'
+  - 'C: I did, I wrote it on the back of an envelope.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: What were you told would happen?'
+  - 'C: That someone would write to me within five days.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-117990 and they''ll take it from here.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900581.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Okay. I''ll wait to hear.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_030
+  file_name: syn_030.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Hannah Wright.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 81094923.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: You''ve taken my money on the wrong date, before the direct debit was due. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 28'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve found the extra payment and reversed it. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_031
+  file_name: syn_031.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: escalated
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 84219025.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The signal has been terrible since the weekend and calls cut off. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 26'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-937031 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, thanks for trying.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_032
+  file_name: syn_032.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 49382322.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 179'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve found the extra payment and reversed it. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: jessica.palmer@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Well, that''s better. Thank you for actually sorting it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_033
+  file_name: syn_033.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 84859532.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering whether the service works if I travel abroad. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: No rush at all, just a question while I think of it.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 28'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve sent the details over to you by email. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900749.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_034
+  file_name: syn_034.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: callback_promised
+    severity: Low
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s James Carter.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 59966246.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The courier never turned up with my delivery, and I stayed in all day. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: No rush at all, just a question while I think of it.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 53'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-262213.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_035
+  file_name: syn_035.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 92348312.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-616487.'
+  - 'A: Which email should the summary go to?'
+  - 'C: laura.bennett@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Honestly, I''d hoped for better. Goodbye.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_036
+  file_name: syn_036.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: unresolved
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Michael Evans.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 26030313.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m making a complaint, because what I was promised last time hasn''t happened. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: Did you get a ticket number?'
+  - 'C: I did, I wrote it on the back of an envelope.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-122123.'
+  - 'A: Which email should the summary go to?'
+  - 'C: michael.evans@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Unacceptable. I''m fed up.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_037
+  file_name: syn_037.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Michael Evans.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 21352048.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m looking at my bill and there''s a charge on it that I don''t recognise at all. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 7'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 25'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: michael.evans@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_038
+  file_name: syn_038.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 65533491.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m locked out of the app and the reset email never arrives. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 236'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve reset the security lock and sent a new link. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_039
+  file_name: syn_039.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 82499406.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m thinking of leaving and I want to know how to cancel. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Would a lower tariff make a difference?'
+  - 'C: It might, depending on what it includes.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 129'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: david.mitchell@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: That''s great, thank you very much.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_040
+  file_name: syn_040.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: escalated
+    severity: Critical
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 41918273.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I want to end my contract, I''ve found a better deal elsewhere. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: Would a lower tariff make a difference?'
+  - 'C: It might, depending on what it includes.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 119'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-594847 and they''ll take it from here.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900791.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Well, that''s better. Thank you for actually sorting it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_041
+  file_name: syn_041.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: escalated
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 27834797.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 110'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-498364 and they''ll take it from here.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900091.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_042
+  file_name: syn_042.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: unresolved
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 50558940.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My broadband keeps dropping out every evening. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 48'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-742939.'
+  - 'A: Which email should the summary go to?'
+  - 'C: olivia.turner@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still worried, to be honest.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_043
+  file_name: syn_043.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: positive
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Sophie Morgan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 92460505.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''ve just got a quick question about your opening hours over the holidays. You''ve been great before, so I thought I''d ring.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 5'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 180'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Lovely, I appreciate you checking.'
+  - 'A: I''ve sent the details over to you by email. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: sophie.morgan@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant as always, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_044
+  file_name: syn_044.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: callback_promised
+    severity: Medium
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 21672552.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My broadband keeps dropping out every evening. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It still partly works, so it isn''t urgent today.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 19'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-504170.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Unacceptable. I''m fed up.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_045
+  file_name: syn_045.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 28070718.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 17'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_046
+  file_name: syn_046.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: escalated
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 24922824.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m looking at my bill and there''s a charge on it that I don''t recognise at all. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 36'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-855581 and they''ll take it from here.'
+  - 'A: Which email should the summary go to?'
+  - 'C: charlotte.reed@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_047
+  file_name: syn_047.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: escalated
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Arjun Mehta.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 98196543.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m just calling to check on how long my current term runs. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: No rush at all, just a question while I think of it.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 24'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-404197 and they''ll take it from here.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900346.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_048
+  file_name: syn_048.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 30426954.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: You''ve taken my money on the wrong date, before the direct debit was due. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve found the extra payment and reversed it. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_049
+  file_name: syn_049.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: escalated
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 82462445.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I can''t log in to my account, it says my password is wrong every time. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 149'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-713007 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_050
+  file_name: syn_050.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: escalated
+    severity: Low
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 62071289.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m really not happy, to be honest.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 5'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 6'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 40'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-181472 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Unacceptable. I''m fed up.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_051
+  file_name: syn_051.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: escalated
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 70555377.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The router has a red light and there''s no internet at all. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 92'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-345728 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still frustrated, but fine.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_052
+  file_name: syn_052.wav
+  bulk: true
+  expected:
+    scenario: Other
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 59823828.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''ve had a letter addressed to someone who doesn''t live here. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: Nothing is wrong, I''m just calling to check.'
+  - 'A: Is it spelled wrong everywhere?'
+  - 'C: Only on the letters, as far as I can tell.'
+  - 'A: Is it still there now?'
+  - 'C: It was a few minutes ago.'
+  - 'A: Whose name is on it?'
+  - 'C: Somebody I''ve never heard of.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 39'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve updated our records to put that right. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_053
+  file_name: syn_053.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: escalated
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Michael Evans.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 75274587.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m thinking of leaving and I want to know how to cancel. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: Would a lower tariff make a difference?'
+  - 'C: It might, depending on what it includes.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-218626 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_054
+  file_name: syn_054.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Sophie Morgan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 88841736.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_055
+  file_name: syn_055.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 35557291.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to cancel my subscription, please. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: Would a lower tariff make a difference?'
+  - 'C: It might, depending on what it includes.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 48'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: jessica.palmer@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_056
+  file_name: syn_056.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: callback_promised
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Hannah Wright.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 22297934.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m just calling to check on how long my current term runs. I hope you can help me with it.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 208'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-114154.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Okay. I''ll wait to hear.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_057
+  file_name: syn_057.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: callback_promised
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 36826227.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The signal has been terrible since the weekend and calls cut off. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I can work round it for now, but it''s a nuisance.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 5'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 20'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-656771.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, thanks for trying.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_058
+  file_name: syn_058.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Robert Hughes.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 84573124.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My latest bill is much higher than usual and I can''t see why from the breakdown. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It still partly works, so it isn''t urgent today.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 17'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: robert.hughes@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_059
+  file_name: syn_059.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: callback_promised
+    severity: Medium
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 88072016.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I can work round it for now, but it''s a nuisance.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 7'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 25'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-930961.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still frustrated, but fine.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_060
+  file_name: syn_060.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: escalated
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 97946397.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: You''ve taken my money on the wrong date, before the direct debit was due. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 183'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-649742 and they''ll take it from here.'
+  - 'A: Which email should the summary go to?'
+  - 'C: laura.bennett@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, but I am worried about it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_061
+  file_name: syn_061.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 30947971.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to cancel my subscription, please. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 34'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: jessica.palmer@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_062
+  file_name: syn_062.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: escalated
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Rachel Cooper.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 92708347.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 5'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-348302 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_063
+  file_name: syn_063.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 84775408.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''ve just got a quick question about your opening hours over the holidays. I hope you can help me with it.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 7'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve sent the details over to you by email. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_064
+  file_name: syn_064.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Arjun Mehta.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 10811856.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My order was meant to arrive on Monday and there''s still no sign of it. I hope you can help me with it.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 33'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve booked a new delivery slot for your order. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900317.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_065
+  file_name: syn_065.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s James Carter.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 67113641.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering about upgrading to the faster package. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I can work round it for now, but it''s a nuisance.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 6'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 45'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve set the new plan to start on your next cycle. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_066
+  file_name: syn_066.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 49112748.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to change my plan to something cheaper from next month. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 25'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve set the new plan to start on your next cycle. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900291.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_067
+  file_name: syn_067.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 30308541.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: Last time I rang I was promised a letter and nobody ever called or wrote. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: What were you told would happen?'
+  - 'C: That someone would write to me within five days.'
+  - 'A: Did you get a ticket number?'
+  - 'C: I did, I wrote it on the back of an envelope.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 60'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve logged your feedback and sent the letter you were expecting. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Well, that''s better. Thank you for actually sorting it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_068
+  file_name: syn_068.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 91831456.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My broadband keeps dropping out every evening. I hope you can help me with it.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 5'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 15'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: david.mitchell@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_069
+  file_name: syn_069.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Arjun Mehta.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 39676355.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to cancel my subscription, please. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Would a lower tariff make a difference?'
+  - 'C: It might, depending on what it includes.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 30'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_070
+  file_name: syn_070.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Emma Clarke.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 51749862.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering whether the service works if I travel abroad. I hope you can help me with it.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve sent the details over to you by email. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: emma.clarke@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_071
+  file_name: syn_071.wav
+  bulk: true
+  expected:
+    scenario: Other
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Helena. Who do I have on the line?'
+  - 'C: It''s Emma Clarke.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 36777651.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to update how my name is spelled on your records. I''m honestly fed up with this.'
+  - 'A: Whose name is on it?'
+  - 'C: Somebody I''ve never heard of.'
+  - 'A: Is it still there now?'
+  - 'C: It was a few minutes ago.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 43'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve updated our records to put that right. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_072
+  file_name: syn_072.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: unresolved
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 57306866.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It still partly works, so it isn''t urgent today.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 58'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-929843.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900959.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Okay. I''ll wait to hear.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_073
+  file_name: syn_073.wav
+  bulk: true
+  expected:
+    scenario: Information request
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Charlotte Reed.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 96605948.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''ve just got a quick question about your opening hours over the holidays. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: Nothing is wrong, I''m just calling to check.'
+  - 'A: Are you going away soon?'
+  - 'C: In a few weeks, so I wanted to know beforehand.'
+  - 'A: Would an email summary help?'
+  - 'C: That would be handy, yes.'
+  - 'A: Is this about a particular product?'
+  - 'C: Just the one I already have with you.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 39'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve sent the details over to you by email. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_074
+  file_name: syn_074.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Sophie Morgan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 71663691.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The router has a red light and there''s no internet at all. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_075
+  file_name: syn_075.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Emma Clarke.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 23631825.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 35'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: emma.clarke@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_076
+  file_name: syn_076.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Sophie Morgan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 88400317.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve booked a new delivery slot for your order. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_077
+  file_name: syn_077.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Arjun Mehta.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 48556619.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The sign in page just loops back to itself whenever I try. I''m really not happy, to be honest.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 6'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 174'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve reset the security lock and sent a new link. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: arjun.mehta@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Well, that''s better. Thank you for actually sorting it.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_078
+  file_name: syn_078.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 87753832.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I want to make a complaint about how my last call was handled. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: What were you told would happen?'
+  - 'C: That someone would write to me within five days.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 51'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''ve logged your feedback and sent the letter you were expecting. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Fine. Thanks, I appreciate that.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_079
+  file_name: syn_079.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 94660671.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I sent the item back two weeks ago and the refund still hasn''t shown up. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Do you have the return reference?'
+  - 'C: I do, it''s on the slip in front of me.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 5'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-788201.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900470.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_080
+  file_name: syn_080.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: positive
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s James Carter.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 39539468.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to change my plan to something cheaper from next month. You''ve been great before, so I thought I''d ring.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 8'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 20'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Lovely, I appreciate you checking.'
+  - 'A: I''ve set the new plan to start on your next cycle. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900171.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, I''m thrilled. Thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_081
+  file_name: syn_081.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Jessica Palmer.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 95028976.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The signal has been terrible since the weekend and calls cut off. I hope you can help me with it.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 255'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_082
+  file_name: syn_082.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 32463644.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The parcel tracking has said dispatched for over a week now. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 6'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-417428.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900311.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: I''m still frustrated, but fine.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_083
+  file_name: syn_083.wav
+  bulk: true
+  expected:
+    scenario: Account access or login
+    outcome: unresolved
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Laura Bennett.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 27277961.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I can''t log in to my account, it says my password is wrong every time. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Do you see an error message?'
+  - 'C: It only says something went wrong.'
+  - 'A: Are you trying on a phone or a computer?'
+  - 'C: I''ve tried both, it''s the same on each.'
+  - 'A: Which email do you use to sign in?'
+  - 'C: The one I gave you a moment ago.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 148'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-646954.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900837.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: All right, thanks for trying.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_084
+  file_name: syn_084.wav
+  bulk: true
+  expected:
+    scenario: Complaint about previous service
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Owen. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 69039358.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: Last time I rang I was promised a letter and nobody ever called or wrote. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: Did you get a ticket number?'
+  - 'C: I did, I wrote it on the back of an envelope.'
+  - 'A: What were you told would happen?'
+  - 'C: That someone would write to me within five days.'
+  - 'A: Do you remember when you called?'
+  - 'C: It was about two weeks ago, in the afternoon.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve logged your feedback and sent the letter you were expecting. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Okay. I''ll wait to hear.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_085
+  file_name: syn_085.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 12579334.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: March.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 59'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve found the extra payment and reversed it. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Brilliant, thanks for your help.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_086
+  file_name: syn_086.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: resolved_on_call
+    severity: Medium
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Marcus. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 74274443.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I''m honestly fed up with this.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 6'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 218'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I can see the fee was added by mistake, so I''ve adjusted the bill. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_087
+  file_name: syn_087.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: escalated
+    severity: High
+    customer_mood: angry
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 51396672.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My broadband keeps dropping out every evening. I''m really not happy, to be honest.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 3'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 3'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 5'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: That''s not really good enough, is it.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-979293 and they''ll take it from here.'
+  - 'A: Which email should the summary go to?'
+  - 'C: anil.sharma@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Honestly, this is ridiculous. Goodbye.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_088
+  file_name: syn_088.wav
+  bulk: true
+  expected:
+    scenario: Delivery or order delay
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 40617050.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: June.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The courier never turned up with my delivery, and I stayed in all day. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Is anyone usually home in the daytime?'
+  - 'C: Yes, I work from home most days.'
+  - 'A: Is the delivery address the one on your account?'
+  - 'C: Yes, it''s the same address as always.'
+  - 'A: Did the courier leave a card?'
+  - 'C: No card, no text, nothing through the door.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 5'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 105'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve booked a new delivery slot for your order. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_089
+  file_name: syn_089.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: callback_promised
+    severity: Medium
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s James Carter.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 48378442.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I was wondering about upgrading to the faster package. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve managed so far by using my phone instead.'
+  - 'A: When should the change start?'
+  - 'C: From the start of next month would suit me.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 6'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 53'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-917196.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_090
+  file_name: syn_090.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Grace. Who do I have on the line?'
+  - 'C: It''s William Foster.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 64238955.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The router has a red light and there''s no internet at all. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 37'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: william.foster@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Oh, I''m so relieved, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_091
+  file_name: syn_091.wav
+  bulk: true
+  expected:
+    scenario: Other
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: positive
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Mohammed Khan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 45710079.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''ve had a letter addressed to someone who doesn''t live here. You''ve been great before, so I thought I''d ring.'
+  - 'A: Is it spelled wrong everywhere?'
+  - 'C: Only on the letters, as far as I can tell.'
+  - 'A: Is it still there now?'
+  - 'C: It was a few minutes ago.'
+  - 'A: Whose name is on it?'
+  - 'C: Somebody I''ve never heard of.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 7'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 217'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Lovely, I appreciate you checking.'
+  - 'A: I''ve updated our records to put that right. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: mohammed.khan@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, I''m thrilled. Thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_092
+  file_name: syn_092.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s Olivia Turner.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 57828546.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: August.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I sent the item back two weeks ago and the refund still hasn''t shown up. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 56'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve released the refund to your card. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Which email should the summary go to?'
+  - 'C: olivia.turner@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_093
+  file_name: syn_093.wav
+  bulk: true
+  expected:
+    scenario: Payment or double charge
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Sophie Morgan.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 98948053.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My payment failed on the website but the bank shows it has gone through. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Which card did you use?'
+  - 'C: The same debit card I always use for this.'
+  - 'A: What date does your bank show?'
+  - 'C: It shows the third, and there are two entries side by side.'
+  - 'A: Did you get a confirmation email?'
+  - 'C: I got one, but only for the first attempt.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 6'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 4'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 5'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 192'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I''ve found the extra payment and reversed it. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_094
+  file_name: syn_094.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: positive
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Rachel Cooper.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 43430556.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''d like to cancel my subscription, please. You''ve been great before, so I thought I''d ring.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: The system is a little slow this morning, bear with me.'
+  - 'C: That''s all right.'
+  - 'silence: 8'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 5'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Lovely, I appreciate you checking.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900461.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Perfect, I''m thrilled. Thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_095
+  file_name: syn_095.wav
+  bulk: true
+  expected:
+    scenario: Cancellation request
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Robert Hughes.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 75607583.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: January.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I want to end my contract, I''ve found a better deal elsewhere. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: Are you still within the minimum term?'
+  - 'C: I don''t think so, it''s been over two years.'
+  - 'A: May I ask what has prompted this?'
+  - 'C: The price went up and it doesn''t feel worth it.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 7'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve put the cancellation through as you asked. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_096
+  file_name: syn_096.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: resolved_on_call
+    severity: Critical
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Tom. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 92879113.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I sent the item back two weeks ago and the refund still hasn''t shown up. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It has cost me money and I''m thinking of going to other providers.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 3'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 5'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 104'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''ve released the refund to your card. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_097
+  file_name: syn_097.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: unresolved
+    severity: High
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s David Mitchell.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 97797010.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: There''s an item on this month''s invoice that I never asked for. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: This is the third time I''ve had to ring about it.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 43'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m sorry, I can''t change that from here today.'
+  - 'C: Okay, and what happens now?'
+  - 'A: There''s nothing more I can do on this call, though your reference is TCK-604594.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_098
+  file_name: syn_098.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: escalated
+    severity: Critical
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 47209609.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: July.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I sent the item back two weeks ago and the refund still hasn''t shown up. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: If this isn''t put right I''ll cancel and take it to the ombudsman.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Do you have the return reference?'
+  - 'C: I do, it''s on the slip in front of me.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 4'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 50'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-610629 and they''ll take it from here.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Oh, I''m so relieved, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_099
+  file_name: syn_099.wav
+  bulk: true
+  expected:
+    scenario: Refund status
+    outcome: callback_promised
+    severity: Critical
+    customer_mood: calm
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Anil Sharma.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 99012250.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I''m calling to find out where my refund has got to. I hope you can help me with it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: That money matters to me, I have rent to cover.'
+  - 'A: When did you send the item back?'
+  - 'C: On the second, and I kept the proof of postage.'
+  - 'A: Which way were you expecting it?'
+  - 'C: Back to the card I used at checkout.'
+  - 'A: I''m reading through the history now.'
+  - 'C: No problem, I''m here.'
+  - 'silence: 6'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 79'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Yes, that makes sense.'
+  - 'A: I need to check one thing with a colleague, so I''ll call you back tomorrow.'
+  - 'C: Okay, and what happens now?'
+  - 'A: Expect that callback by five, and your reference is TCK-457758.'
+  - 'A: Which email should the summary go to?'
+  - 'C: anil.sharma@example.com is fine.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Lovely, thanks a lot.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_100
+  file_name: syn_100.wav
+  bulk: true
+  expected:
+    scenario: Technical fault
+    outcome: resolved_on_call
+    severity: High
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Priya. Who do I have on the line?'
+  - 'C: It''s Hannah Wright.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 23317296.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: February.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: The router has a red light and there''s no internet at all. I''m a bit worried about it.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: It keeps happening and I can''t get any work done.'
+  - 'A: Are all your devices affected?'
+  - 'C: Every one of them, phones and the laptop.'
+  - 'A: Have you restarted the router?'
+  - 'C: Twice now, and it comes straight back to the same thing.'
+  - 'A: What colour are the lights?'
+  - 'C: Mostly green, but one of them blinks orange.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 4'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 3'
+  - 'A: One moment while I look into that for you.'
+  - 'silence: 15'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''ve refreshed the line from our side and it''s stable now. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Oh, I''m so relieved, thank you.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_101
+  file_name: syn_101.wav
+  bulk: true
+  expected:
+    scenario: Billing dispute
+    outcome: escalated
+    severity: High
+    customer_mood: frustrated
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Ravi. Who do I have on the line?'
+  - 'C: It''s Rachel Cooper.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 92472896.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: May.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: My latest bill is much higher than usual and I can''t see why from the breakdown. I''m honestly fed up with this.'
+  - 'A: I''m sorry to hear that. How much is this affecting you?'
+  - 'C: I''ve had this again and again all week.'
+  - 'A: Which line on the bill is it?'
+  - 'C: It''s the one near the bottom marked as a one off service fee.'
+  - 'A: Do you have the bill in front of you?'
+  - 'C: Yes, I''ve got it open on my laptop now.'
+  - 'A: Has anything changed at home recently?'
+  - 'C: Not that I know of, it''s the same as every month.'
+  - 'A: I''m checking the dates against what you''ve told me.'
+  - 'C: Okay.'
+  - 'silence: 8'
+  - 'A: Just so I have it right, this started recently?'
+  - 'C: Yes, within the last couple of weeks.'
+  - 'silence: 4'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 3'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 118'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Right. I''ve been through hoops already.'
+  - 'A: I''m not able to finish this myself, so I''ve raised it with our specialist team.'
+  - 'C: Okay, and what happens now?'
+  - 'A: They have your notes on TCK-373907 and they''ll take it from here.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900573.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Great, thank you, that''s a relief.'
+  - 'A: Thank you for calling, take care.'
+- call_id: syn_102
+  file_name: syn_102.wav
+  bulk: true
+  expected:
+    scenario: Plan or product change
+    outcome: resolved_on_call
+    severity: Low
+    customer_mood: anxious
+  lines:
+  - 'A: Thank you for calling customer care, you''re speaking with Aisha. Who do I have on the line?'
+  - 'C: It''s James Carter.'
+  - 'A: Thank you. Can I take your account number?'
+  - 'C: It''s 54593831.'
+  - 'A: And to confirm it''s you, what month is your date of birth?'
+  - 'C: April.'
+  - 'A: That''s confirmed, thank you. How can I help today?'
+  - 'C: I want to switch to the family option and add the extra line. I''m a bit worried about it.'
+  - 'A: How many people use the service at home?'
+  - 'C: There are four of us, mostly in the evenings.'
+  - 'A: Is there anything you''d like to keep?'
+  - 'C: I''d like to keep the same number if I can.'
+  - 'A: Let me just open your account notes while we talk.'
+  - 'C: Sure, take your time.'
+  - 'silence: 8'
+  - 'A: I''m going to put you on hold for a moment while I look into it.'
+  - 'music: 75'
+  - 'A: Thank you for holding.'
+  - 'A: I understand why you called, and here''s where we are with it.'
+  - 'C: Okay, I just want to be sure.'
+  - 'A: I''ve set the new plan to start on your next cycle. You should see that within a couple of days.'
+  - 'C: Okay, and what happens now?'
+  - 'A: So to sum up, that''s all sorted and confirmed on your account.'
+  - 'A: Is there a number we can reach you on?'
+  - 'C: 07700 900938.'
+  - 'A: Is there anything else I can help with today?'
+  - 'C: Oh, I''m so relieved, thank you.'
+  - 'A: Thank you for calling, take care.'

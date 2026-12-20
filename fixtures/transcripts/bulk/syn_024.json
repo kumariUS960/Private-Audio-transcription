@@ -1,0 +1,218 @@
+{
+  "call_id": "syn_024",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_024.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 285.62,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.64,
+      "end": 9.6,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Grace. Who do I have on the line?"
+    },
+    {
+      "start": 10.9,
+      "end": 12.31,
+      "speaker": 1,
+      "text": "It's Olivia Turner."
+    },
+    {
+      "start": 13.3,
+      "end": 16.7,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.75,
+      "end": 18.75,
+      "speaker": 1,
+      "text": "It's 77689802."
+    },
+    {
+      "start": 19.29,
+      "end": 24.69,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 26.03,
+      "end": 27.03,
+      "speaker": 1,
+      "text": "March."
+    },
+    {
+      "start": 28.13,
+      "end": 31.89,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.44,
+      "end": 41.66,
+      "speaker": 1,
+      "text": "I'm locked out of the app and the reset email never arrives. I'm honestly fed up with this."
+    },
+    {
+      "start": 42.53,
+      "end": 47.45,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.3,
+      "end": 52.41,
+      "speaker": 1,
+      "text": "I've had this again and again all week."
+    },
+    {
+      "start": 53.79,
+      "end": 57.7,
+      "speaker": 0,
+      "text": "Are you trying on a phone or a computer?"
+    },
+    {
+      "start": 58.22,
+      "end": 61.82,
+      "speaker": 1,
+      "text": "I've tried both, it's the same on each."
+    },
+    {
+      "start": 62.6,
+      "end": 65.35,
+      "speaker": 0,
+      "text": "Do you see an error message?"
+    },
+    {
+      "start": 66.1,
+      "end": 68.83,
+      "speaker": 1,
+      "text": "It only says something went wrong."
+    },
+    {
+      "start": 69.54,
+      "end": 73.49,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 74.43,
+      "end": 75.43,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 80.86,
+      "end": 84.51,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 85.48,
+      "end": 88.83,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 95.61,
+      "end": 101.68,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 102.28,
+      "end": 246.28,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 247.32,
+      "end": 248.93,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 249.56,
+      "end": 255.03,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 255.78,
+      "end": 258.61,
+      "speaker": 1,
+      "text": "Right. I've been through hoops already."
+    },
+    {
+      "start": 259.12,
+      "end": 263.34,
+      "speaker": 0,
+      "text": "I'm sorry, I can't change that from here today."
+    },
+    {
+      "start": 264.13,
+      "end": 266.56,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 267.26,
+      "end": 272.96,
+      "speaker": 0,
+      "text": "There's nothing more I can do on this call, though your reference is TCK-178616."
+    },
+    {
+      "start": 273.44,
+      "end": 277.63,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 278.29,
+      "end": 280.73,
+      "speaker": 1,
+      "text": "I'm still frustrated, but fine."
+    },
+    {
+      "start": 281.58,
+      "end": 284.12,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 144.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 69.5,
+    "customer_talk_s": 35.12
+  },
+  "redactions": {}
+}

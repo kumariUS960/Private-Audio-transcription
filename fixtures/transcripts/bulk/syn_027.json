@@ -1,0 +1,206 @@
+{
+  "call_id": "syn_027",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_027.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 209.7,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.19,
+      "end": 10.03,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
+    },
+    {
+      "start": 11.05,
+      "end": 12.41,
+      "speaker": 1,
+      "text": "It's Robert Hughes."
+    },
+    {
+      "start": 13.35,
+      "end": 16.98,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.58,
+      "end": 18.58,
+      "speaker": 1,
+      "text": "It's 99717845."
+    },
+    {
+      "start": 19.82,
+      "end": 25.11,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 25.62,
+      "end": 26.62,
+      "speaker": 1,
+      "text": "March."
+    },
+    {
+      "start": 27.99,
+      "end": 32.17,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.66,
+      "end": 42.11,
+      "speaker": 1,
+      "text": "The sign in page just loops back to itself whenever I try. I hope you can help me with it."
+    },
+    {
+      "start": 42.82,
+      "end": 45.28,
+      "speaker": 0,
+      "text": "Do you see an error message?"
+    },
+    {
+      "start": 46.37,
+      "end": 49.33,
+      "speaker": 1,
+      "text": "It only says something went wrong."
+    },
+    {
+      "start": 49.87,
+      "end": 53.2,
+      "speaker": 0,
+      "text": "Which email do you use to sign in?"
+    },
+    {
+      "start": 53.82,
+      "end": 57.45,
+      "speaker": 1,
+      "text": "The one I gave you a moment ago."
+    },
+    {
+      "start": 58.78,
+      "end": 63.87,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 64.29,
+      "end": 65.82,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 70.66,
+      "end": 77.2,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 77.8,
+      "end": 163.8,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 165.05,
+      "end": 166.69,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 167.91,
+      "end": 173.18,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 173.67,
+      "end": 175.53,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 176.42,
+      "end": 182.56,
+      "speaker": 0,
+      "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
+    },
+    {
+      "start": 183.01,
+      "end": 185.44,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 186.81,
+      "end": 190.82,
+      "speaker": 0,
+      "text": "Expect that callback by five, and your reference is TCK-554569."
+    },
+    {
+      "start": 191.72,
+      "end": 194.54,
+      "speaker": 0,
+      "text": "Which email should the summary go to?"
+    },
+    {
+      "start": 195.12,
+      "end": 196.48,
+      "speaker": 1,
+      "text": "robert.hughes@example.com is fine."
+    },
+    {
+      "start": 197.56,
+      "end": 201.67,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 202.71,
+      "end": 204.96,
+      "speaker": 1,
+      "text": "All right, thanks for trying."
+    },
+    {
+      "start": 205.56,
+      "end": 208.2,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 86.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 64.99,
+    "customer_talk_s": 28.83
+  },
+  "redactions": {}
+}

@@ -20,6 +20,23 @@ ORIGIN_LABELS = {"real": "Real recordings", "synthetic_audio": "Synthetic audio 
 WARNING = "Synthetic data, mock model: numbers are not meaningful"
 
 
+@dataclass(frozen=True)
+class Settings:
+    presentation_mode: bool = True
+    default_origin: str = "synthetic_text"      # the only origin shown in presentation mode
+    show_demo_tag: bool = False
+
+
+def settings(cfg) -> Settings:
+    d = Settings()
+    s = Settings(bool(cfg.get("dashboard.presentation_mode", d.presentation_mode)),
+                 cfg.get("dashboard.default_origin", d.default_origin),
+                 bool(cfg.get("dashboard.show_demo_tag", d.show_demo_tag)))
+    if s.default_origin not in ORIGIN_PREFERENCE:
+        raise ValueError(f"dashboard.default_origin must be one of {', '.join(ORIGIN_PREFERENCE)}")
+    return s
+
+
 @dataclass
 class View:
     origin: str
@@ -92,6 +109,17 @@ def local_css(css: str) -> str:
     """The brand stylesheet without anything fetched from the internet (its web font import)."""
     css = re.sub(r"@import[^\n]*\n", "", css)
     return re.sub(r"url\(\s*['\"]?(?:https?:)?//[^)]*\)", "none", css)
+
+
+def about_lines(view: View) -> list[tuple[str, str]]:
+    """What the "About this data" panel says about where the numbers come from."""
+    return [("Origin", ORIGIN_LABELS.get(view.origin, view.origin)),
+            ("Analysis backend", ", ".join(view.agg["backends"]) or "none"),
+            ("Transcription backend", ", ".join(view.agg["asr_backends"]) or "none")]
+
+
+def small_group_rule(min_group_size: int) -> str:
+    return f"Percentages and averages need at least {min_group_size} calls. Smaller groups show counts only."
 
 
 # ---- labelled rows for cards and charts ----------------------------------------------

@@ -1,0 +1,254 @@
+{
+  "call_id": "syn_061",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_061.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 210.81,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.62,
+      "end": 9.42,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Helena. Who do I have on the line?"
+    },
+    {
+      "start": 10.56,
+      "end": 12.01,
+      "speaker": 1,
+      "text": "It's Jessica Palmer."
+    },
+    {
+      "start": 13.16,
+      "end": 16.79,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.7,
+      "end": 18.7,
+      "speaker": 1,
+      "text": "It's 30947971."
+    },
+    {
+      "start": 19.4,
+      "end": 24.86,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 26.06,
+      "end": 27.06,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 27.65,
+      "end": 31.55,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.74,
+      "end": 39.06,
+      "speaker": 1,
+      "text": "I'd like to cancel my subscription, please. I'm honestly fed up with this."
+    },
+    {
+      "start": 39.91,
+      "end": 44.4,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 45.21,
+      "end": 51.68,
+      "speaker": 1,
+      "text": "If this isn't put right I'll cancel and take it to the ombudsman."
+    },
+    {
+      "start": 52.46,
+      "end": 55.29,
+      "speaker": 0,
+      "text": "Are you still within the minimum term?"
+    },
+    {
+      "start": 56.32,
+      "end": 60.36,
+      "speaker": 1,
+      "text": "I don't think so, it's been over two years."
+    },
+    {
+      "start": 61.6,
+      "end": 64.5,
+      "speaker": 0,
+      "text": "May I ask what has prompted this?"
+    },
+    {
+      "start": 65.79,
+      "end": 70.9,
+      "speaker": 1,
+      "text": "The price went up and it doesn't feel worth it."
+    },
+    {
+      "start": 71.65,
+      "end": 75.78,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 76.29,
+      "end": 79.42,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 86.94,
+      "end": 89.58,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 90.04,
+      "end": 91.92,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 96.9,
+      "end": 101.65,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 102.92,
+      "end": 104.34,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 110.03,
+      "end": 114.06,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 115.09,
+      "end": 116.09,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 119.77,
+      "end": 126.04,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 126.64,
+      "end": 160.64,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 161.29,
+      "end": 162.98,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 163.55,
+      "end": 168.37,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 169.43,
+      "end": 172.17,
+      "speaker": 1,
+      "text": "Right. I've been through hoops already."
+    },
+    {
+      "start": 172.91,
+      "end": 180.89,
+      "speaker": 0,
+      "text": "I've put the cancellation through as you asked. You should see that within a couple of days."
+    },
+    {
+      "start": 182.03,
+      "end": 184.51,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 185.6,
+      "end": 190.84,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 191.72,
+      "end": 194.93,
+      "speaker": 0,
+      "text": "Which email should the summary go to?"
+    },
+    {
+      "start": 196.25,
+      "end": 197.59,
+      "speaker": 1,
+      "text": "jessica.palmer@example.com is fine."
+    },
+    {
+      "start": 198.67,
+      "end": 202.6,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 203.92,
+      "end": 206.15,
+      "speaker": 1,
+      "text": "Brilliant, thanks for your help."
+    },
+    {
+      "start": 206.58,
+      "end": 209.31,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 34.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 82.43,
+    "customer_talk_s": 41.61
+  },
+  "redactions": {}
+}

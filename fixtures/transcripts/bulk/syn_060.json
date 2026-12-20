@@ -1,0 +1,242 @@
+{
+  "call_id": "syn_060",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_060.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 355.31,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.54,
+      "end": 9.57,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Tom. Who do I have on the line?"
+    },
+    {
+      "start": 10.51,
+      "end": 11.97,
+      "speaker": 1,
+      "text": "It's Laura Bennett."
+    },
+    {
+      "start": 13.29,
+      "end": 16.55,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.68,
+      "end": 18.68,
+      "speaker": 1,
+      "text": "It's 97946397."
+    },
+    {
+      "start": 19.45,
+      "end": 24.53,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 25.6,
+      "end": 26.6,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 27.49,
+      "end": 31.64,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.56,
+      "end": 41.84,
+      "speaker": 1,
+      "text": "You've taken my money on the wrong date, before the direct debit was due. I'm a bit worried about it."
+    },
+    {
+      "start": 42.58,
+      "end": 47.7,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.15,
+      "end": 54.37,
+      "speaker": 1,
+      "text": "It has cost me money and I'm thinking of going to other providers."
+    },
+    {
+      "start": 54.79,
+      "end": 57.23,
+      "speaker": 0,
+      "text": "Did you get a confirmation email?"
+    },
+    {
+      "start": 58.49,
+      "end": 63.03,
+      "speaker": 1,
+      "text": "I got one, but only for the first attempt."
+    },
+    {
+      "start": 64.28,
+      "end": 66.87,
+      "speaker": 0,
+      "text": "What date does your bank show?"
+    },
+    {
+      "start": 67.95,
+      "end": 73.75,
+      "speaker": 1,
+      "text": "It shows the third, and there are two entries side by side."
+    },
+    {
+      "start": 74.51,
+      "end": 78.19,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 79.12,
+      "end": 82.59,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 86.18,
+      "end": 91.2,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 91.66,
+      "end": 93.19,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 101.62,
+      "end": 106.15,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 107.46,
+      "end": 109.5,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 113.43,
+      "end": 119.82,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 120.42,
+      "end": 303.42,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 304.33,
+      "end": 306.02,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 307.19,
+      "end": 311.99,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 312.83,
+      "end": 316.09,
+      "speaker": 1,
+      "text": "Okay, I just want to be sure."
+    },
+    {
+      "start": 317.03,
+      "end": 323.09,
+      "speaker": 0,
+      "text": "I'm not able to finish this myself, so I've raised it with our specialist team."
+    },
+    {
+      "start": 324.04,
+      "end": 326.59,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 327.41,
+      "end": 332.91,
+      "speaker": 0,
+      "text": "They have your notes on TCK-649742 and they'll take it from here."
+    },
+    {
+      "start": 333.43,
+      "end": 336.36,
+      "speaker": 0,
+      "text": "Which email should the summary go to?"
+    },
+    {
+      "start": 337.6,
+      "end": 338.96,
+      "speaker": 1,
+      "text": "laura.bennett@example.com is fine."
+    },
+    {
+      "start": 340.31,
+      "end": 344.4,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 345.58,
+      "end": 349.65,
+      "speaker": 1,
+      "text": "All right, but I am worried about it."
+    },
+    {
+      "start": 351.02,
+      "end": 353.81,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 183.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 77.15,
+    "customer_talk_s": 47.58
+  },
+  "redactions": {}
+}

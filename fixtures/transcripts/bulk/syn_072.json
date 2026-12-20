@@ -1,0 +1,230 @@
+{
+  "call_id": "syn_072",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_072.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 211.62,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.19,
+      "end": 9.94,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Aisha. Who do I have on the line?"
+    },
+    {
+      "start": 10.47,
+      "end": 11.85,
+      "speaker": 1,
+      "text": "It's Charlotte Reed."
+    },
+    {
+      "start": 12.98,
+      "end": 16.65,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.48,
+      "end": 18.48,
+      "speaker": 1,
+      "text": "It's 57306866."
+    },
+    {
+      "start": 19.69,
+      "end": 25.13,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 25.87,
+      "end": 26.87,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 27.49,
+      "end": 31.4,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.7,
+      "end": 42.95,
+      "speaker": 1,
+      "text": "There's an item on this month's invoice that I never asked for. I hope you can help me with it."
+    },
+    {
+      "start": 43.56,
+      "end": 48.09,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 49.26,
+      "end": 53.36,
+      "speaker": 1,
+      "text": "It still partly works, so it isn't urgent today."
+    },
+    {
+      "start": 53.92,
+      "end": 56.83,
+      "speaker": 0,
+      "text": "Which line on the bill is it?"
+    },
+    {
+      "start": 57.53,
+      "end": 63.43,
+      "speaker": 1,
+      "text": "It's the one near the bottom marked as a one off service fee."
+    },
+    {
+      "start": 64.21,
+      "end": 68.13,
+      "speaker": 0,
+      "text": "Do you have the bill in front of you?"
+    },
+    {
+      "start": 69.46,
+      "end": 73.8,
+      "speaker": 1,
+      "text": "Yes, I've got it open on my laptop now."
+    },
+    {
+      "start": 75.05,
+      "end": 77.66,
+      "speaker": 0,
+      "text": "Has anything changed at home recently?"
+    },
+    {
+      "start": 78.81,
+      "end": 83.65,
+      "speaker": 1,
+      "text": "Not that I know of, it's the same as every month."
+    },
+    {
+      "start": 85.05,
+      "end": 88.75,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 89.75,
+      "end": 93.02,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 98.24,
+      "end": 105.14,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 105.74,
+      "end": 163.74,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 164.52,
+      "end": 166.32,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 166.85,
+      "end": 172.0,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 172.68,
+      "end": 174.73,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 175.89,
+      "end": 179.93,
+      "speaker": 0,
+      "text": "I'm sorry, I can't change that from here today."
+    },
+    {
+      "start": 181.31,
+      "end": 183.83,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 184.81,
+      "end": 191.1,
+      "speaker": 0,
+      "text": "There's nothing more I can do on this call, though your reference is TCK-929843."
+    },
+    {
+      "start": 191.97,
+      "end": 195.69,
+      "speaker": 0,
+      "text": "Is there a number we can reach you on?"
+    },
+    {
+      "start": 196.75,
+      "end": 197.75,
+      "speaker": 1,
+      "text": "07700 900959."
+    },
+    {
+      "start": 199.07,
+      "end": 202.93,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 203.67,
+      "end": 206.14,
+      "speaker": 1,
+      "text": "Okay. I'll wait to hear."
+    },
+    {
+      "start": 207.43,
+      "end": 210.12,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 58.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 72.89,
+    "customer_talk_s": 44.12
+  },
+  "redactions": {}
+}

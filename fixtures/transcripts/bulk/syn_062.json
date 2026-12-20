@@ -1,0 +1,212 @@
+{
+  "call_id": "syn_062",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_062.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 140.36,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.67,
+      "end": 9.26,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 10.31,
+      "end": 11.77,
+      "speaker": 1,
+      "text": "It's Rachel Cooper."
+    },
+    {
+      "start": 12.47,
+      "end": 15.83,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.69,
+      "end": 17.7,
+      "speaker": 1,
+      "text": "It's 92708347."
+    },
+    {
+      "start": 18.46,
+      "end": 23.63,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.23,
+      "end": 25.23,
+      "speaker": 1,
+      "text": "May."
+    },
+    {
+      "start": 25.77,
+      "end": 29.42,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 30.6,
+      "end": 39.37,
+      "speaker": 1,
+      "text": "The parcel tracking has said dispatched for over a week now. I hope you can help me with it."
+    },
+    {
+      "start": 40.47,
+      "end": 45.33,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 46.45,
+      "end": 51.38,
+      "speaker": 1,
+      "text": "It keeps happening and I can't get any work done."
+    },
+    {
+      "start": 52.78,
+      "end": 55.56,
+      "speaker": 0,
+      "text": "Did the courier leave a card?"
+    },
+    {
+      "start": 56.84,
+      "end": 60.78,
+      "speaker": 1,
+      "text": "No card, no text, nothing through the door."
+    },
+    {
+      "start": 61.56,
+      "end": 65.27,
+      "speaker": 0,
+      "text": "Is the delivery address the one on your account?"
+    },
+    {
+      "start": 66.36,
+      "end": 69.5,
+      "speaker": 1,
+      "text": "Yes, it's the same address as always."
+    },
+    {
+      "start": 69.95,
+      "end": 73.01,
+      "speaker": 0,
+      "text": "Is anyone usually home in the daytime?"
+    },
+    {
+      "start": 73.42,
+      "end": 76.96,
+      "speaker": 1,
+      "text": "Yes, I work from home most days."
+    },
+    {
+      "start": 77.48,
+      "end": 79.89,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 81.01,
+      "end": 82.84,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 88.52,
+      "end": 92.16,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 93.51,
+      "end": 96.73,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 102.88,
+      "end": 108.43,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 109.13,
+      "end": 111.12,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 112.34,
+      "end": 119.23,
+      "speaker": 0,
+      "text": "I'm not able to finish this myself, so I've raised it with our specialist team."
+    },
+    {
+      "start": 120.15,
+      "end": 122.52,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 123.24,
+      "end": 128.24,
+      "speaker": 0,
+      "text": "They have your notes on TCK-348302 and they'll take it from here."
+    },
+    {
+      "start": 129.06,
+      "end": 133.2,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 133.87,
+      "end": 135.31,
+      "speaker": 1,
+      "text": "Perfect, thank you."
+    },
+    {
+      "start": 136.08,
+      "end": 138.86,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 64.59,
+    "customer_talk_s": 38.64
+  },
+  "redactions": {}
+}

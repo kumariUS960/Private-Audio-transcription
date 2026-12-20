@@ -1,0 +1,212 @@
+{
+  "call_id": "syn_079",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_079.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 140.02,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.99,
+      "end": 8.83,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 9.24,
+      "end": 10.67,
+      "speaker": 1,
+      "text": "It's Mohammed Khan."
+    },
+    {
+      "start": 12.07,
+      "end": 15.63,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.19,
+      "end": 17.21,
+      "speaker": 1,
+      "text": "It's 94660671."
+    },
+    {
+      "start": 18.42,
+      "end": 23.97,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 25.31,
+      "end": 26.31,
+      "speaker": 1,
+      "text": "March."
+    },
+    {
+      "start": 27.11,
+      "end": 31.2,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.53,
+      "end": 42.79,
+      "speaker": 1,
+      "text": "I sent the item back two weeks ago and the refund still hasn't shown up. I hope you can help me with it."
+    },
+    {
+      "start": 43.2,
+      "end": 47.69,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.26,
+      "end": 54.74,
+      "speaker": 1,
+      "text": "It has cost me money and I'm thinking of going to other providers."
+    },
+    {
+      "start": 55.43,
+      "end": 58.16,
+      "speaker": 0,
+      "text": "Do you have the return reference?"
+    },
+    {
+      "start": 59.56,
+      "end": 64.17,
+      "speaker": 1,
+      "text": "I do, it's on the slip in front of me."
+    },
+    {
+      "start": 65.32,
+      "end": 68.24,
+      "speaker": 0,
+      "text": "When did you send the item back?"
+    },
+    {
+      "start": 69.0,
+      "end": 73.67,
+      "speaker": 1,
+      "text": "On the second, and I kept the proof of postage."
+    },
+    {
+      "start": 74.52,
+      "end": 78.25,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 79.05,
+      "end": 80.05,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 83.48,
+      "end": 88.09,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 89.1,
+      "end": 90.42,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 96.68,
+      "end": 101.89,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 103.27,
+      "end": 105.09,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 106.45,
+      "end": 112.77,
+      "speaker": 0,
+      "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
+    },
+    {
+      "start": 113.65,
+      "end": 115.85,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 116.47,
+      "end": 120.53,
+      "speaker": 0,
+      "text": "Expect that callback by five, and your reference is TCK-788201."
+    },
+    {
+      "start": 121.62,
+      "end": 125.72,
+      "speaker": 0,
+      "text": "Is there a number we can reach you on?"
+    },
+    {
+      "start": 126.71,
+      "end": 127.71,
+      "speaker": 1,
+      "text": "07700 900470."
+    },
+    {
+      "start": 128.9,
+      "end": 132.9,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 133.53,
+      "end": 134.9,
+      "speaker": 1,
+      "text": "Perfect, thank you."
+    },
+    {
+      "start": 135.98,
+      "end": 138.52,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 0.0,
+    "hold_method": "none",
+    "agent_talk_s": 64.75,
+    "customer_talk_s": 38.18
+  },
+  "redactions": {}
+}

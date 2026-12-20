@@ -15,8 +15,10 @@ from call_analytics.schemas import transcript_errors
 from call_analytics.stats import call_stats
 
 FIXTURES = REPO_ROOT / "fixtures" / "transcripts"
-FILES = sorted(FIXTURES.glob("*.json"))
-DIALOGUES = yaml.safe_load((REPO_ROOT / "fixtures" / "dialogues.yaml").read_text())
+FILES = sorted(FIXTURES.glob("*.json"))                       # the 12 hand-written calls
+BULK = sorted((FIXTURES / "bulk").glob("*.json"))             # generated, to fill the dashboard
+ALL_DIALOGUES = yaml.safe_load((REPO_ROOT / "fixtures" / "dialogues.yaml").read_text())
+DIALOGUES = [d for d in ALL_DIALOGUES if not d.get("bulk")]
 CFG = load_config()
 TAGS = CFG.get("non_speech_tags")
 # Placeholder scenario list from the brief (section 7). M5 moves it to config/scenarios.yaml.
@@ -129,6 +131,25 @@ def test_fixtures_are_up_to_date_with_dialogues():
     assert r.returncode == 0, r.stderr
 
 
+def test_generated_calls_are_valid_and_spread():
+    generated = [d for d in ALL_DIALOGUES if d.get("bulk")]
+    assert len(BULK) == len(generated) == 90
+    assert [d["call_id"] for d in generated] == [f.stem for f in BULK]
+    for f in BULK:
+        doc = load(f)
+        assert transcript_errors(doc, TAGS) == [] and doc["synthetic"] is True
+        assert "expected" not in f.read_text(encoding="utf-8") and "resolved_on_call" not in f.read_text(encoding="utf-8")
+    by_scenario = {}
+    for d in ALL_DIALOGUES:
+        by_scenario[d["expected"]["scenario"]] = by_scenario.get(d["expected"]["scenario"], 0) + 1
+    assert set(by_scenario) <= SCENARIOS
+    assert sum(n >= 5 for s, n in by_scenario.items() if s != "Other") == 10
+    for key, values in (("outcome", OUTCOMES), ("severity", {"Critical", "High", "Medium", "Low"})):
+        assert {d["expected"][key] for d in generated} == values
+    holds = [load(f)["stats"]["hold_time_s"] for f in BULK]
+    assert 15 <= sum(h == 0 for h in holds) and sum(h > 120 for h in holds) >= 8
+
+
 # ---- the validator catches broken transcripts ----------------------------------
 GOOD = load(FILES[0])
 
@@ -190,7 +211,9 @@ def test_cli_from_fixtures(make_config, tmp_path, capsys):
     cfg_file = tmp_path / "cfg.yaml"
     cfg_file.write_text(yaml.safe_dump(make_config().data))
     assert main(["ingest", "--from-fixtures", "--config", str(cfg_file)]) == 0
-    assert "added 12" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "added 12" in out and f"added {len(BULK)}" in out
     assert main(["status", "--config", str(cfg_file)]) == 0
     out = capsys.readouterr().out
-    assert "transcribed  12" in out and "synthetic transcripts (fixtures): 12" in out
+    total = 12 + len(BULK)
+    assert f"transcribed  {total}" in out and f"synthetic transcripts (fixtures): {total}" in out

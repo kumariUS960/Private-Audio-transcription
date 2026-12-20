@@ -1,0 +1,194 @@
+{
+  "call_id": "syn_057",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_057.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 142.81,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.07,
+      "end": 9.24,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
+    },
+    {
+      "start": 10.45,
+      "end": 11.81,
+      "speaker": 1,
+      "text": "It's William Foster."
+    },
+    {
+      "start": 12.97,
+      "end": 16.27,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.06,
+      "end": 18.07,
+      "speaker": 1,
+      "text": "It's 36826227."
+    },
+    {
+      "start": 18.56,
+      "end": 23.44,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.29,
+      "end": 25.29,
+      "speaker": 1,
+      "text": "January."
+    },
+    {
+      "start": 26.48,
+      "end": 30.25,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 30.78,
+      "end": 39.92,
+      "speaker": 1,
+      "text": "The signal has been terrible since the weekend and calls cut off. I hope you can help me with it."
+    },
+    {
+      "start": 40.7,
+      "end": 45.52,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 46.68,
+      "end": 51.92,
+      "speaker": 1,
+      "text": "I can work round it for now, but it's a nuisance."
+    },
+    {
+      "start": 52.44,
+      "end": 54.46,
+      "speaker": 0,
+      "text": "What colour are the lights?"
+    },
+    {
+      "start": 55.69,
+      "end": 59.4,
+      "speaker": 1,
+      "text": "Mostly green, but one of them blinks orange."
+    },
+    {
+      "start": 60.41,
+      "end": 62.66,
+      "speaker": 0,
+      "text": "Are all your devices affected?"
+    },
+    {
+      "start": 64.03,
+      "end": 67.88,
+      "speaker": 1,
+      "text": "Every one of them, phones and the laptop."
+    },
+    {
+      "start": 68.74,
+      "end": 71.55,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 72.66,
+      "end": 74.62,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 80.24,
+      "end": 84.37,
+      "speaker": 0,
+      "text": "One moment while I look into that for you."
+    },
+    {
+      "start": 105.73,
+      "end": 111.11,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 111.94,
+      "end": 113.86,
+      "speaker": 1,
+      "text": "Yes, that makes sense."
+    },
+    {
+      "start": 114.76,
+      "end": 121.01,
+      "speaker": 0,
+      "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
+    },
+    {
+      "start": 122.19,
+      "end": 124.44,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 125.18,
+      "end": 129.57,
+      "speaker": 0,
+      "text": "Expect that callback by five, and your reference is TCK-656771."
+    },
+    {
+      "start": 130.44,
+      "end": 134.48,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 135.29,
+      "end": 137.55,
+      "speaker": 1,
+      "text": "All right, thanks for trying."
+    },
+    {
+      "start": 138.85,
+      "end": 141.31,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 21.36,
+    "hold_method": "both_silent",
+    "agent_talk_s": 57.67,
+    "customer_talk_s": 33.7
+  },
+  "redactions": {}
+}

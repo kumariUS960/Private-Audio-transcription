@@ -129,6 +129,7 @@ python -m call_analytics aggregates                        # dashboard numbers w
 python -m call_analytics aggregates --origin real --json   # only real calls; --scenario NAME lists a bar's calls
 python -m call_analytics aggregates --backend mock-llm      # only calls analysed by one backend
 streamlit run app/dashboard/dashboard.py                    # dashboard on http://127.0.0.1:8502
+                                                            # config dashboard.presentation_mode: false for the sidebar view
 python -m pytest call_analytics/tests
 ```
 

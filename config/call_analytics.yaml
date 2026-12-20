@@ -64,6 +64,12 @@ analysis:
 aggregates:
   min_group_size: 5                  # groups smaller than this show counts only, no percentage or average
 
+# The dashboard (app/dashboard/dashboard.py)
+dashboard:
+  presentation_mode: true            # clean page for showing: no sidebar or warnings; details under "About this data"
+  default_origin: synthetic_text     # presentation mode shows only this origin: real, synthetic_audio, synthetic_text
+  show_demo_tag: false               # true: a small "Demo data" pill when the data is synthetic or a model is mock
+
 # Redaction (M3): Microsoft Presidio plus our own recognisers. Found details are replaced by
 # their type, e.g. <PERSON>. Raw transcripts stay in paths.raw_transcripts; redacted ones go to
 # paths.transcripts, and every later stage reads only those.

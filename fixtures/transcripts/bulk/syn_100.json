@@ -1,0 +1,218 @@
+{
+  "call_id": "syn_100",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_100.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 160.41,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 1.73,
+      "end": 9.67,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
+    },
+    {
+      "start": 10.15,
+      "end": 11.53,
+      "speaker": 1,
+      "text": "It's Hannah Wright."
+    },
+    {
+      "start": 12.34,
+      "end": 15.81,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.59,
+      "end": 17.59,
+      "speaker": 1,
+      "text": "It's 23317296."
+    },
+    {
+      "start": 18.65,
+      "end": 23.69,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.15,
+      "end": 25.15,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 26.48,
+      "end": 30.53,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 31.3,
+      "end": 39.85,
+      "speaker": 1,
+      "text": "The router has a red light and there's no internet at all. I'm a bit worried about it."
+    },
+    {
+      "start": 40.97,
+      "end": 45.54,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 46.93,
+      "end": 51.72,
+      "speaker": 1,
+      "text": "It keeps happening and I can't get any work done."
+    },
+    {
+      "start": 52.63,
+      "end": 54.82,
+      "speaker": 0,
+      "text": "Are all your devices affected?"
+    },
+    {
+      "start": 55.73,
+      "end": 59.29,
+      "speaker": 1,
+      "text": "Every one of them, phones and the laptop."
+    },
+    {
+      "start": 59.76,
+      "end": 61.97,
+      "speaker": 0,
+      "text": "Have you restarted the router?"
+    },
+    {
+      "start": 62.69,
+      "end": 68.35,
+      "speaker": 1,
+      "text": "Twice now, and it comes straight back to the same thing."
+    },
+    {
+      "start": 69.72,
+      "end": 71.96,
+      "speaker": 0,
+      "text": "What colour are the lights?"
+    },
+    {
+      "start": 72.95,
+      "end": 76.55,
+      "speaker": 1,
+      "text": "Mostly green, but one of them blinks orange."
+    },
+    {
+      "start": 77.94,
+      "end": 82.34,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 83.36,
+      "end": 85.35,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 89.96,
+      "end": 93.98,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 95.06,
+      "end": 96.06,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 100.04,
+      "end": 103.88,
+      "speaker": 0,
+      "text": "One moment while I look into that for you."
+    },
+    {
+      "start": 119.91,
+      "end": 124.76,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 125.85,
+      "end": 129.2,
+      "speaker": 1,
+      "text": "Okay, I just want to be sure."
+    },
+    {
+      "start": 129.72,
+      "end": 138.08,
+      "speaker": 0,
+      "text": "I've refreshed the line from our side and it's stable now. You should see that within a couple of days."
+    },
+    {
+      "start": 138.68,
+      "end": 141.14,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 142.2,
+      "end": 147.24,
+      "speaker": 0,
+      "text": "So to sum up, that's all sorted and confirmed on your account."
+    },
+    {
+      "start": 148.34,
+      "end": 152.31,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 152.74,
+      "end": 155.79,
+      "speaker": 1,
+      "text": "Oh, I'm so relieved, thank you."
+    },
+    {
+      "start": 156.42,
+      "end": 158.91,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 16.03,
+    "hold_method": "both_silent",
+    "agent_talk_s": 68.68,
+    "customer_talk_s": 41.39
+  },
+  "redactions": {}
+}

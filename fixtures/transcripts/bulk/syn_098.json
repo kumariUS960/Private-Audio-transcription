@@ -1,0 +1,218 @@
+{
+  "call_id": "syn_098",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_098.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 193.54,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.04,
+      "end": 9.02,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
+    },
+    {
+      "start": 10.2,
+      "end": 11.74,
+      "speaker": 1,
+      "text": "It's Anil Sharma."
+    },
+    {
+      "start": 12.63,
+      "end": 16.34,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 17.07,
+      "end": 18.07,
+      "speaker": 1,
+      "text": "It's 47209609."
+    },
+    {
+      "start": 19.27,
+      "end": 24.48,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 25.62,
+      "end": 26.62,
+      "speaker": 1,
+      "text": "July."
+    },
+    {
+      "start": 27.17,
+      "end": 31.06,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.02,
+      "end": 41.81,
+      "speaker": 1,
+      "text": "I sent the item back two weeks ago and the refund still hasn't shown up. I'm a bit worried about it."
+    },
+    {
+      "start": 42.27,
+      "end": 47.04,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 48.11,
+      "end": 54.03,
+      "speaker": 1,
+      "text": "If this isn't put right I'll cancel and take it to the ombudsman."
+    },
+    {
+      "start": 55.0,
+      "end": 57.85,
+      "speaker": 0,
+      "text": "When did you send the item back?"
+    },
+    {
+      "start": 58.95,
+      "end": 63.73,
+      "speaker": 1,
+      "text": "On the second, and I kept the proof of postage."
+    },
+    {
+      "start": 64.35,
+      "end": 67.09,
+      "speaker": 0,
+      "text": "Do you have the return reference?"
+    },
+    {
+      "start": 67.62,
+      "end": 72.16,
+      "speaker": 1,
+      "text": "I do, it's on the slip in front of me."
+    },
+    {
+      "start": 73.36,
+      "end": 75.98,
+      "speaker": 0,
+      "text": "Which way were you expecting it?"
+    },
+    {
+      "start": 77.22,
+      "end": 80.98,
+      "speaker": 1,
+      "text": "Back to the card I used at checkout."
+    },
+    {
+      "start": 81.66,
+      "end": 85.63,
+      "speaker": 0,
+      "text": "I'm checking the dates against what you've told me."
+    },
+    {
+      "start": 86.91,
+      "end": 87.91,
+      "speaker": 1,
+      "text": "Okay."
+    },
+    {
+      "start": 93.06,
+      "end": 100.02,
+      "speaker": 0,
+      "text": "I'm going to put you on hold for a moment while I look into it."
+    },
+    {
+      "start": 100.62,
+      "end": 150.62,
+      "speaker": null,
+      "text": "[Music]"
+    },
+    {
+      "start": 151.74,
+      "end": 153.51,
+      "speaker": 0,
+      "text": "Thank you for holding."
+    },
+    {
+      "start": 153.98,
+      "end": 158.96,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 159.98,
+      "end": 163.21,
+      "speaker": 1,
+      "text": "Okay, I just want to be sure."
+    },
+    {
+      "start": 164.09,
+      "end": 170.97,
+      "speaker": 0,
+      "text": "I'm not able to finish this myself, so I've raised it with our specialist team."
+    },
+    {
+      "start": 171.62,
+      "end": 173.84,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 174.97,
+      "end": 180.48,
+      "speaker": 0,
+      "text": "They have your notes on TCK-610629 and they'll take it from here."
+    },
+    {
+      "start": 181.1,
+      "end": 184.98,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 185.56,
+      "end": 188.28,
+      "speaker": 1,
+      "text": "Oh, I'm so relieved, thank you."
+    },
+    {
+      "start": 189.44,
+      "end": 192.04,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 50.0,
+    "hold_method": "music_tags",
+    "agent_talk_s": 69.32,
+    "customer_talk_s": 41.5
+  },
+  "redactions": {}
+}

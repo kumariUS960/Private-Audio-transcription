@@ -30,7 +30,7 @@ def test_scores_against_expected_labels(tmp_path):
     assert rep.other_share == 2 / 3 and len(rep.scenarios_seen) == 3
     assert rep.accuracy("outcome") == 0.5 and rep.accuracy("severity") == 0.5 and rep.accuracy("mood") == 1.0
     assert rep.rows[0]["severity"]["got"] == "Medium"                  # the most severe problem counts
-    assert len(rep.missing) == 10 and (rep.quotes_found, rep.quotes_total, rep.flagged) == (6, 8, 2)
+    assert len(rep.missing) == 100 and (rep.quotes_found, rep.quotes_total, rep.flagged) == (6, 8, 2)
     text = rep.markdown()
     assert "| outcome | 1 / 2 | 50% |" in text and "| scenario | 1 / 2 | 50% |" in text
     assert "Calls in Other: 2 / 3 (67%)" in text and "**escalated / unresolved**" in text

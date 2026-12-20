@@ -1,0 +1,242 @@
+{
+  "call_id": "syn_044",
+  "synthetic": true,
+  "source": {
+    "type": "fixture",
+    "file_name": "syn_044.wav",
+    "sha256": null
+  },
+  "audio": {
+    "duration_s": 191.69,
+    "channels": 2,
+    "sample_rate_hz": 8000
+  },
+  "processing": {
+    "asr_model": "synthetic-fixture",
+    "transcription_mode": "fixture",
+    "hotwords_version": null,
+    "redaction": null,
+    "processed_at": "2026-12-16T00:00:00Z"
+  },
+  "speakers": [
+    {
+      "id": 0,
+      "role": "agent",
+      "role_source": "channel",
+      "channel": 0
+    },
+    {
+      "id": 1,
+      "role": "customer",
+      "role_source": "channel",
+      "channel": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 2.04,
+      "end": 8.96,
+      "speaker": 0,
+      "text": "Thank you for calling customer care, you're speaking with Ravi. Who do I have on the line?"
+    },
+    {
+      "start": 9.42,
+      "end": 10.84,
+      "speaker": 1,
+      "text": "It's Charlotte Reed."
+    },
+    {
+      "start": 12.05,
+      "end": 15.78,
+      "speaker": 0,
+      "text": "Thank you. Can I take your account number?"
+    },
+    {
+      "start": 16.76,
+      "end": 17.76,
+      "speaker": 1,
+      "text": "It's 21672552."
+    },
+    {
+      "start": 18.76,
+      "end": 23.93,
+      "speaker": 0,
+      "text": "And to confirm it's you, what month is your date of birth?"
+    },
+    {
+      "start": 24.99,
+      "end": 25.99,
+      "speaker": 1,
+      "text": "February."
+    },
+    {
+      "start": 26.82,
+      "end": 30.67,
+      "speaker": 0,
+      "text": "That's confirmed, thank you. How can I help today?"
+    },
+    {
+      "start": 32.05,
+      "end": 38.43,
+      "speaker": 1,
+      "text": "My broadband keeps dropping out every evening. I'm really not happy, to be honest."
+    },
+    {
+      "start": 39.01,
+      "end": 44.12,
+      "speaker": 0,
+      "text": "I'm sorry to hear that. How much is this affecting you?"
+    },
+    {
+      "start": 45.3,
+      "end": 49.87,
+      "speaker": 1,
+      "text": "It still partly works, so it isn't urgent today."
+    },
+    {
+      "start": 50.67,
+      "end": 52.98,
+      "speaker": 0,
+      "text": "What colour are the lights?"
+    },
+    {
+      "start": 54.23,
+      "end": 58.07,
+      "speaker": 1,
+      "text": "Mostly green, but one of them blinks orange."
+    },
+    {
+      "start": 58.64,
+      "end": 60.81,
+      "speaker": 0,
+      "text": "Are all your devices affected?"
+    },
+    {
+      "start": 62.04,
+      "end": 65.93,
+      "speaker": 1,
+      "text": "Every one of them, phones and the laptop."
+    },
+    {
+      "start": 67.15,
+      "end": 69.19,
+      "speaker": 0,
+      "text": "Have you restarted the router?"
+    },
+    {
+      "start": 70.47,
+      "end": 75.98,
+      "speaker": 1,
+      "text": "Twice now, and it comes straight back to the same thing."
+    },
+    {
+      "start": 77.35,
+      "end": 82.04,
+      "speaker": 0,
+      "text": "The system is a little slow this morning, bear with me."
+    },
+    {
+      "start": 82.99,
+      "end": 84.44,
+      "speaker": 1,
+      "text": "That's all right."
+    },
+    {
+      "start": 89.27,
+      "end": 93.62,
+      "speaker": 0,
+      "text": "Let me just open your account notes while we talk."
+    },
+    {
+      "start": 94.79,
+      "end": 96.64,
+      "speaker": 1,
+      "text": "Sure, take your time."
+    },
+    {
+      "start": 102.74,
+      "end": 106.78,
+      "speaker": 0,
+      "text": "Just so I have it right, this started recently?"
+    },
+    {
+      "start": 108.06,
+      "end": 111.39,
+      "speaker": 1,
+      "text": "Yes, within the last couple of weeks."
+    },
+    {
+      "start": 119.2,
+      "end": 121.96,
+      "speaker": 0,
+      "text": "I'm reading through the history now."
+    },
+    {
+      "start": 122.85,
+      "end": 124.68,
+      "speaker": 1,
+      "text": "No problem, I'm here."
+    },
+    {
+      "start": 129.42,
+      "end": 133.35,
+      "speaker": 0,
+      "text": "One moment while I look into that for you."
+    },
+    {
+      "start": 153.16,
+      "end": 158.74,
+      "speaker": 0,
+      "text": "I understand why you called, and here's where we are with it."
+    },
+    {
+      "start": 159.55,
+      "end": 162.69,
+      "speaker": 1,
+      "text": "That's not really good enough, is it."
+    },
+    {
+      "start": 163.9,
+      "end": 170.93,
+      "speaker": 0,
+      "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
+    },
+    {
+      "start": 171.45,
+      "end": 173.7,
+      "speaker": 1,
+      "text": "Okay, and what happens now?"
+    },
+    {
+      "start": 174.89,
+      "end": 179.05,
+      "speaker": 0,
+      "text": "Expect that callback by five, and your reference is TCK-504170."
+    },
+    {
+      "start": 180.18,
+      "end": 183.95,
+      "speaker": 0,
+      "text": "Is there anything else I can help with today?"
+    },
+    {
+      "start": 184.47,
+      "end": 186.34,
+      "speaker": 1,
+      "text": "Unacceptable. I'm fed up."
+    },
+    {
+      "start": 187.45,
+      "end": 190.19,
+      "speaker": 0,
+      "text": "Thank you for calling, take care."
+    }
+  ],
+  "stats": {
+    "hold_time_s": 19.81,
+    "hold_method": "both_silent",
+    "agent_talk_s": 74.35,
+    "customer_talk_s": 43.33
+  },
+  "redactions": {}
+}
