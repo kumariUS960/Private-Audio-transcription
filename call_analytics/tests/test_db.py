@@ -8,7 +8,7 @@ import pytest
 from call_analytics.analyse import run_analysis
 from call_analytics.config import load_config
 from call_analytics.aggregates import (Filters, all_aggregates, backends_present, call_detail, calls_by_scenario,
-                                       drill_down, hold_time, resolution_definition, resolution_rate,
+                                       drill_down, hold_time, problem_counts, resolution_definition, resolution_rate,
                                        sentiment_change, severity_mix, summary)
 from call_analytics.db import connect, load_db
 from call_analytics.llm import LLMClient
@@ -173,6 +173,75 @@ def test_every_aggregate_traces_to_its_call_ids(loaded):
     for r in agg["severity_mix"]:
         rows = drill_down(conn, Filters(scenario=r["scenario"]), severity=r["severity"])
         assert [x["call_id"] for x in rows] == r["call_ids"]
+
+
+def test_problem_counts_match_the_analysis_files(loaded):
+    cfg, m, conn, files, docs = loaded
+    # the mock reports one problem per call: give three calls a second problem of another severity,
+    # so a call can sit in two severity groups and n_problems differs from n_calls
+    for cid in sorted(files)[:3]:
+        a = files[cid]
+        extra = json.loads(json.dumps(a["problems"][0]))
+        extra["severity"] = "Low" if a["problems"][0]["severity"] != "Low" else "Critical"
+        a["problems"].append(extra)
+        (cfg.path("analysis") / f"{cid}.json").write_text(json.dumps(a))
+    load_db(cfg, m)
+    conn.close()
+    conn = connect(cfg.path("analytics_db"))
+    pc = problem_counts(conn, ALL)
+    scenario = {c: a["scenario"] for c, a in files.items()}
+    assert sum(len(a["problems"]) > 1 for a in files.values()) == 3
+
+    # computed separately, from the analysis files
+    per_scenario = defaultdict(lambda: [0, set()])
+    per_severity = defaultdict(lambda: [0, set()])
+    for cid, a in files.items():
+        for prob in a["problems"]:
+            per_scenario[scenario[cid]][0] += 1
+            per_scenario[scenario[cid]][1].add(cid)
+            per_severity[prob["severity"]][0] += 1
+            per_severity[prob["severity"]][1].add(cid)
+    assert {r["scenario"]: (r["n_problems"], set(r["call_ids"])) for r in pc["by_scenario"]} == \
+        {k: (v[0], v[1]) for k, v in per_scenario.items()}
+    assert {r["severity"]: (r["n_problems"], set(r["call_ids"])) for r in pc["by_severity"]} == \
+        {k: (v[0], v[1]) for k, v in per_severity.items()}
+    for r in pc["by_scenario"] + pc["by_severity"] + pc["by_scenario_severity"]:
+        assert r["n_problems"] >= r["n_calls"] == len(r["call_ids"]) > 0
+
+    # the sums agree, and the call counts overlap only where they should
+    total_problems = sum(len(a["problems"]) for a in files.values())
+    assert conn.execute("SELECT SUM(problem_count) FROM call_analysis").fetchone()[0] == total_problems
+    for part in ("by_scenario", "by_severity", "by_scenario_severity"):
+        assert sum(r["n_problems"] for r in pc[part]) == pc["total"]["n_problems"] == total_problems
+    with_problems = {c for c, a in files.items() if a["problems"]}
+    assert pc["total"]["n_calls"] == len(with_problems) == len(pc["total"]["call_ids"])
+    assert sum(r["n_calls"] for r in pc["by_scenario"]) == len(with_problems)         # a call has one scenario
+    assert sum(r["n_calls"] for r in pc["by_severity"]) >= len(with_problems)         # severities can overlap
+
+    # filters apply, and the result sits in all_aggregates next to the call-level numbers
+    name = pc["by_scenario"][0]["scenario"]
+    one = problem_counts(conn, Filters(scenario=name, min_group_size=1))
+    assert {r["scenario"] for r in one["by_scenario"]} == {name} and one["total"]["n_problems"] == per_scenario[name][0]
+    assert all_aggregates(conn, ALL)["problem_counts"]["total"] == pc["total"]
+
+
+def test_no_aggregate_counts_a_call_twice(loaded):
+    cfg, m, conn, files, docs = loaded
+    agg = all_aggregates(conn, ALL)
+    n_calls = len(files)
+    assert sum(r["calls"] for r in agg["calls_by_scenario"]) == n_calls
+    assert sum(r["calls"] for r in agg["severity_mix"]) == n_calls                   # each call by its worst problem
+    assert sum(r["calls"] for r in agg["resolution_rate"]) == n_calls
+    assert sum(r["calls"] for r in agg["sentiment_change"]) == n_calls
+    seen = [c for r in agg["calls_by_scenario"] for c in r["call_ids"]]
+    assert len(seen) == len(set(seen)) == n_calls
+    seen = [c for r in agg["severity_mix"] for c in r["call_ids"]]
+    assert len(seen) == len(set(seen)) == n_calls
+    for r in walk(agg):
+        count = r.get("calls", r.get("n_calls"))
+        if count is not None:
+            assert len(r["call_ids"]) == count == len(set(r["call_ids"])), r
+    assert agg["summary"]["calls_analysed"]["n"] == n_calls
 
 
 def test_calls_without_sentiment_count_in_totals_not_averages(loaded):

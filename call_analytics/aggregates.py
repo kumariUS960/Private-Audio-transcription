@@ -142,6 +142,51 @@ def severity_mix(conn, f: Filters = Filters()) -> list[dict]:
              "backends": _split(r["be"]), "asr_backends": _split(r["asr"])} for r in rows]
 
 
+PROBLEM_COUNTS_NOTE = (
+    "Problem-level counts: one row per problem, so a call with two problems counts twice in n_problems. "
+    "n_calls is the number of different calls that have at least one problem in the group, so n_problems >= n_calls. "
+    "Across severities the n_calls overlap (a call with a Critical and a High problem is in both); the call-level "
+    "severity mix counts each call once, by its worst problem. Counts only: no percentages.")
+
+
+def problem_counts(conn, f: Filters = Filters()) -> dict:
+    """Problems per scenario and per severity, with n_problems and n_calls side by side.
+
+    Kept apart from the call-level aggregates, whose `calls` count each call once. Every row lists the
+    calls behind it. Nothing here is a share or an average, so min_group_size does not hide anything;
+    `small` tells the reader the group has fewer calls than min_group_size."""
+    where, args = f.where()
+    order = _scenario_order(conn)
+
+    def rows(select: str, group: str) -> list[sqlite3.Row]:
+        return conn.execute(
+            f"SELECT {select}, COUNT(*) n_problems, COUNT(DISTINCT p.call_id) n_calls, "
+            f"GROUP_CONCAT(DISTINCT p.call_id) ids, GROUP_CONCAT(DISTINCT a.backend) be, "
+            f"GROUP_CONCAT(DISTINCT c.asr_backend) asr "
+            f"FROM problems p JOIN call_analysis a ON a.call_id = p.call_id JOIN calls c ON c.call_id = a.call_id "
+            f"WHERE 1=1{where} GROUP BY {group}", args).fetchall()
+
+    def row(r, **keys) -> dict:
+        ids = _split(r["ids"])
+        return {**keys, "n_problems": r["n_problems"], "n_calls": r["n_calls"], "call_ids": ids,
+                "small": f.small(r["n_calls"]), "backends": _split(r["be"]), "asr_backends": _split(r["asr"])}
+
+    by_scenario = sorted((row(r, scenario=r["scenario"]) for r in rows("a.scenario", "a.scenario")),
+                         key=lambda d: (-d["n_problems"], order.get(d["scenario"], 999)))
+    by_severity = [row(r, severity=r["severity"]) for r in
+                   sorted(rows("p.severity, MIN(p.severity_rank) rk", "p.severity"), key=lambda r: r["rk"])]
+    both = sorted(rows("a.scenario, p.severity, MIN(p.severity_rank) rk", "a.scenario, p.severity"),
+                  key=lambda r: (order.get(r["scenario"], 999), r["rk"]))
+    total = conn.execute(
+        f"SELECT COUNT(*) n_problems, COUNT(DISTINCT p.call_id) n_calls, GROUP_CONCAT(DISTINCT p.call_id) ids "
+        f"FROM problems p JOIN call_analysis a ON a.call_id = p.call_id JOIN calls c ON c.call_id = a.call_id "
+        f"WHERE 1=1{where}", args).fetchone()
+    return {"note": PROBLEM_COUNTS_NOTE,
+            "total": {"n_problems": total["n_problems"], "n_calls": total["n_calls"], "call_ids": _split(total["ids"])},
+            "by_scenario": by_scenario, "by_severity": by_severity,
+            "by_scenario_severity": [row(r, scenario=r["scenario"], severity=r["severity"]) for r in both]}
+
+
 def resolution_rate(conn, f: Filters = Filters()) -> list[dict]:
     """Per scenario, by RESOLUTION_DEFINITION. `calls` = all calls, `n` = the denominator."""
     rows = _rows(conn,
@@ -264,7 +309,7 @@ def all_aggregates(conn, f: Filters = Filters()) -> dict:
             "resolution_definition": resolution_definition(f.min_group_size), "summary": summary(conn, f),
             "calls_by_scenario": calls_by_scenario(conn, f), "severity_mix": severity_mix(conn, f),
             "resolution_rate": resolution_rate(conn, f), "sentiment_change": sentiment_change(conn, f),
-            "hold_time": hold_time(conn, f)}
+            "hold_time": hold_time(conn, f), "problem_counts": problem_counts(conn, f)}
 
 
 def severity_ranks(conn) -> dict[str, int]:

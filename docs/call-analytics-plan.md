@@ -377,3 +377,11 @@ wrong speaker's line, has `verified = 0` and no segment. `aggregates.call_detail
 read: for an unverified row it returns no quote and no segment, and the dashboard shows "not verified" instead.
 Rebuild after upgrading with `analyse --reanalyse` then `load-db`.
 
+## Problem-level counts
+`aggregates.problem_counts()` counts problems (rows of the `problems` table) per scenario, per severity and per
+scenario and severity, with `n_problems` and `n_calls` side by side and the call ids behind each row. It is
+separate from the call-level aggregates, whose `calls` count each call once (the severity mix uses the worst
+problem). `n_problems >= n_calls`; across severities `n_calls` overlap because a call can have problems of two
+severities. Counts only, so `min_group_size` hides nothing; `small` marks groups below it. It is in `all_aggregates`
+under `problem_counts`.
+
