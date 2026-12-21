@@ -135,6 +135,8 @@ else:
     st.caption(f"Showing: {dd.ORIGIN_LABELS[origin]} · scenario: {scenario} · analysis backend: "
                f"{', '.join(view.agg['backends']) or 'none'} · transcription backend: "
                f"{', '.join(view.agg['asr_backends']) or 'none'}")
+    if view.failed.get("total"):
+        st.caption(f"Failed recordings: {dd.failed_text(view.failed)}")
 
 # ---- cards ------------------------------------------------------------------
 cards = dd.cards(view)

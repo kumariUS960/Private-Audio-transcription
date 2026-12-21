@@ -28,7 +28,7 @@ from .safe import logged_stage
 from .manifest import ORIGINS
 
 SCHEMA_VERSION = 4
-TABLES = ("evidence", "problems", "segments", "call_analysis", "calls", "scenarios")
+TABLES = ("evidence", "problems", "segments", "call_analysis", "calls", "scenarios", "failed_recordings")
 
 BEHAVIOURS = ("verified_identity", "acknowledged_problem", "explained_cause", "set_expectations",
               "offered_alternative", "summarised_next_steps")
@@ -69,6 +69,10 @@ CREATE TABLE IF NOT EXISTS segments (
     is_tag    INTEGER NOT NULL,
     text      TEXT NOT NULL,                 -- redacted
     PRIMARY KEY (call_id, idx)
+);
+CREATE TABLE IF NOT EXISTS failed_recordings (  -- from the manifest at load time: recordings that failed a stage
+    stage  TEXT PRIMARY KEY,                -- transcribe, redact or analyse
+    n      INTEGER NOT NULL                 -- how many failed there; they are not in any number here
 );
 CREATE TABLE IF NOT EXISTS call_analysis (
     call_id                 TEXT PRIMARY KEY REFERENCES calls (call_id) ON DELETE CASCADE,
@@ -145,10 +149,14 @@ class LoadSummary:
     loaded: int = 0
     removed: int = 0
     skipped: list[str] = field(default_factory=list)
+    failed: int = 0                                           # recordings that failed a pipeline stage (manifest)
+    failed_by_stage: dict[str, int] = field(default_factory=dict)
 
     def line(self) -> str:
         skip = f", skipped {len(self.skipped)} ({'; '.join(self.skipped[:3])})" if self.skipped else ""
-        return f"loaded {self.loaded} calls, removed {self.removed}{skip}"
+        failed = (f", {self.failed} recording{'s' if self.failed != 1 else ''} failed and not included ("
+                  + ", ".join(f"{k} {v}" for k, v in sorted(self.failed_by_stage.items())) + ")") if self.failed else ""
+        return f"loaded {self.loaded} calls, removed {self.removed}{skip}{failed}"
 
 
 def load_scenarios_table(conn: sqlite3.Connection, scenarios) -> None:
@@ -275,6 +283,8 @@ def load_db(cfg: Config, manifest=None) -> LoadSummary:
     rank = {lvl["name"]: i for i, lvl in enumerate(load_rubric(cfg)["levels"])}
     scenarios = load_scenarios(cfg)
     origins = {r["file_id"]: r["origin"] for r in manifest.rows()} if manifest is not None else {}
+    # a recording that failed a stage is in no number, even if an older run left an analysis file for it
+    failed_ids = {r["file_id"] for r in manifest.failed_rows()} if manifest is not None else set()
     s = LoadSummary()
     files = sorted(cfg.path("analysis").glob("*.json"))
     conn = connect(cfg.path("analytics_db"))
@@ -283,6 +293,8 @@ def load_db(cfg: Config, manifest=None) -> LoadSummary:
             load_scenarios_table(conn, scenarios)
             present = set()
             for path in files:
+                if path.stem in failed_ids:
+                    continue
                 analysis = json.loads(path.read_text(encoding="utf-8"))
                 tpath = cfg.path("transcripts") / path.name
                 if not tpath.exists():
@@ -300,6 +312,10 @@ def load_db(cfg: Config, manifest=None) -> LoadSummary:
             stale = [r[0] for r in conn.execute("SELECT call_id FROM calls") if r[0] not in present]
             conn.executemany("DELETE FROM calls WHERE call_id=?", [(c,) for c in stale])
             s.removed = len(stale)
+            s.failed_by_stage = manifest.failed_by_stage() if manifest is not None else {}
+            s.failed = sum(s.failed_by_stage.values())
+            conn.execute("DELETE FROM failed_recordings")
+            conn.executemany("INSERT INTO failed_recordings (stage, n) VALUES (?,?)", sorted(s.failed_by_stage.items()))
     finally:
         conn.close()
     return s

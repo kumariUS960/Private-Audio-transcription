@@ -170,3 +170,78 @@ def test_stage_line_for_an_aborted_stage_has_no_message_text(caplog):
         stage()
     assert "stage=demo aborted" in caplog.text and "details withheld" in caplog.text
     assert_clean(caplog.text)
+
+
+# ---- failed recordings: status, load-db, dashboard ----------------------------------------
+def fail_some(redacted_fixtures):
+    """Three recordings failed: two in analyse (one after a retry), one in transcribe."""
+    cfg, m = redacted_fixtures
+    ids = [r["file_id"] for r in m.rows()]
+    m.mark_failed(ids[0], "analyse", ValueError(SECRET))
+    m.mark_failed(ids[0], "analyse", openai.BadRequestError("Error code: 400 - " + SECRET, response=httpx.Response(
+        400, request=req()), body=None))                                     # a retry: attempts 2
+    m.mark_failed(ids[1], "analyse", SafeError("x" * 400))
+    m.mark_failed(ids[2], "transcribe", httpx.ReadTimeout(SECRET))
+    return cfg, m, ids
+
+
+def test_status_lists_failed_recordings_with_stage_attempts_and_a_short_safe_error(redacted_fixtures, capsys):
+    cfg, m, ids = fail_some(redacted_fixtures)
+    m.close()
+    assert cli.cmd_status(None, cfg) == 0
+    out = capsys.readouterr().out
+    assert "failed in analyse: 2" in out and "failed in transcribe: 1" in out
+    assert "total        12" in out                                        # failed recordings are in the total
+    line = next(l for l in out.splitlines() if ids[0] in l)
+    assert "analyse" in line and "attempts=2" in line and "BadRequestError: gateway returned HTTP 400" in line
+    assert max(len(l) for l in out.splitlines() if l.startswith("    call_") or l.startswith("    syn_")) < 190
+    assert "..." in next(l for l in out.splitlines() if ids[1] in l)       # long errors are cut
+    assert_clean(out)
+
+
+def conn_count(cfg) -> int:
+    from call_analytics.db import connect
+    conn = connect(cfg.path("analytics_db"))
+    try:
+        return conn.execute("SELECT COUNT(*) FROM calls").fetchone()[0]
+    finally:
+        conn.close()
+
+
+def test_load_db_reports_failures_and_stores_them(redacted_fixtures):
+    from call_analytics.aggregates import failed_recordings
+    from call_analytics.db import connect, load_db
+    cfg, m = redacted_fixtures
+    run_analysis(cfg, m, llm=LLMClient(cfg, client=FakeClient(), backend="mock-llm"))
+    cfg, m, ids = fail_some(redacted_fixtures)            # three fail later (e.g. a re-analysis)
+    s = load_db(cfg, m)
+    assert s.loaded == 9 and s.failed == 3 and s.failed_by_stage == {"analyse": 2, "transcribe": 1}
+    assert "3 recordings failed and not included (analyse 2, transcribe 1)" in s.line()
+    conn = connect(cfg.path("analytics_db"))
+    assert failed_recordings(conn) == {"total": 3, "by_stage": {"analyse": 2, "transcribe": 1}}
+    conn.close()
+    assert load_db(cfg).failed == 0 and conn_count(cfg) == 12             # without a manifest: nothing failed, all loaded
+
+
+def test_dashboard_says_how_many_failed(redacted_fixtures, monkeypatch, tmp_path):
+    from call_analytics.db import load_db
+    from streamlit.testing.v1 import AppTest
+    import yaml
+    from call_analytics.config import REPO_ROOT
+    cfg, m = redacted_fixtures
+    run_analysis(cfg, m, llm=LLMClient(cfg, client=FakeClient(), backend="mock-llm"))
+    fail_some(redacted_fixtures)
+    load_db(cfg, m)
+
+    def text(presentation):
+        cfg.data["dashboard"] = {"presentation_mode": presentation}
+        path = tmp_path / f"cfg_{presentation}.yaml"
+        path.write_text(yaml.safe_dump(cfg.data))
+        monkeypatch.setenv("CALL_ANALYTICS_CONFIG", str(path))
+        at = AppTest.from_file(str(REPO_ROOT / "app" / "dashboard" / "dashboard.py"), default_timeout=60).run()
+        assert not at.exception
+        return "\n".join(str(e.value) for kind in (at.markdown, at.caption) for e in kind)
+    pres, normal = text(True), text(False)
+    assert "**Failed recordings:** 3 (analyse 2, transcribe 1); they are not in these numbers" in pres
+    assert "Failed recordings: 3 (analyse 2, transcribe 1)" in normal
+    assert_clean(pres + normal)

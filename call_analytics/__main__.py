@@ -260,6 +260,15 @@ def cmd_status(args, cfg) -> int:
                 print(f"  of which {labels[origin]}: {n}")
         for stage, n in sorted(m.failed_by_stage().items()):
             print(f"  failed in {stage}: {n}")
+        failed = m.failed_rows()
+        if failed:
+            print("  failed recordings (call id, stage, attempts, error):")
+            for r in failed[:20]:
+                error = (r["error"] or "")
+                error = error if len(error) <= 110 else error[:107] + "..."
+                print(f"    {r['file_id']}  {r['failed_stage']}  attempts={r['attempts']}  {error}")
+            if len(failed) > 20:
+                print(f"    ... and {len(failed) - 20} more")
         dups = m.duplicates()
         if dups:
             print(f"  duplicate files skipped: {len(dups)}")

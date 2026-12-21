@@ -261,6 +261,12 @@ class Manifest:
     def origins(self) -> dict[str, int]:
         return dict(self.conn.execute("SELECT origin, COUNT(*) FROM manifest GROUP BY origin").fetchall())
 
+    def failed_rows(self) -> list[sqlite3.Row]:
+        """Failed recordings: file_id (the call id), failed_stage, attempts, and the error, which is
+        already reduced to a type and a fixed message (safe.py)."""
+        return self.conn.execute("SELECT file_id, failed_stage, attempts, error FROM manifest "
+                                 "WHERE status='failed' ORDER BY failed_stage, file_id").fetchall()
+
     def failed_by_stage(self) -> dict[str, int]:
         return dict(self.conn.execute(
             "SELECT failed_stage, COUNT(*) FROM manifest WHERE status='failed' GROUP BY failed_stage"))

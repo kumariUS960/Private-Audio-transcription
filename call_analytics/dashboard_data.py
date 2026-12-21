@@ -46,6 +46,7 @@ class View:
     severity_ranks: dict[str, int]
     outcomes: list[str]
     speech: dict[str, str] = field(default_factory=dict)      # call_id -> speech status
+    failed: dict = field(default_factory=dict)                # aggregates.failed_recordings (all origins)
 
 
 def origin_options(db_path: str | Path) -> tuple[list[str], str | None]:
@@ -75,7 +76,7 @@ def load_view(db_path: str | Path, origin: str, scenario: str | None = None,
         speech = {r["call_id"]: r["speech"] for r in ag.drill_down(conn, f)}
         return View(origin=origin, scenario=scenario or None, agg=ag.all_aggregates(conn, f),
                     scenarios=ag.scenarios_present(conn, f), severity_ranks=ag.severity_ranks(conn),
-                    outcomes=ag.outcomes_present(conn, f), speech=speech)
+                    outcomes=ag.outcomes_present(conn, f), speech=speech, failed=ag.failed_recordings(conn))
     finally:
         conn.close()
 
@@ -115,7 +116,15 @@ def about_lines(view: View) -> list[tuple[str, str]]:
     """What the "About this data" panel says about where the numbers come from."""
     return [("Origin", ORIGIN_LABELS.get(view.origin, view.origin)),
             ("Analysis backend", ", ".join(view.agg["backends"]) or "none"),
-            ("Transcription backend", ", ".join(view.agg["asr_backends"]) or "none")]
+            ("Transcription backend", ", ".join(view.agg["asr_backends"]) or "none"),
+            ("Failed recordings", failed_text(view.failed))]
+
+
+def failed_text(failed: dict) -> str:
+    if not failed or not failed.get("total"):
+        return "none"
+    stages = ", ".join(f"{k} {v}" for k, v in failed["by_stage"].items())
+    return f"{failed['total']} ({stages}); they are not in these numbers"
 
 
 def small_group_rule(min_group_size: int) -> str:

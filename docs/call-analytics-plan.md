@@ -385,3 +385,12 @@ problem). `n_problems >= n_calls`; across severities `n_calls` overlap because a
 severities. Counts only, so `min_group_size` hides nothing; `small` marks groups below it. It is in `all_aggregates`
 under `problem_counts`.
 
+## Failed recordings
+The manifest keeps, per failed recording, the stage (`failed_stage`), the retry count (`attempts`, which goes up
+by one each time the stage fails again) and the error, already reduced to a type and fixed message (see "Errors
+and logs"). There is no history: a success clears the error. `status` lists them (call id, stage, attempts, error
+cut short) and its total includes them. `load-db` leaves a failed recording out of the database even if an older
+run left an analysis file for it, reports how many failed (`failed` in its summary and its stage log line), and
+stores the count per stage in the `failed_recordings` table. The dashboard shows it under "About this data"
+(and as a caption when presentation mode is off). Errors stored before the sanitiser existed are not rewritten.
+

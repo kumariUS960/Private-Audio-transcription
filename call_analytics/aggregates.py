@@ -122,6 +122,16 @@ def severity_levels(conn) -> list[str]:
     return [r["severity"] for r in rows]
 
 
+def failed_recordings(conn) -> dict:
+    """Recordings that failed a stage when the database was loaded: {"total": n, "by_stage": {...}}.
+    They are not calls here and are in no other number. An older database without the table has none."""
+    try:
+        by_stage = {r["stage"]: r["n"] for r in conn.execute("SELECT stage, n FROM failed_recordings ORDER BY stage")}
+    except sqlite3.OperationalError:
+        by_stage = {}
+    return {"total": sum(by_stage.values()), "by_stage": by_stage}
+
+
 def calls_by_scenario(conn, f: Filters = Filters()) -> list[dict]:
     rows = _rows(conn, "a.scenario, COUNT(*) n, GROUP_CONCAT(a.call_id) ids, GROUP_CONCAT(a.backend) be, GROUP_CONCAT(c.asr_backend) asr", f,
                  "GROUP BY a.scenario")
