@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from .config import ConfigError, load_config
+from .safe import safe_error, setup_logging
 from .ingest import ingest, ingest_fixtures, make_source
 from .manifest import Manifest
 
@@ -356,8 +357,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    logging.basicConfig(level=logging.INFO if getattr(args, "verbose", False) else logging.WARNING,
-                        format="%(levelname)s %(message)s", stream=sys.stderr)
+    setup_logging(getattr(args, "verbose", False))
     try:
         cfg = load_config(getattr(args, "config", None))
         if not getattr(args, "quiet_channels", False):
@@ -369,6 +369,10 @@ def main(argv: list[str] | None = None) -> int:
     except (ConfigError, FileNotFoundError, NotImplementedError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 2
+    except Exception as e:      # last resort: the error goes through the same sanitiser as every other
+        log.error("Command failed: %s", e, exc_info=bool(getattr(args, "verbose", False)))
+        print(f"Error: {safe_error(e)}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

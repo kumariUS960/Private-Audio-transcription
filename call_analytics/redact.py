@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from importlib.metadata import version
 
 from .config import Config
+from .safe import logged_stage
 from .manifest import Manifest
 from .schemas import transcript_errors
 
@@ -225,6 +226,7 @@ class StageSummary:
         return f"redacted {self.done}, failed {self.failed}"
 
 
+@logged_stage("redact")
 def run_redaction(cfg: Config, manifest: Manifest, limit: int | None = None,
                   redactor: Redactor | None = None) -> StageSummary:
     """Redact every transcript waiting for it (or that failed here before)."""
@@ -251,7 +253,7 @@ def run_redaction(cfg: Config, manifest: Manifest, limit: int | None = None,
             s.done += 1
             log.info("Redacted %s: %s", fid, red["redactions"])
         except Exception as e:  # one bad file must not stop the batch
-            manifest.mark_failed(fid, "redact", f"{type(e).__name__}: {e}")
+            manifest.mark_failed(fid, "redact", e)
             s.failed += 1
             log.error("Redaction failed for %s: %s", fid, e)
     return s

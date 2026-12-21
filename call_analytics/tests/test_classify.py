@@ -75,7 +75,7 @@ def test_unlisted_answer_is_retried(make_config):
     fake = FakeClient(lambda body: next(answers))
     scenario, meta = classify_call(DOC, LLMClient(make_config(), client=fake), SC)
     assert scenario == "Technical fault" and meta["attempts"] == 2
-    assert "is not one of" in meta["failed_attempts"][0]
+    assert "(enum)" in meta["failed_attempts"][0]
     assert meta["options_order"] == [s["name"] for s in option_order(DOC["call_id"], SC)]
     assert meta["list_version"] == SC.version
 

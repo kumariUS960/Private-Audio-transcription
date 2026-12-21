@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import Config
+from .safe import logged_stage
 from .manifest import ORIGINS
 
 SCHEMA_VERSION = 3
@@ -250,6 +251,7 @@ def load_call(conn: sqlite3.Connection, analysis: dict, doc: dict, origin: str, 
                      "VALUES (?,?,?,?,?,?,?,?)", rows)
 
 
+@logged_stage("load-db")
 def load_db(cfg: Config, manifest=None) -> LoadSummary:
     """Rebuild the database from paths.analysis and paths.transcripts (idempotent)."""
     from .analyse import load_rubric

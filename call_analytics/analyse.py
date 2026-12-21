@@ -26,6 +26,7 @@ import yaml
 
 from .config import Config
 from .llm import LLMClient, LLMError
+from .safe import SafeError, logged_stage, safe_error
 from .manifest import Manifest
 from .classify import ScenarioList, classify_call, load_scenarios, set_scenario
 from .prompts import CLASSIFY_PROMPT_VERSION, PROMPT_VERSION, build_messages
@@ -194,7 +195,7 @@ def analyse_call(doc: dict, llm: LLMClient, rubric: dict, schema: dict, toleranc
             # keep the extraction; mark the scenario so it is counted apart from Other and retried
             # by `classify`
             log.warning("Scenario failed for %s, stored as %s: %s", doc["call_id"], scenarios.unclassified, e)
-            scenario, meta = scenarios.unclassified, {"list_version": scenarios.version, "error": str(e)}
+            scenario, meta = scenarios.unclassified, {"list_version": scenarios.version, "error": safe_error(e)}
         result = set_scenario(result, scenario, meta)
     return result
 
@@ -215,6 +216,7 @@ class AnalyseSummary:
         return f"analysed {self.done} ({self.flagged} with flags), failed {self.failed}{share}{uncl}"
 
 
+@logged_stage("analyse")
 def run_analysis(cfg: Config, manifest: Manifest, limit: int | None = None, llm: LLMClient | None = None,
                  reanalyse: bool = False, workers: int | None = None) -> AnalyseSummary:
     if reanalyse:
@@ -238,13 +240,13 @@ def run_analysis(cfg: Config, manifest: Manifest, limit: int | None = None, llm:
         try:
             doc = json.loads((in_dir / f"{fid}.json").read_text(encoding="utf-8"))
             if not doc["processing"].get("redaction"):
-                raise ValueError("transcript is not redacted; refusing to analyse it")
+                raise SafeError("transcript is not redacted; refusing to analyse it")
             result = analyse_call(doc, llm, rubric, schema, tolerance, scenarios)
             _write(out_dir / f"{fid}.json", result)
             manifest.mark_done(fid, "analyse")
             return fid, True, len(result["meta"]["flags"]), result["scenario"]
         except Exception as e:  # one bad call must not stop the batch
-            manifest.mark_failed(fid, "analyse", f"{type(e).__name__}: {e}")
+            manifest.mark_failed(fid, "analyse", e)
             log.error("Analysis failed for %s: %s", fid, e)
             return fid, False, 0, None
 

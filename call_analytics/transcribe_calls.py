@@ -30,6 +30,7 @@ from typing import Callable, Iterable
 from .audio import CallAudio, is_silent, read_audio, require_stereo, resample, speech_intervals, to_wav_bytes
 from .config import REPO_ROOT, Config
 from .llm import batch_key, gateway_backend
+from .safe import logged_stage
 from .manifest import Manifest
 from .schemas import transcript_errors
 from .stats import call_stats
@@ -183,6 +184,7 @@ class TranscribeSummary:
         return f"transcribed {self.done}, failed {self.failed}" + (f" ({self.notes} with notes, see -v)" if self.notes else "")
 
 
+@logged_stage("transcribe")
 def run_transcription(cfg: Config, manifest: Manifest, limit: int | None = None, asr: AsrFn | None = None,
                       workers: int | None = None, asr_backend: str | None = None) -> TranscribeSummary:
     rows = manifest.pending("transcribe", limit)
@@ -215,7 +217,7 @@ def run_transcription(cfg: Config, manifest: Manifest, limit: int | None = None,
             manifest.mark_done(fid, "transcribe")
             return True, len(notes)
         except Exception as e:  # bad audio, gateway or network errors: one call must not stop the batch
-            manifest.mark_failed(fid, "transcribe", f"{type(e).__name__}: {e}")
+            manifest.mark_failed(fid, "transcribe", e)
             log.error("Transcription failed for %s (%s): %s", fid, row["file_name"], e)
             return False, 0
 

@@ -351,3 +351,13 @@ Open questions (need an answer from the business before real calls are processed
   - Run: `.venv/bin/streamlit run app/dashboard/dashboard.py` (serves http://127.0.0.1:8502)
   - Tests: `test_dashboard.py` (loading, filters, labels, and headless `AppTest` runs with synthetic, empty and
     missing databases).
+
+## Errors and logs carry no transcript text
+`call_analytics/safe.py` is the one place that decides what an error or a log line may say. An error is
+stored (`manifest.error`) and logged as its type plus a short fixed message: for example
+`BadRequestError: gateway returned HTTP 400` or `LLMError: no valid answer after 5 attempts ...`. Quoted values,
+model replies, request bodies and gateway error bodies (which can echo the redacted transcript) are never kept.
+Errors from our own code (`SafeError`, `LLMError`, `AudioError`) keep their message, which is written in fixed
+words. Anything else is stored as `details withheld`. At `-v`, a stack trace shows frames only. Each stage logs
+one INFO line: `stage=<name> done=N failed=N skipped=N seconds=S` (transcribe, redact, analyse, load-db).
+

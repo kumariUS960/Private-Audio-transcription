@@ -22,12 +22,14 @@ from dotenv import load_dotenv
 from jsonschema import Draft202012Validator
 
 from .config import Config
+from .safe import SafeError, safe_error
 
 log = logging.getLogger("call_analytics")
 
 
-class LLMError(RuntimeError):
-    """The model did not give a valid answer within the allowed attempts."""
+class LLMError(SafeError):
+    """The model did not give a valid answer within the allowed attempts. The message is fixed
+    words only: never any text from the reply or the request (see safe.py)."""
 
 
 @dataclass
@@ -149,9 +151,9 @@ class LLMClient:
             try:
                 data = parse_json(text)
             except ValueError as e:
-                errors.append(f"attempt {attempt} (temperature {temperature}): not JSON: {e}")
+                errors.append(f"attempt {attempt} (temperature {temperature}): not JSON ({safe_error(e)})")
                 continue
-            problems = [f"{'/'.join(map(str, err.absolute_path)) or '(root)'}: {err.message}"
+            problems = [safe_error(err).split(": ", 1)[1]          # the path and the rule, never the value
                         for err in validator.iter_errors(data)]
             if not problems and check:
                 problems = check(data)

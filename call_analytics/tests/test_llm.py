@@ -36,7 +36,7 @@ def test_retry_ladder_raises_temperature(make_config):
     res = llm.complete_json([], SCHEMA, "t")
     assert res.data == {"n": 4} and res.attempts == 4
     assert temps(fake) == [0.0, 0.1, 0.2, 0.3]
-    assert len(res.errors) == 3 and "not JSON" in res.errors[0] and "n:" in res.errors[1]
+    assert len(res.errors) == 3 and "not JSON" in res.errors[0] and "at n (type)" in res.errors[1]
 
 
 def test_fails_after_five_attempts(make_config):

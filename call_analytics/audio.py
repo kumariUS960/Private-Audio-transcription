@@ -15,8 +15,10 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from .safe import SafeError
 
-class AudioError(ValueError):
+
+class AudioError(SafeError, ValueError):
     """The file cannot be used as call audio (unreadable, wrong channel count, empty)."""
 
 
@@ -48,11 +50,11 @@ def read_audio(path: str | Path) -> CallAudio:
         data, sr = sf.read(str(path), dtype="float32", always_2d=True)
     except (sf.LibsndfileError, RuntimeError) as e:
         if not shutil.which("ffmpeg"):
-            raise AudioError(f"Cannot read {path.name}: {e} (install ffmpeg for this format)") from e
+            raise AudioError(f"Cannot read {path.name} (install ffmpeg for this format)") from e
         proc = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "wav", "-"],
                               capture_output=True)
         if proc.returncode != 0:
-            raise AudioError(f"Cannot read {path.name}: {proc.stderr.decode()[:200]}") from e
+            raise AudioError(f"Cannot read {path.name}: ffmpeg could not decode it") from e
         data, sr = sf.read(io.BytesIO(proc.stdout), dtype="float32", always_2d=True)
     if data.shape[0] == 0:
         raise AudioError(f"{path.name} has no audio")

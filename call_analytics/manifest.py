@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
+from .safe import safe_error
+
 STATUSES = ("new", "transcribed", "redacted", "analysed", "failed")
 # stage -> (status it needs, status it sets)
 STAGES = {
@@ -220,7 +222,12 @@ class Manifest:
         if cur.rowcount != 1:
             raise KeyError(file_id)
 
-    def mark_failed(self, file_id: str, stage: str, error: str) -> None:
+    def mark_failed(self, file_id: str, stage: str, error: BaseException | str) -> None:
+        """Record the failure. Pass the exception: it is reduced to its type and a fixed message
+        (safe.safe_error), so no transcript or model text is ever stored here. A plain string is
+        stored as given, for messages written in our own code."""
+        if isinstance(error, BaseException):
+            error = safe_error(error)
         _stage(stage)
         with self._lock, self.conn:
             cur = self.conn.execute(
