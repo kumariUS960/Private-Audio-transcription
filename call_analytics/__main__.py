@@ -230,6 +230,74 @@ def cmd_aggregates(args, cfg) -> int:
     return 0
 
 
+def cmd_chat(args, cfg) -> int:
+    """Ask the chat one question and print the answer, the function and arguments it chose, and the call ids."""
+    import json as _json
+    from .aggregates import DEFAULT_MIN_GROUP_SIZE
+    from .chat import ask, make_llm
+    from .chat_tools import ChatTools
+    from .db import NoDatabase
+    from .llm import LLMError
+    origin = args.origin or cfg.get("dashboard.default_origin", "synthetic_text")
+    try:
+        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)))
+    except NoDatabase:
+        print("No analytics database yet. Run: python -m call_analytics load-db")
+        return 1
+    try:
+        with tools.conn:
+            if not tools.conn.execute("SELECT 1 FROM calls WHERE origin=?", (origin,)).fetchone():
+                present = [r[0] for r in tools.conn.execute("SELECT DISTINCT origin FROM calls ORDER BY 1")]
+                print(f"There are no calls with origin {origin}. Present: {', '.join(present) or 'none'}. Use --origin.")
+                return 1
+        try:
+            llm = make_llm(cfg)
+        except LLMError as e:
+            print(f"Error: {e}")
+            return 1
+        answer = ask(args.question, tools, llm)
+    finally:
+        tools.close()
+    print(answer.text)
+    if answer.footer(ids=False):
+        print("\n" + answer.footer(ids=False))
+    print(f"\nStatus: {answer.status}")
+    if answer.function:
+        print(f"Function: {answer.function}")
+        print(f"Arguments: {_json.dumps(answer.arguments)}")
+    if answer.call_ids:
+        print(f"Call ids ({len(answer.call_ids)}): " + ", ".join(answer.call_ids))
+    for c in answer.cites[:10]:
+        print(f"Evidence: {c['call_id']} segment {c['segment_id']} ({c['start']:.0f} s to {c['end']:.0f} s)")
+    return 1 if answer.status == "error" else 0
+
+
+def cmd_chat_eval(args, cfg) -> int:
+    """Run the 20 evaluation questions through the chat's route step and print the score per category."""
+    from .aggregates import DEFAULT_MIN_GROUP_SIZE
+    from .chat import make_llm
+    from .chat_eval import evaluate, format_report, load_questions
+    from .chat_tools import ChatTools
+    from .db import NoDatabase
+    from .llm import LLMError
+    origin = args.origin or cfg.get("dashboard.default_origin", "synthetic_text")
+    try:
+        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)))
+    except NoDatabase:
+        print("No analytics database yet. Run: python -m call_analytics load-db")
+        return 1
+    try:
+        key = "chat.heldout_questions_file" if args.set == "heldout" else "chat.questions_file"
+        report = evaluate(load_questions(cfg.resolve(cfg.require(key))), tools, make_llm(cfg))
+    except LLMError as e:
+        print(f"Error: {e}")
+        return 1
+    finally:
+        tools.close()
+    print(format_report(report))
+    return 0
+
+
 def cmd_check_gateway(args, cfg) -> int:
     import os
     from dotenv import load_dotenv
@@ -368,6 +436,20 @@ def build_parser() -> argparse.ArgumentParser:
     pq.add_argument("--severity", help="Drill down: calls whose worst problem has this severity")
     pq.add_argument("--outcome", help="Drill down: calls with this outcome")
     pq.set_defaults(func=cmd_aggregates, quiet_channels=True)
+
+    pc = sub.add_parser("chat", parents=[common],
+                        help="Ask the chat a question about the call analytics (answers from fixed query functions)")
+    pc.add_argument("question", help="The question, in quotes")
+    pc.add_argument("--origin", choices=["real", "synthetic_text", "synthetic_audio"],
+                    help="Which calls to ask about (default dashboard.default_origin); origins are never mixed")
+    pc.set_defaults(func=cmd_chat, quiet_channels=True)
+
+    pe = sub.add_parser("chat-eval", parents=[common],
+                        help="Score the chat's router on the evaluation questions (chat.questions_file; needs the chat key)")
+    pe.add_argument("--origin", choices=["real", "synthetic_text", "synthetic_audio"])
+    pe.add_argument("--set", choices=["main", "heldout"], default="main",
+                    help="Which question set: main (20, the router was built with these) or heldout (10, not tuned for)")
+    pe.set_defaults(func=cmd_chat_eval, quiet_channels=True)
 
     pg = sub.add_parser("check-gateway", parents=[common],
                         help="Check the gateway sees the batch key, and refuses an invalid key")

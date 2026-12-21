@@ -130,8 +130,15 @@ python -m call_analytics aggregates --origin real --json   # only real calls; --
 python -m call_analytics aggregates --backend mock-llm      # only calls analysed by one backend
 streamlit run app/dashboard/dashboard.py                    # dashboard on http://127.0.0.1:8502
                                                             # config dashboard.presentation_mode: false for the sidebar view
+python -m call_analytics chat "Which scenarios have the most calls?"   # chat over the data (needs the chat key)
+python -m call_analytics chat-eval                          # score the chat's router on 20 questions
+                                                            # dashboard: add ?page=chat, or use the Chat link in the header
 python -m pytest call_analytics/tests
 ```
+
+Chat key (once): with the gateway running, `python gateway/create_key.py --alias call-analytics-chat`, then put the
+printed key in `.env` as `CALL_ANALYTICS_CHAT_API_KEY=...`. Restart the gateway first if it was started before the
+`call-analytics-chat-llm` alias existed.
 
 `analyse` calls model `call-analytics-llm` on the gateway (`http://localhost:4000/v1`) with the key in
 `CALL_ANALYTICS_API_KEY`: the dedicated batch key, never the demo key. Its limits and models are in

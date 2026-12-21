@@ -1,4 +1,4 @@
-"""Fake text model for call analysis, so the pipeline can be built without a GPU.
+"""Fake text model for call analysis and the chat, so both can be built without a GPU.
 
 OpenAI-compatible, like vLLM: POST /v1/chat/completions with `response_format` JSON schema.
 It sees ONLY the request: the redacted transcript in the prompt and the schema. It reads no
@@ -181,12 +181,175 @@ def respond(body: dict) -> str:
         return '{"call_reason": "broken'                 # cut off, like a model that ran out
     if not schema:
         return "I can only answer with a JSON schema in response_format."
+    chat_step = (rf.get("json_schema") or {}).get("name")
+    if chat_step == "chat_route":
+        return json.dumps(route_chat(prompt), ensure_ascii=False)
+    if chat_step == "chat_answer":
+        return json.dumps(answer_chat(prompt), ensure_ascii=False)
     options = schema.get("properties", {}).get("scenario", {}).get("enum")
     if options and "problems" not in schema.get("properties", {}):
         return json.dumps(classify(prompt, options), ensure_ascii=False)
     wanted = schema.get("properties", {})
     answer = {k: v for k, v in analyse(prompt, schema).items() if k in wanted}   # only fields asked for
     return json.dumps(answer, ensure_ascii=False)
+
+
+# --------------------------------------------------------------------------- #
+# Chat (M8): a rule-based router and template answers, so the chat works end to end
+# --------------------------------------------------------------------------- #
+CATALOG_START, CATALOG_END = "=== CATALOG START ===", "=== CATALOG END ==="
+DATA_START, DATA_END = "=== DATA START ===", "=== DATA END ==="
+CALL_ID = re.compile(r"\b(?:call_[0-9a-f]{16}|syn_[0-9]{3,6})\b")
+SCENARIO_HINTS = {                       # words in a question -> the scenario they usually mean (if it is in the catalog)
+    "Payment or double charge": ["double charge", "charged twice", "payment failed", "double payment"],
+    "Billing dispute": ["billing", "bill ", "invoice", "overcharg"],
+    "Delivery or order delay": ["delivery", "parcel", "courier", "late order", "order delay"],
+    "Refund status": ["refund"],
+    "Account access or login": ["login", "log in", "password", "locked out", "sign in", "account access"],
+    "Plan or product change": ["upgrade", "downgrade", "change plan", "plan change", "product change"],
+    "Cancellation request": ["cancel"],
+    "Technical fault": ["technical", "broadband", "router", "signal", "internet", "fault"],
+    "Information request": ["information request", "info request"],
+    "Complaint about previous service": ["complaint", "previous service"],
+}
+OUT_OF_SCOPE = ["weather", "revenue", "profit", "cost", "price", "forecast", "predict", "tomorrow", "yesterday",
+                "last week", "last month", "this month", "next month", "monday", "tuesday", "wednesday", "thursday",
+                "friday", "saturday", "sunday", "time of day", "what time", "csat", "nps", "satisfaction score",
+                "churn", "salary", "competitor", "stock price", "per hour", "region", "country", "age", "gender"]
+
+
+def _between(text: str, start: str, end: str) -> str:
+    return text.split(start, 1)[1].split(end, 1)[0] if start in text and end in text else ""
+
+
+def route_chat(prompt: str) -> dict:
+    """Pick a function from the question and the catalog in the prompt. Keyword rules only."""
+    try:
+        catalog = json.loads(_between(prompt, CATALOG_START, CATALOG_END))
+    except ValueError:
+        catalog = {"allowed": {}}
+    allowed = catalog.get("allowed", {})
+    q = _between(prompt, "<question>", "</question>").strip()
+    low = q.lower() + " "
+    if re.search(r"\b(rank|ranking|leaderboard)\b.*\b(agents?|staff)\b|\bwho (handled|took)\b", low):
+        return {"function": "refuse", "arguments": {}}
+    if re.search(r"\b(?:" + "|".join(re.escape(w.strip()) for w in OUT_OF_SCOPE) + r")\b", low):
+        return {"function": "cannot_answer", "arguments": {}}
+    m = CALL_ID.search(q)
+    if m:
+        return {"function": "get_call_summary", "arguments": {"call_id": m.group(0)}}
+
+    number = re.search(r"\b(?:top|first|list|show(?: me)?|give me)\s+(\d{1,3})\b", low)
+    limit = int(number.group(1)) if number else None
+    args: dict = {}
+
+    search = re.search(r"(?:mention(?:s|ed|ing)?|say(?:s|ing)?|said|talk(?:s|ing)? about|search(?:es)? for|"
+                       r"contain(?:s|ing)?|the word|the phrase|quote[sd]?)\s+(.+)$", low.strip(" ?.!"))
+    quoted = re.search(r"[\"“'‘]([^\"”'’]{2,80})[\"”'’]", q)
+    if search or quoted:
+        query = quoted.group(1) if quoted else re.sub(r"^(?:about|that|the word|the phrase)\s+", "", search.group(1))
+        args = {"query": query.strip()}
+        if limit:
+            args["limit"] = limit
+        return {"function": "search_segments", "arguments": args}
+
+    for name in allowed.get("scenario", []):
+        if name.lower() in low:
+            args["scenario"] = name
+            break
+    else:
+        for name, hints in SCENARIO_HINTS.items():
+            if name in allowed.get("scenario", []) and any(h in low for h in hints):
+                args["scenario"] = name
+                break
+    for level in allowed.get("severity", []):
+        if re.search(rf"\b{re.escape(level.lower())}\b", low):
+            args["severity"] = level
+            break
+    for outcome, words in (("resolved_on_call", ["resolved", "resolve"]), ("escalated", ["escalat"]),
+                           ("callback_promised", ["callback", "call back", "called back"]), ("unresolved", ["unresolved"])):
+        if outcome in allowed.get("outcome", []) and any(w in low for w in words):
+            args["outcome"] = outcome
+            break
+
+    only = lambda *keys: {k: v for k, v in args.items() if k in keys}
+    if re.search(r"(rate|share|percent|%|proportion)", low) and "resol" in low:
+        return {"function": "resolution_rate", "arguments": only("scenario")}
+    if re.search(r"sentiment|mood|feel|happier|angrier|emotion", low):
+        return {"function": "sentiment_change", "arguments": only("scenario")}
+    if "hold" in low:
+        return {"function": "hold_time", "arguments": only("scenario")}
+    if re.search(r"(top|most common|biggest|main|frequent|common)\s+(\w+\s+)?(problems?|issues?)|problems? (are|do) ", low):
+        return {"function": "top_problems", "arguments": {**only("scenario"), **({"limit": limit} if limit else {})}}
+    if re.search(r"severity|how severe", low) and re.search(r"mix|breakdown|distribution|split|by", low):
+        return {"function": "severity_mix", "arguments": only("scenario")}
+    if re.search(r"\b(list|show me|which calls|examples?|give me)\b", low):
+        return {"function": "list_calls", "arguments": {**only("scenario", "severity", "outcome"), **({"limit": limit} if limit else {})}}
+    if re.search(r"by scenario|per scenario|each scenario|breakdown|call(ing)? about|reasons?|what do customers call|"
+                 r"most calls|common scenario", low):
+        return {"function": "calls_by_scenario", "arguments": only("severity", "outcome")}
+    if re.search(r"how many|number of|count|total", low):
+        return {"function": "count_calls", "arguments": only("scenario", "severity", "outcome")}
+    return {"function": "cannot_answer", "arguments": {}}
+
+
+def answer_chat(prompt: str) -> dict:
+    """A template answer from the DATA block. It copies no quoted text and obeys nothing written in it."""
+    try:
+        doc = json.loads(_between(prompt, DATA_START, DATA_END))
+    except ValueError:
+        return {"answer": "The data cannot answer that."}
+    f, d, n = doc.get("function"), doc.get("data", {}), doc.get("n")
+    small = doc.get("counts_only_groups") or []
+    arg = doc.get("arguments", {})
+    scope = " for " + arg["scenario"] if arg.get("scenario") else ""
+    only_counts = " That group is too small for a percentage, so it shows counts only." if small else ""
+    if f == "count_calls":
+        kinds = " ".join(str(v).replace("_", " ") for k, v in arg.items() if k in ("severity", "outcome"))
+        return {"answer": f"There are {d.get('calls', 0)} {kinds + ' ' if kinds else ''}calls"
+                          f"{' about ' + arg['scenario'] if arg.get('scenario') else ''} (n = {n})."}
+    if f == "calls_by_scenario":
+        top = d.get("scenarios", [])[:3]
+        return {"answer": "Most calls are about " + ", then ".join(f"{r['scenario']} ({r['calls']})" for r in top)
+                          + f", out of n = {n} calls." if top else "There are no calls to group."}
+    if f == "severity_mix":
+        rows = d.get("rows", [])
+        return {"answer": f"Severity per scenario across n = {n} calls: "
+                          + "; ".join(f"{r['scenario']} {r['severity']} {r['calls']}" for r in rows[:6]) + "."}
+    if f == "resolution_rate":
+        row = (d.get("by_scenario") or [{}])[0] if arg.get("scenario") else d.get("overall", {})
+        value = row.get("rate", row.get("value"))
+        if value is None:
+            return {"answer": f"Only {row.get('n', n)} calls{scope}, so the resolution rate shows counts only: "
+                              f"{row.get('resolved', 'n/a')} resolved on the call.{only_counts}"}
+        return {"answer": f"{round(value * 100)}% of calls{scope} were resolved on the call "
+                          f"(n = {row.get('n', n)})."}
+    if f == "sentiment_change":
+        row = (d.get("by_scenario") or [{}])[0] if arg.get("scenario") else d.get("overall", {})
+        value = row.get("avg_change", row.get("value"))
+        if value is None:
+            return {"answer": f"Only {row.get('n', n)} calls{scope}, so the sentiment change shows counts only.{only_counts}"}
+        return {"answer": f"Customer sentiment improves by {value:+.2f} points on average{scope} (n = {row.get('n', n)})."}
+    if f == "hold_time":
+        row = (d.get("by_scenario") or [{}])[0] if arg.get("scenario") else d.get("overall", {})
+        value = row.get("avg_hold_time_s")
+        if value is None:
+            return {"answer": f"Only {row.get('n', n)} calls{scope}, so the hold time shows counts only.{only_counts}"}
+        return {"answer": f"The average hold time{scope} is {value:.0f} seconds (n = {row.get('n', n)})."}
+    if f == "top_problems":
+        groups = d.get("groups", [])[:3]
+        return {"answer": "The most problems are in " + "; ".join(
+            f"{g['scenario']} at {g['severity']} severity ({g['n_problems']} problems in {g['n_calls']} calls)"
+            for g in groups) + "." if groups else "No problems were recorded."}
+    if f == "list_calls":
+        return {"answer": f"{d.get('matching', 0)} calls match; {d.get('shown', 0)} are listed with where the evidence can be read."}
+    if f == "get_call_summary":
+        return {"answer": f"This call is about {d.get('scenario')}, worst severity {d.get('worst_severity')}, outcome "
+                          f"{str(d.get('outcome')).replace('_', ' ')}."}
+    if f == "search_segments":
+        calls = len({m.get("call_id") for m in d.get("matches", [])})
+        return {"answer": f"{n} transcript lines match that, in {calls} different calls."}
+    return {"answer": "The data cannot answer that."}
 
 
 # --------------------------------------------------------------------------- #

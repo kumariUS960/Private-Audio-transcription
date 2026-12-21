@@ -59,6 +59,15 @@ llm:
 # The chat (M8): its own gateway alias, separate from llm.model above
 chat:
   model: call-analytics-chat-llm       # gateway alias (gateway/litellm_config.yaml)
+  questions_file: fixtures/chat_questions.yaml   # evaluation questions: read only by `chat-eval`
+  heldout_questions_file: fixtures/chat_questions_heldout.yaml   # 10 questions the mock router was not tuned for
+  suggested_questions:                 # buttons on the dashboard's Chat page
+    - How many calls are there, and what are they about?
+    - What is the resolution rate for Technical fault?
+    - What are the most common problems?
+    - Show me the Critical calls that were escalated
+    - What is the average hold time?
+    - What do customers say about refunds?
 
 # Per-call analysis (M4)
 analysis:

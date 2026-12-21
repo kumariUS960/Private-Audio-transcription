@@ -28,7 +28,8 @@ from .safe import logged_stage
 from .manifest import ORIGINS
 
 SCHEMA_VERSION = 4
-TABLES = ("evidence", "problems", "segments", "call_analysis", "calls", "scenarios", "failed_recordings")
+TABLES = ("evidence", "problems", "segments", "segments_fts", "call_analysis", "calls", "scenarios",
+          "failed_recordings")
 
 BEHAVIOURS = ("verified_identity", "acknowledged_problem", "explained_cause", "set_expectations",
               "offered_alternative", "summarised_next_steps")
@@ -70,6 +71,10 @@ CREATE TABLE IF NOT EXISTS segments (
     text      TEXT NOT NULL,                 -- redacted
     PRIMARY KEY (call_id, idx)
 );
+-- Full-text index over the REDACTED segment text only (built from the segments table by load-db).
+-- The chat searches it; the porter tokenizer lets "refunds" find "refund".
+CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
+    text, call_id UNINDEXED, seg_id UNINDEXED, tokenize = 'porter unicode61');
 CREATE TABLE IF NOT EXISTS failed_recordings (  -- from the manifest at load time: recordings that failed a stage
     stage  TEXT PRIMARY KEY,                -- transcribe, redact or analyse
     n      INTEGER NOT NULL                 -- how many failed there; they are not in any number here
@@ -314,6 +319,9 @@ def load_db(cfg: Config, manifest=None) -> LoadSummary:
             s.removed = len(stale)
             s.failed_by_stage = manifest.failed_by_stage() if manifest is not None else {}
             s.failed = sum(s.failed_by_stage.values())
+            conn.execute("DELETE FROM segments_fts")
+            conn.execute("INSERT INTO segments_fts (text, call_id, seg_id) "
+                         "SELECT text, call_id, idx FROM segments WHERE is_tag = 0")
             conn.execute("DELETE FROM failed_recordings")
             conn.executemany("INSERT INTO failed_recordings (stage, n) VALUES (?,?)", sorted(s.failed_by_stage.items()))
     finally:

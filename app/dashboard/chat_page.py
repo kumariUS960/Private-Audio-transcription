@@ -1,0 +1,148 @@
+"""The Chat page and the call view of the call analytics dashboard (M8).
+
+Both are reached with query parameters (?page=chat, ?call=<id>&seg=<n>) so the page keeps its single
+header and, in presentation mode, no sidebar. Everything shown from the model or from transcripts goes
+through st.text (never markdown or HTML); the only HTML here is links built from call ids that match the
+call id pattern.
+
+Chat answers come from call_analytics.chat.ask: refusals before any model call, fixed read-only queries,
+errors reduced by the central sanitiser (call_analytics/safe.py). Unverified evidence is never shown.
+"""
+import html
+import re
+
+import streamlit as st
+
+from call_analytics import aggregates as ag
+from call_analytics import chat as chat_mod
+from call_analytics.chat_tools import CALL_ID, ChatTools
+from call_analytics.db import NoDatabase, connect_readonly
+from call_analytics.llm import LLMError
+from call_analytics.safe import safe_error
+
+MAX_LINKS = 60
+FALLBACK_QUESTIONS = ["How many calls are there, and what are they about?"]
+
+
+def link(call_id: str, seg: int | None = None, label: str | None = None) -> str:
+    """An HTML link to the call view, in a new tab so the chat answer stays where it is."""
+    if not CALL_ID.match(call_id):
+        return ""
+    query = f"?call={call_id}" + (f"&seg={int(seg)}" if seg is not None else "")
+    return f'<a href="{query}" target="_blank" rel="noopener">{html.escape(label or call_id)}</a>'
+
+
+def question_buttons(questions: list[str]) -> str | None:
+    picked = None
+    st.markdown("<style>.stButton button { height: auto; min-height: 44px; } "
+                ".stButton button p { white-space: normal; }</style>", unsafe_allow_html=True)
+    cols = st.columns(3)
+    for i, q in enumerate(questions):
+        if cols[i % 3].button(q, key=f"suggest_{i}", width="stretch"):
+            picked = q
+    return picked
+
+
+def show_answer(answer: chat_mod.ChatAnswer) -> None:
+    st.text(answer.text)                                   # model text: never markdown or HTML
+    if answer.status != "answered":
+        return
+    st.caption(answer.footer(ids=False).replace("\n", " "))
+    if answer.cites:
+        st.markdown("**Where it is said**")
+        rows = [f"{link(c['call_id'], c['segment_id'], c['call_id'])} · segment {int(c['segment_id'])}, "
+                f"{c['start']:.0f} s to {c['end']:.0f} s" for c in answer.cites[:MAX_LINKS]]
+        st.markdown("<br>".join(rows), unsafe_allow_html=True)
+    if answer.call_ids:
+        st.markdown(f"**Calls behind this answer** ({len(answer.call_ids)})")
+        shown = answer.call_ids[:MAX_LINKS]
+        more = f" and {len(answer.call_ids) - MAX_LINKS} more" if len(answer.call_ids) > MAX_LINKS else ""
+        st.markdown(" · ".join(link(i) for i in shown) + more, unsafe_allow_html=True)
+    with st.expander("How this was answered"):
+        st.text(f"Function: {answer.function}\nArguments: {answer.arguments}")
+
+
+def render_chat(cfg, db, origin: str, min_group: int, presentation: bool) -> None:
+    st.markdown("""<h1 class="gp-eyebrow">Ask the data</h1>
+<p class="gp-lead">Ask about the calls in plain words. Answers come from fixed read-only queries over the
+analytics data, with the calls behind them. Overall insights only: no agent is named, ranked or compared, and
+no customer is looked up.</p>""", unsafe_allow_html=True)
+    try:
+        tools = ChatTools(db, origin, min_group)
+    except (NoDatabase, ValueError) as e:
+        st.markdown(f"<div class='gp-empty'>The chat is not available: {html.escape(safe_error(e))}</div>",
+                    unsafe_allow_html=True)
+        return
+    questions = list(cfg.get("chat.suggested_questions", FALLBACK_QUESTIONS))
+    picked = question_buttons(questions)
+    with st.form("ask", clear_on_submit=False):
+        typed = st.text_input("Your question", max_chars=chat_mod.MAX_QUESTION_CHARS, key="chat_text")
+        sent = st.form_submit_button("Ask")
+    question = picked or (typed if sent else None)
+    try:
+        if question:
+            try:
+                llm = chat_mod.make_llm(cfg)
+            except LLMError as e:                           # no chat key: say how to fix it, never fall back
+                st.session_state["chat_answer"] = chat_mod.ChatAnswer("error", f"The chat is not set up: {safe_error(e)}")
+            else:
+                with st.spinner("Looking at the calls"):
+                    st.session_state["chat_answer"] = chat_mod.ask(question, tools, llm)
+            st.session_state["chat_question"] = question
+    finally:
+        tools.close()
+    answer = st.session_state.get("chat_answer")
+    if answer is not None:
+        st.markdown("<div class='gp-h3'>Answer</div>", unsafe_allow_html=True)
+        st.caption("Question: " + st.session_state.get("chat_question", ""))
+        show_answer(answer)
+
+
+def render_call(db, call_id: str, seg: int | None, origin: str | None) -> None:
+    """One call's redacted transcript with the cited segment highlighted. origin: required origin (presentation
+    mode) or None."""
+    st.markdown('<h1 class="gp-eyebrow">Call</h1>', unsafe_allow_html=True)
+    if not CALL_ID.match(call_id or ""):
+        st.markdown("<div class='gp-empty'>That is not a call id.</div>", unsafe_allow_html=True)
+        return
+    try:
+        conn = connect_readonly(db)
+    except NoDatabase:
+        st.markdown("<div class='gp-empty'>No analytics database yet.</div>", unsafe_allow_html=True)
+        return
+    try:
+        row = conn.execute("SELECT c.origin, a.scenario, a.worst_severity, a.outcome, a.call_reason FROM calls c "
+                           "JOIN call_analysis a ON a.call_id = c.call_id WHERE c.call_id=?", (call_id,)).fetchone()
+        if row is None or (origin and row["origin"] != origin):
+            st.markdown("<div class='gp-empty'>No call with that id in this data.</div>", unsafe_allow_html=True)
+            return
+        detail = ag.call_detail(conn, call_id)
+        segments = ag.call_segments(conn, call_id)
+    finally:
+        conn.close()
+    st.markdown(f"**{call_id}** · {html.escape(row['scenario'])} · {row['worst_severity']} · "
+                f"{str(row['outcome']).replace('_', ' ')}")
+    st.caption("Summary")
+    st.text(row["call_reason"] or "none")
+    st.caption("Problems")
+    for p in detail["problems"]:
+        st.text(f"[{p['severity']}] {p['description']}")
+    st.caption("Evidence quotes (redacted transcript)")
+    shown = 0
+    for e in detail["evidence"]:
+        if not e["verified"]:                              # never shown as a quote
+            continue
+        shown += 1
+        st.text(f"segment {e['segment_id']}, {e['segment_start']:.0f} s to {e['segment_end']:.0f} s: \"{e['quote']}\"")
+    if not shown:
+        st.text("No verified evidence for this call.")
+    st.markdown("<div class='gp-h3'>Redacted transcript</div>", unsafe_allow_html=True)
+    for s in segments:
+        who = s["role"] or "tag"
+        line = f"[{s['id']}] {s['start']:.0f} s  {who}: {s['text']}"
+        if seg is not None and s["id"] == seg:
+            st.markdown("<div style='border-left:4px solid #1F5BF0;padding-left:10px;background:#EEF4FF'>"
+                        "<b>Cited segment</b></div>", unsafe_allow_html=True)
+            st.text(line)
+        else:
+            st.text(line)

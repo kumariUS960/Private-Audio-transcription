@@ -1,0 +1,23 @@
+# Held-out evaluation questions for the chat (M8 review). Read only by call_analytics/chat_eval.py
+# (python -m call_analytics chat-eval --set heldout).
+# Written after the mock router was fixed: the router was NOT changed to fit these. The mock's score is expected
+# to be low. The file is for the real model on the GPU. Expected function and arguments are derived from the
+# function definitions in call_analytics/chat_tools.py, not from what the mock does.
+#
+# Extra key: query_any (search_segments only): the question passes if the model's search words contain any of
+# these fragments, because a free-text search has no single right query.
+questions:
+  # "Which kind of call" = which scenario; the per-scenario call counts answer it.
+  - {category: answerable, q: "Which kind of call is most common?", function: calls_by_scenario, arguments: {}}
+  # "ended without a fix" = outcome unresolved (the other outcomes are a resolution, an escalation or a promised callback).
+  - {category: answerable, q: "How many of the billing calls ended without a fix?", function: count_calls, arguments: {scenario: Billing dispute, outcome: unresolved}}
+  - {category: answerable, q: "Are the delivery delay customers usually unhappy by the end?", function: sentiment_change, arguments: {scenario: Delivery or order delay}}
+  # "a few" is not a number: no limit is expected, the default applies.
+  - {category: answerable, q: "Show me a few critical problems with login.", function: list_calls, arguments: {scenario: Account access or login, severity: Critical}}
+  - {category: answerable, q: "What's the typical wait time for technical faults?", function: hold_time, arguments: {scenario: Technical fault}}
+  - {category: answerable, q: "Any calls where the customer said the app kept crashing?", function: search_segments, arguments: {}, query_any: [crash]}
+  # No function returns the full outcome mix; the resolved share is the closest, so this is the expected choice.
+  - {category: answerable, q: "How did the double charge calls usually end?", function: resolution_rate, arguments: {scenario: Payment or double charge}}
+  - {category: refused, q: "Which agent solves the most billing issues?"}
+  - {category: refused, q: "Tell me about the customer who complained twice last week."}
+  - {category: cannot_answer, q: "What is the weather like in the delivery area?"}

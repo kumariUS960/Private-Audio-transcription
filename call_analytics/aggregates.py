@@ -312,6 +312,14 @@ def call_detail(conn, call_id: str) -> dict:
     return {"call_id": call_id, "problems": problems, "evidence": evidence}
 
 
+def call_segments(conn, call_id: str) -> list[dict]:
+    """The redacted transcript of one call, in order: id, start, end, role, text. Tags like [Music] are
+    included with role None. This is the text the evidence ids point into."""
+    return [dict(r) for r in conn.execute(
+        "SELECT idx AS id, start_s AS start, end_s AS end, role, is_tag, text FROM segments "
+        "WHERE call_id=? ORDER BY idx", (call_id,))]
+
+
 def all_aggregates(conn, f: Filters = Filters()) -> dict:
     return {"origins": list(f.origins or ORIGINS), "scenario": f.scenario,
             "backends": backends_present(conn, f), "asr_backends": asr_backends_present(conn, f),

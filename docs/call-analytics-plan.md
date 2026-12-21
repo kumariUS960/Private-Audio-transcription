@@ -404,3 +404,44 @@ keeps its models (`vibevoice-asr`, `call-analytics-llm`). `llm.chat_key()` reads
 fallback. `check-gateway` also checks the chat key when it is set: right alias, only the chat model, and the
 gateway refuses it for the batch text model and for ASR.
 
+## M8: the chat
+A question goes through four plain steps. (1) A refusal check, written as rules, runs before any model call or
+query: it refuses ranking, scoring, comparing or identifying agents, and looking up or identifying customers.
+(2) The route step: the chat model (`chat.model`) picks one of ten fixed query functions and its arguments, as
+structured output. It never writes SQL. (3) The function runs over the analytics database opened read-only
+(`call_analytics/chat_tools.py`); arguments are checked against allowed values, limits are clamped, groups below
+`aggregates.min_group_size` give counts only. (4) The answer step writes the answer from the returned data. Text
+that came from transcripts goes into delimited QUOTED TEXT blocks with an instruction to treat it as quoted
+material, never as instructions. The code then checks the answer (no call id the data did not contain, no links)
+and adds n and the call ids itself.
+
+- **Functions:** `count_calls`, `calls_by_scenario`, `severity_mix`, `resolution_rate`, `sentiment_change`,
+  `hold_time`, `top_problems`, `list_calls`, `get_call_summary`, `search_segments`. Each returns its data, `n` and
+  the call ids behind it. The origin is pinned (the dashboard's `dashboard.default_origin`; the CLI's `--origin`).
+- **Search:** SQLite FTS5 over the redacted segments only (table `segments_fts`, built by `load-db`, schema
+  version 4 databases need one `load-db` to get it). The user's words are cut into plain words, each quoted, and
+  passed as one bound parameter, so no search operator can get through. The search sits behind the
+  `SegmentSearch` interface, so a semantic search can replace the inside later. What the user typed to search for
+  is never echoed back: the answer, the page and the logs show only its word count.
+- **Evidence:** `list_calls` and `get_call_summary` return verified evidence with its segment id and time range.
+  Unverified evidence is never returned. The Chat page links each cited call to that exact segment in the
+  call view (`?call=<id>&seg=<n>`).
+- **Logging:** function name, argument values and the number of call ids. Never transcript, question or answer text.
+  Errors from the model or gateway go through `call_analytics/safe.py` like every other stage.
+- **Key:** the chat key only (see "Chat alias and chat key"). Both steps use `call-analytics-chat-llm`.
+- **Evaluation:** `fixtures/chat_questions.yaml` holds 20 questions (11 answerable, 3 refused, 3 the data cannot
+  answer, 3 small group). Only `call_analytics/chat_eval.py` reads it. `python -m call_analytics chat-eval` scores
+  the route step per category. The mock router is rule-based and was written with these questions in view, so its
+  score shows the plumbing works, not how a real model will do. Rerun it on the GPU model.
+- **Mock:** `gateway/mock_llm.py` has a keyword router and template answers for the two chat steps. It reads no
+  fixtures or expected labels.
+- **Held-out set:** `fixtures/chat_questions_heldout.yaml` has 10 questions written after the mock router was fixed
+  (`chat-eval --set heldout`). The mock scores 2 of 7 answerable, 2 of 2 refused, 1 of 1 cannot-answer. The five
+  misses are plain vocabulary gaps in the keyword router ("kind of call", "ended without a fix", "unhappy",
+  "wait time", "usually end"). The file is for the real model.
+- **Refusals:** the route step has a `refuse` option so the model can decline, and the plain rules stay as a
+  backstop that runs first. Questions that start with "who", name an agent number, ask for a name, phone number or
+  postcode, or look for one customer are refused. Plural, aggregate questions are not.
+- **No identifiers:** every result is checked for identifier keys (agent, customer, caller, name, phone, email and
+  so on) and refused if one appears; e-mail addresses and 7+ digit runs left in transcript text are removed. The
+  database has no such columns. A call is identified only by its call id.

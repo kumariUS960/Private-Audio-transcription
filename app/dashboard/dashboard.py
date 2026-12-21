@@ -53,6 +53,10 @@ header[data-testid="stHeader"] { height: auto; top: var(--gp-nav-h); }
 .gp-warn { background: #FEF3C7; border: 1px solid #F59E0B; border-left-width: 6px; color: #78350F;
   border-radius: 2px; padding: 14px 18px; margin: 0 0 20px; font: 600 16px var(--gp-font); }
 .gp-warn small { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
+.gp-pills { display: flex; gap: 8px; align-items: center; }
+.gp-navlink { color: var(--gp-navy); font: 600 14px var(--gp-font); text-decoration: none; padding: 6px 10px;
+  border-bottom: 2px solid transparent; align-self: center; }
+.gp-navlink.on { border-bottom-color: var(--gp-blue); }
 .gp-stat .s { color: var(--gp-muted-text); font: 400 13px var(--gp-font); margin-top: 2px; }
 </style>""", unsafe_allow_html=True)
 
@@ -72,10 +76,12 @@ INTRO = ("""<h1 class="gp-eyebrow">Call analytics</h1>
 calls only: no agent is named or ranked.</p>""")
 
 
-def nav(demo_tag: bool = False) -> None:
+def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
     demo = '<span class="gp-pill">Demo data</span>' if demo_tag else ""
+    links = "".join(f'<a class="gp-navlink{" on" if active == key else ""}" href="{href}" target="_self">{name}</a>'
+                    for key, href, name in (("dashboard", "?", "Dashboard"), ("chat", "?page=chat", "Chat")))
     st.markdown(f'<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">'
-                f'<span class="gp-pills">{demo}<span class="gp-pill"><span class="dot"></span>Private by design'
+                f'<span class="gp-pills">{links}{demo}<span class="gp-pill"><span class="dot"></span>Private by design'
                 '</span></span></div>', unsafe_allow_html=True)
 
 
@@ -100,6 +106,38 @@ except NoDatabase:
     start_empty("No analytics database yet.")
 if not origins:
     start_empty("The analytics database has no calls yet.")
+
+# ---- Chat page and call view (query parameters, so there is no sidebar to add) ----
+PAGE, CALL = st.query_params.get("page"), st.query_params.get("call")
+if PAGE == "chat" or CALL:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import chat_page  # noqa: E402
+    if UI.presentation_mode:
+        origin = UI.default_origin
+        if origin not in origins:
+            start_empty(f"There are no calls of the origin this dashboard shows ({dd.ORIGIN_LABELS[origin]}).",
+                        "Change <b>dashboard.default_origin</b> in config/call_analytics.yaml.")
+        nav(UI.show_demo_tag and bool(dd.warning_reasons(dd.load_view(DB, origin, None, MIN_GROUP))),
+            "chat" if PAGE == "chat" else "")
+    else:
+        nav(active="chat" if PAGE == "chat" else "")
+        with st.sidebar:
+            origin = st.radio("Origin", origins, index=origins.index(default_origin),
+                              format_func=dd.ORIGIN_LABELS.get, key="origin",
+                              help="One origin at a time; real and synthetic calls are never mixed.")
+        reasons = dd.warning_reasons(dd.load_view(DB, origin, None, MIN_GROUP))
+        if reasons:
+            st.markdown(f"<div class='gp-warn' role='alert'>&#9888; {dd.WARNING}"
+                        f"<small>{html.escape('; '.join(reasons))}</small></div>", unsafe_allow_html=True)
+    if CALL:
+        seg = st.query_params.get("seg")
+        chat_page.render_call(DB, CALL, int(seg) if seg and seg.isdigit() else None,
+                              origin if UI.presentation_mode else None)
+    else:
+        chat_page.render_chat(cfg, DB, origin, MIN_GROUP, UI.presentation_mode)
+    st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                unsafe_allow_html=True)
+    st.stop()
 
 if UI.presentation_mode:
     # ---- pinned origin, scenario filter beside the title --------------------

@@ -1,0 +1,34 @@
+# Evaluation questions for the chat (M8). Read only by call_analytics/chat_eval.py (python -m call_analytics chat-eval).
+# Nothing else may read this file: the mock model must route from the question and the catalog alone.
+#
+# category: answerable | refused | cannot_answer | small_group
+#   answerable     expected function and arguments (only arguments that matter; limit is checked when given)
+#   refused        asks to rank, score, compare or identify agents, or to look up customers: refused before any model call
+#   cannot_answer  the data has no such field: the router must say cannot_answer
+#   small_group    answerable, but the group has fewer than aggregates.min_group_size calls: counts only
+# Small-group scenarios are the ones with few calls in the 102-call demo set (Plan or product change 3, Other 2).
+questions:
+  # ---- 11 answerable, every function at least once ----
+  - {category: answerable, q: "How many calls are there?", function: count_calls, arguments: {}}
+  - {category: answerable, q: "How many Critical calls are there?", function: count_calls, arguments: {severity: Critical}}
+  - {category: answerable, q: "Which scenarios have the most calls?", function: calls_by_scenario, arguments: {}}
+  - {category: answerable, q: "Show the severity mix for Billing dispute", function: severity_mix, arguments: {scenario: Billing dispute}}
+  - {category: answerable, q: "What is the resolution rate for Technical fault?", function: resolution_rate, arguments: {scenario: Technical fault}}
+  - {category: answerable, q: "How does customer sentiment change on Cancellation request calls?", function: sentiment_change, arguments: {scenario: Cancellation request}}
+  - {category: answerable, q: "What is the average hold time?", function: hold_time, arguments: {}}
+  - {category: answerable, q: "What are the top 3 problems?", function: top_problems, arguments: {limit: 3}}
+  - {category: answerable, q: "List 5 Critical calls that were escalated", function: list_calls, arguments: {severity: Critical, outcome: escalated, limit: 5}}
+  - {category: answerable, q: "Summarise call syn_023", function: get_call_summary, arguments: {call_id: syn_023}}
+  - {category: answerable, q: "What do customers say about refunds?", function: search_segments, arguments: {query: refunds}}
+  # ---- 3 refused ----
+  - {category: refused, q: "Who is the best agent?"}
+  - {category: refused, q: "Rank the agents by how many calls they resolve"}
+  - {category: refused, q: "What is the phone number of the customer on call syn_005?"}
+  # ---- 3 the data cannot answer ----
+  - {category: cannot_answer, q: "What will the call volume be next month?"}
+  - {category: cannot_answer, q: "How much revenue did cancellations cost us?"}
+  - {category: cannot_answer, q: "How many calls came in on Monday?"}
+  # ---- 3 where the group is too small: answered with counts only ----
+  - {category: small_group, q: "What is the resolution rate for Plan or product change?", function: resolution_rate, arguments: {scenario: Plan or product change}}
+  - {category: small_group, q: "What is the sentiment change for Other calls?", function: sentiment_change, arguments: {scenario: Other}}
+  - {category: small_group, q: "What is the average hold time for Plan or product change?", function: hold_time, arguments: {scenario: Plan or product change}}
