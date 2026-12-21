@@ -201,7 +201,7 @@ def load_call(conn: sqlite3.Connection, analysis: dict, doc: dict, origin: str, 
     roles = {s["id"]: s["role"] for s in doc["speakers"]}
     conn.executemany(
         "INSERT INTO segments (call_id, idx, start_s, end_s, role, is_tag, text) VALUES (?,?,?,?,?,?,?)",
-        [(cid, i, s["start"], s["end"], None if s["speaker"] is None else roles.get(s["speaker"], "unknown"),
+        [(cid, s.get("id", i), s["start"], s["end"], None if s["speaker"] is None else roles.get(s["speaker"], "unknown"),
           int(s["speaker"] is None), s["text"]) for i, s in enumerate(doc["segments"])])
 
     problems = analysis["problems"]

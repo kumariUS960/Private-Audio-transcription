@@ -26,7 +26,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from call_analytics.config import load_config  # noqa: E402
-from call_analytics.schemas import transcript_errors  # noqa: E402
+from call_analytics.schemas import number_segments, transcript_errors  # noqa: E402
 from call_analytics.stats import call_stats  # noqa: E402
 
 DIALOGUES = ROOT / "fixtures" / "dialogues.yaml"
@@ -326,6 +326,7 @@ def build_call(call: dict, cfg) -> dict:
     for s in segments:
         s["start"], s["end"] = round(s["start"], 2), round(s["end"], 2)
     segments.sort(key=lambda s: s["start"])
+    segments = number_segments(segments)
     stats = call_stats(segments, speakers, cfg.get("hold.music_tags", ["[Music]"]),
                        cfg.get("hold.silence_threshold_s", 10))
     return {

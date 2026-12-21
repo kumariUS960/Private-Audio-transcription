@@ -34,162 +34,189 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.09,
       "end": 9.17,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Aisha. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.68,
       "end": 11.19,
       "speaker": 1,
       "text": "It's Jessica Palmer."
     },
     {
+      "id": 2,
       "start": 11.63,
       "end": 15.07,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 15.92,
       "end": 16.94,
       "speaker": 1,
       "text": "It's 95028976."
     },
     {
+      "id": 4,
       "start": 17.72,
       "end": 23.26,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 24.36,
       "end": 25.36,
       "speaker": 1,
       "text": "May."
     },
     {
+      "id": 6,
       "start": 26.5,
       "end": 30.44,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.58,
       "end": 41.01,
       "speaker": 1,
       "text": "The signal has been terrible since the weekend and calls cut off. I hope you can help me with it."
     },
     {
+      "id": 8,
       "start": 42.23,
       "end": 44.26,
       "speaker": 0,
       "text": "What colour are the lights?"
     },
     {
+      "id": 9,
       "start": 44.97,
       "end": 48.75,
       "speaker": 1,
       "text": "Mostly green, but one of them blinks orange."
     },
     {
+      "id": 10,
       "start": 50.08,
       "end": 52.36,
       "speaker": 0,
       "text": "Have you restarted the router?"
     },
     {
+      "id": 11,
       "start": 52.91,
       "end": 58.43,
       "speaker": 1,
       "text": "Twice now, and it comes straight back to the same thing."
     },
     {
+      "id": 12,
       "start": 59.46,
       "end": 61.74,
       "speaker": 0,
       "text": "Are all your devices affected?"
     },
     {
+      "id": 13,
       "start": 62.37,
       "end": 66.21,
       "speaker": 1,
       "text": "Every one of them, phones and the laptop."
     },
     {
+      "id": 14,
       "start": 67.47,
       "end": 70.05,
       "speaker": 0,
       "text": "I'm reading through the history now."
     },
     {
+      "id": 15,
       "start": 70.87,
       "end": 72.76,
       "speaker": 1,
       "text": "No problem, I'm here."
     },
     {
+      "id": 16,
       "start": 78.02,
       "end": 84.82,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 17,
       "start": 85.42,
       "end": 340.42,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 18,
       "start": 341.28,
       "end": 342.98,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 19,
       "start": 343.88,
       "end": 349.43,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 20,
       "start": 350.82,
       "end": 352.66,
       "speaker": 1,
       "text": "Yes, that makes sense."
     },
     {
+      "id": 21,
       "start": 353.18,
       "end": 361.94,
       "speaker": 0,
       "text": "I've refreshed the line from our side and it's stable now. You should see that within a couple of days."
     },
     {
+      "id": 22,
       "start": 362.39,
       "end": 364.64,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 23,
       "start": 365.46,
       "end": 370.76,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 24,
       "start": 371.26,
       "end": 375.04,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 25,
       "start": 376.16,
       "end": 377.65,
       "speaker": 1,
       "text": "Perfect, thank you."
     },
     {
+      "id": 26,
       "start": 378.06,
       "end": 380.69,
       "speaker": 0,

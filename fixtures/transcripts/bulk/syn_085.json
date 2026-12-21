@@ -34,186 +34,217 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.68,
       "end": 8.88,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.43,
       "end": 10.86,
       "speaker": 1,
       "text": "It's David Mitchell."
     },
     {
+      "id": 2,
       "start": 11.57,
       "end": 14.92,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 15.32,
       "end": 16.34,
       "speaker": 1,
       "text": "It's 12579334."
     },
     {
+      "id": 4,
       "start": 16.75,
       "end": 22.02,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 22.43,
       "end": 23.43,
       "speaker": 1,
       "text": "March."
     },
     {
+      "id": 6,
       "start": 24.03,
       "end": 27.92,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 28.53,
       "end": 38.34,
       "speaker": 1,
       "text": "My payment failed on the website but the bank shows it has gone through. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 39.39,
       "end": 44.25,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 45.26,
       "end": 51.23,
       "speaker": 1,
       "text": "It has cost me money and I'm thinking of going to other providers."
     },
     {
+      "id": 10,
       "start": 52.57,
       "end": 55.05,
       "speaker": 0,
       "text": "Did you get a confirmation email?"
     },
     {
+      "id": 11,
       "start": 56.42,
       "end": 60.45,
       "speaker": 1,
       "text": "I got one, but only for the first attempt."
     },
     {
+      "id": 12,
       "start": 61.27,
       "end": 63.6,
       "speaker": 0,
       "text": "Which card did you use?"
     },
     {
+      "id": 13,
       "start": 64.89,
       "end": 68.92,
       "speaker": 1,
       "text": "The same debit card I always use for this."
     },
     {
+      "id": 14,
       "start": 69.39,
       "end": 71.89,
       "speaker": 0,
       "text": "What date does your bank show?"
     },
     {
+      "id": 15,
       "start": 73.23,
       "end": 78.98,
       "speaker": 1,
       "text": "It shows the third, and there are two entries side by side."
     },
     {
+      "id": 16,
       "start": 79.52,
       "end": 83.67,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 17,
       "start": 84.65,
       "end": 88.19,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 18,
       "start": 96.44,
       "end": 100.98,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 19,
       "start": 101.57,
       "end": 103.01,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 20,
       "start": 111.74,
       "end": 117.83,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 21,
       "start": 118.43,
       "end": 177.43,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 22,
       "start": 178.25,
       "end": 180.01,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 23,
       "start": 180.92,
       "end": 185.82,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 24,
       "start": 186.63,
       "end": 189.4,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 25,
       "start": 189.9,
       "end": 196.76,
       "speaker": 0,
       "text": "I've found the extra payment and reversed it. You should see that within a couple of days."
     },
     {
+      "id": 26,
       "start": 198.05,
       "end": 200.53,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 27,
       "start": 200.95,
       "end": 206.05,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 28,
       "start": 207.11,
       "end": 211.08,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 29,
       "start": 211.54,
       "end": 213.99,
       "speaker": 1,
       "text": "Brilliant, thanks for your help."
     },
     {
+      "id": 30,
       "start": 214.67,
       "end": 217.39,
       "speaker": 0,

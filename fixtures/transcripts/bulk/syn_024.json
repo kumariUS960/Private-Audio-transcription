@@ -34,174 +34,203 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.64,
       "end": 9.6,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Grace. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.9,
       "end": 12.31,
       "speaker": 1,
       "text": "It's Olivia Turner."
     },
     {
+      "id": 2,
       "start": 13.3,
       "end": 16.7,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.75,
       "end": 18.75,
       "speaker": 1,
       "text": "It's 77689802."
     },
     {
+      "id": 4,
       "start": 19.29,
       "end": 24.69,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 26.03,
       "end": 27.03,
       "speaker": 1,
       "text": "March."
     },
     {
+      "id": 6,
       "start": 28.13,
       "end": 31.89,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.44,
       "end": 41.66,
       "speaker": 1,
       "text": "I'm locked out of the app and the reset email never arrives. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 42.53,
       "end": 47.45,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 48.3,
       "end": 52.41,
       "speaker": 1,
       "text": "I've had this again and again all week."
     },
     {
+      "id": 10,
       "start": 53.79,
       "end": 57.7,
       "speaker": 0,
       "text": "Are you trying on a phone or a computer?"
     },
     {
+      "id": 11,
       "start": 58.22,
       "end": 61.82,
       "speaker": 1,
       "text": "I've tried both, it's the same on each."
     },
     {
+      "id": 12,
       "start": 62.6,
       "end": 65.35,
       "speaker": 0,
       "text": "Do you see an error message?"
     },
     {
+      "id": 13,
       "start": 66.1,
       "end": 68.83,
       "speaker": 1,
       "text": "It only says something went wrong."
     },
     {
+      "id": 14,
       "start": 69.54,
       "end": 73.49,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 15,
       "start": 74.43,
       "end": 75.43,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 16,
       "start": 80.86,
       "end": 84.51,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 17,
       "start": 85.48,
       "end": 88.83,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 18,
       "start": 95.61,
       "end": 101.68,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 19,
       "start": 102.28,
       "end": 246.28,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 20,
       "start": 247.32,
       "end": 248.93,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 21,
       "start": 249.56,
       "end": 255.03,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 22,
       "start": 255.78,
       "end": 258.61,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 23,
       "start": 259.12,
       "end": 263.34,
       "speaker": 0,
       "text": "I'm sorry, I can't change that from here today."
     },
     {
+      "id": 24,
       "start": 264.13,
       "end": 266.56,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 25,
       "start": 267.26,
       "end": 272.96,
       "speaker": 0,
       "text": "There's nothing more I can do on this call, though your reference is TCK-178616."
     },
     {
+      "id": 26,
       "start": 273.44,
       "end": 277.63,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 27,
       "start": 278.29,
       "end": 280.73,
       "speaker": 1,
       "text": "I'm still frustrated, but fine."
     },
     {
+      "id": 28,
       "start": 281.58,
       "end": 284.12,
       "speaker": 0,

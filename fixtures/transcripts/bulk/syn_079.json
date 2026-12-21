@@ -34,168 +34,196 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.99,
       "end": 8.83,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.24,
       "end": 10.67,
       "speaker": 1,
       "text": "It's Mohammed Khan."
     },
     {
+      "id": 2,
       "start": 12.07,
       "end": 15.63,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 16.19,
       "end": 17.21,
       "speaker": 1,
       "text": "It's 94660671."
     },
     {
+      "id": 4,
       "start": 18.42,
       "end": 23.97,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.31,
       "end": 26.31,
       "speaker": 1,
       "text": "March."
     },
     {
+      "id": 6,
       "start": 27.11,
       "end": 31.2,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.53,
       "end": 42.79,
       "speaker": 1,
       "text": "I sent the item back two weeks ago and the refund still hasn't shown up. I hope you can help me with it."
     },
     {
+      "id": 8,
       "start": 43.2,
       "end": 47.69,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 48.26,
       "end": 54.74,
       "speaker": 1,
       "text": "It has cost me money and I'm thinking of going to other providers."
     },
     {
+      "id": 10,
       "start": 55.43,
       "end": 58.16,
       "speaker": 0,
       "text": "Do you have the return reference?"
     },
     {
+      "id": 11,
       "start": 59.56,
       "end": 64.17,
       "speaker": 1,
       "text": "I do, it's on the slip in front of me."
     },
     {
+      "id": 12,
       "start": 65.32,
       "end": 68.24,
       "speaker": 0,
       "text": "When did you send the item back?"
     },
     {
+      "id": 13,
       "start": 69.0,
       "end": 73.67,
       "speaker": 1,
       "text": "On the second, and I kept the proof of postage."
     },
     {
+      "id": 14,
       "start": 74.52,
       "end": 78.25,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 15,
       "start": 79.05,
       "end": 80.05,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 16,
       "start": 83.48,
       "end": 88.09,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 17,
       "start": 89.1,
       "end": 90.42,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 18,
       "start": 96.68,
       "end": 101.89,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 19,
       "start": 103.27,
       "end": 105.09,
       "speaker": 1,
       "text": "Yes, that makes sense."
     },
     {
+      "id": 20,
       "start": 106.45,
       "end": 112.77,
       "speaker": 0,
       "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
     },
     {
+      "id": 21,
       "start": 113.65,
       "end": 115.85,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 22,
       "start": 116.47,
       "end": 120.53,
       "speaker": 0,
       "text": "Expect that callback by five, and your reference is TCK-788201."
     },
     {
+      "id": 23,
       "start": 121.62,
       "end": 125.72,
       "speaker": 0,
       "text": "Is there a number we can reach you on?"
     },
     {
+      "id": 24,
       "start": 126.71,
       "end": 127.71,
       "speaker": 1,
       "text": "07700 900470."
     },
     {
+      "id": 25,
       "start": 128.9,
       "end": 132.9,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 26,
       "start": 133.53,
       "end": 134.9,
       "speaker": 1,
       "text": "Perfect, thank you."
     },
     {
+      "id": 27,
       "start": 135.98,
       "end": 138.52,
       "speaker": 0,

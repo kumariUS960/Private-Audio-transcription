@@ -34,180 +34,210 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.27,
       "end": 9.24,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Aisha. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.48,
       "end": 11.98,
       "speaker": 1,
       "text": "It's Laura Bennett."
     },
     {
+      "id": 2,
       "start": 13.13,
       "end": 16.77,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.43,
       "end": 18.43,
       "speaker": 1,
       "text": "It's 92348312."
     },
     {
+      "id": 4,
       "start": 19.55,
       "end": 24.43,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.33,
       "end": 26.33,
       "speaker": 1,
       "text": "February."
     },
     {
+      "id": 6,
       "start": 27.49,
       "end": 31.4,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.56,
       "end": 42.47,
       "speaker": 1,
       "text": "My payment failed on the website but the bank shows it has gone through. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 43.21,
       "end": 48.08,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 49.4,
       "end": 54.12,
       "speaker": 1,
       "text": "That money matters to me, I have rent to cover."
     },
     {
+      "id": 10,
       "start": 54.91,
       "end": 57.07,
       "speaker": 0,
       "text": "Which card did you use?"
     },
     {
+      "id": 11,
       "start": 58.44,
       "end": 62.65,
       "speaker": 1,
       "text": "The same debit card I always use for this."
     },
     {
+      "id": 12,
       "start": 63.52,
       "end": 66.0,
       "speaker": 0,
       "text": "What date does your bank show?"
     },
     {
+      "id": 13,
       "start": 66.46,
       "end": 71.72,
       "speaker": 1,
       "text": "It shows the third, and there are two entries side by side."
     },
     {
+      "id": 14,
       "start": 72.14,
       "end": 76.08,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 15,
       "start": 77.19,
       "end": 80.49,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 16,
       "start": 86.3,
       "end": 90.4,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 17,
       "start": 91.22,
       "end": 92.22,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 18,
       "start": 99.1,
       "end": 103.76,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 19,
       "start": 104.27,
       "end": 106.32,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 20,
       "start": 112.3,
       "end": 117.82,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 21,
       "start": 118.86,
       "end": 121.61,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 22,
       "start": 122.48,
       "end": 129.24,
       "speaker": 0,
       "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
     },
     {
+      "id": 23,
       "start": 129.81,
       "end": 132.28,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 24,
       "start": 133.53,
       "end": 138.2,
       "speaker": 0,
       "text": "Expect that callback by five, and your reference is TCK-616487."
     },
     {
+      "id": 25,
       "start": 138.86,
       "end": 141.96,
       "speaker": 0,
       "text": "Which email should the summary go to?"
     },
     {
+      "id": 26,
       "start": 142.48,
       "end": 143.88,
       "speaker": 1,
       "text": "laura.bennett@example.com is fine."
     },
     {
+      "id": 27,
       "start": 144.39,
       "end": 148.36,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 28,
       "start": 149.5,
       "end": 152.49,
       "speaker": 1,
       "text": "Honestly, I'd hoped for better. Goodbye."
     },
     {
+      "id": 29,
       "start": 153.21,
       "end": 155.8,
       "speaker": 0,

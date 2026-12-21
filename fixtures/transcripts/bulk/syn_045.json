@@ -34,162 +34,189 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.89,
       "end": 9.24,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Aisha. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.66,
       "end": 11.17,
       "speaker": 1,
       "text": "It's Mohammed Khan."
     },
     {
+      "id": 2,
       "start": 11.81,
       "end": 15.53,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 16.04,
       "end": 17.04,
       "speaker": 1,
       "text": "It's 28070718."
     },
     {
+      "id": 4,
       "start": 18.06,
       "end": 23.6,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 24.99,
       "end": 25.99,
       "speaker": 1,
       "text": "July."
     },
     {
+      "id": 6,
       "start": 27.27,
       "end": 31.47,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.66,
       "end": 42.46,
       "speaker": 1,
       "text": "There's an item on this month's invoice that I never asked for. I hope you can help me with it."
     },
     {
+      "id": 8,
       "start": 43.05,
       "end": 47.65,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 48.87,
       "end": 52.52,
       "speaker": 1,
       "text": "I've had this again and again all week."
     },
     {
+      "id": 10,
       "start": 53.65,
       "end": 57.6,
       "speaker": 0,
       "text": "Do you have the bill in front of you?"
     },
     {
+      "id": 11,
       "start": 58.72,
       "end": 62.85,
       "speaker": 1,
       "text": "Yes, I've got it open on my laptop now."
     },
     {
+      "id": 12,
       "start": 63.72,
       "end": 66.53,
       "speaker": 0,
       "text": "Has anything changed at home recently?"
     },
     {
+      "id": 13,
       "start": 67.8,
       "end": 72.74,
       "speaker": 1,
       "text": "Not that I know of, it's the same as every month."
     },
     {
+      "id": 14,
       "start": 73.59,
       "end": 77.41,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 15,
       "start": 78.47,
       "end": 81.93,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 16,
       "start": 91.01,
       "end": 95.88,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 17,
       "start": 96.4,
       "end": 97.87,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 18,
       "start": 103.64,
       "end": 107.58,
       "speaker": 0,
       "text": "One moment while I look into that for you."
     },
     {
+      "id": 19,
       "start": 125.3,
       "end": 130.28,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 20,
       "start": 131.54,
       "end": 133.5,
       "speaker": 1,
       "text": "Yes, that makes sense."
     },
     {
+      "id": 21,
       "start": 134.33,
       "end": 144.6,
       "speaker": 0,
       "text": "I can see the fee was added by mistake, so I've adjusted the bill. You should see that within a couple of days."
     },
     {
+      "id": 22,
       "start": 145.75,
       "end": 148.24,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 23,
       "start": 148.66,
       "end": 154.02,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 24,
       "start": 155.15,
       "end": 159.2,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 25,
       "start": 159.75,
       "end": 161.74,
       "speaker": 1,
       "text": "Lovely, thanks a lot."
     },
     {
+      "id": 26,
       "start": 162.24,
       "end": 164.91,
       "speaker": 0,

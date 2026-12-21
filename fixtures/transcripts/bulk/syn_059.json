@@ -34,198 +34,231 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.92,
       "end": 9.78,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Grace. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.34,
       "end": 11.65,
       "speaker": 1,
       "text": "It's Jessica Palmer."
     },
     {
+      "id": 2,
       "start": 12.18,
       "end": 15.68,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 16.16,
       "end": 17.19,
       "speaker": 1,
       "text": "It's 88072016."
     },
     {
+      "id": 4,
       "start": 18.3,
       "end": 23.28,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 24.62,
       "end": 25.62,
       "speaker": 1,
       "text": "February."
     },
     {
+      "id": 6,
       "start": 26.8,
       "end": 30.72,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.77,
       "end": 39.61,
       "speaker": 1,
       "text": "The parcel tracking has said dispatched for over a week now. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 40.26,
       "end": 45.02,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 45.74,
       "end": 51.2,
       "speaker": 1,
       "text": "I can work round it for now, but it's a nuisance."
     },
     {
+      "id": 10,
       "start": 51.86,
       "end": 55.63,
       "speaker": 0,
       "text": "Is the delivery address the one on your account?"
     },
     {
+      "id": 11,
       "start": 56.86,
       "end": 60.16,
       "speaker": 1,
       "text": "Yes, it's the same address as always."
     },
     {
+      "id": 12,
       "start": 61.04,
       "end": 63.58,
       "speaker": 0,
       "text": "Did the courier leave a card?"
     },
     {
+      "id": 13,
       "start": 64.82,
       "end": 68.36,
       "speaker": 1,
       "text": "No card, no text, nothing through the door."
     },
     {
+      "id": 14,
       "start": 69.17,
       "end": 72.39,
       "speaker": 0,
       "text": "Is anyone usually home in the daytime?"
     },
     {
+      "id": 15,
       "start": 73.13,
       "end": 76.53,
       "speaker": 1,
       "text": "Yes, I work from home most days."
     },
     {
+      "id": 16,
       "start": 77.34,
       "end": 81.4,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 17,
       "start": 82.63,
       "end": 84.64,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 18,
       "start": 92.93,
       "end": 96.72,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 19,
       "start": 97.26,
       "end": 98.26,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 20,
       "start": 107.1,
       "end": 109.61,
       "speaker": 0,
       "text": "I'm reading through the history now."
     },
     {
+      "id": 21,
       "start": 110.28,
       "end": 112.29,
       "speaker": 1,
       "text": "No problem, I'm here."
     },
     {
+      "id": 22,
       "start": 118.74,
       "end": 123.64,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 23,
       "start": 124.2,
       "end": 125.58,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 24,
       "start": 130.01,
       "end": 133.77,
       "speaker": 0,
       "text": "One moment while I look into that for you."
     },
     {
+      "id": 25,
       "start": 159.69,
       "end": 165.06,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 26,
       "start": 165.59,
       "end": 168.66,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 27,
       "start": 170.0,
       "end": 176.39,
       "speaker": 0,
       "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
     },
     {
+      "id": 28,
       "start": 176.98,
       "end": 179.21,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 29,
       "start": 180.22,
       "end": 184.67,
       "speaker": 0,
       "text": "Expect that callback by five, and your reference is TCK-930961."
     },
     {
+      "id": 30,
       "start": 186.01,
       "end": 190.15,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 31,
       "start": 191.5,
       "end": 194.02,
       "speaker": 1,
       "text": "I'm still frustrated, but fine."
     },
     {
+      "id": 32,
       "start": 194.52,
       "end": 197.14,
       "speaker": 0,

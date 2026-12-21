@@ -34,198 +34,231 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.05,
       "end": 8.63,
       "speaker": 0,
       "text": "Thanks for calling, you're through to Jonah in customer care. Can I take your name, please?"
     },
     {
+      "id": 1,
       "start": 9.25,
       "end": 11.55,
       "speaker": 1,
       "text": "Hi, yes, it's Margaret Lindqvist."
     },
     {
+      "id": 2,
       "start": 12.8,
       "end": 16.52,
       "speaker": 0,
       "text": "Hi Margaret. What can I help with today?"
     },
     {
+      "id": 3,
       "start": 17.42,
       "end": 29.04,
       "speaker": 1,
       "text": "I can't get into my account online. It says my account is locked. I've tried resetting the password but the code never comes through."
     },
     {
+      "id": 4,
       "start": 30.18,
       "end": 36.58,
       "speaker": 0,
       "text": "That's annoying, I'm sorry. We'll get you back in. Can you give me your account number?"
     },
     {
+      "id": 5,
       "start": 37.85,
       "end": 51.15,
       "speaker": 1,
       "text": "I've got it on a letter here. Four five one two, seven seven three nine. No, sorry, that's the old one. It's four eight two zero, six one five five."
     },
     {
+      "id": 6,
       "start": 51.6,
       "end": 60.5,
       "speaker": 0,
       "text": "Thank you, I've found it. For security, can you confirm your date of birth and the mobile number on the account?"
     },
     {
+      "id": 7,
       "start": 61.28,
       "end": 71.39,
       "speaker": 1,
       "text": "Second of November, nineteen fifty eight. And the mobile is oh seven seven double oh, nine double oh, three one eight."
     },
     {
+      "id": 8,
       "start": 72.6,
       "end": 80.32,
       "speaker": 0,
       "text": "Thank you, that matches. I can see the account was locked after five wrong password attempts this morning."
     },
     {
+      "id": 9,
       "start": 81.61,
       "end": 88.27,
       "speaker": 1,
       "text": "That was me, I kept getting it wrong. I'm not very good with these things."
     },
     {
+      "id": 10,
       "start": 88.85,
       "end": 101.16,
       "speaker": 0,
       "text": "Not at all, it happens a lot. The reason the reset code isn't arriving is that two-factor authentication is sending it to an old landline number, not your mobile."
     },
     {
+      "id": 11,
       "start": 100.03,
       "end": 103.71,
       "speaker": 1,
       "text": "Oh, that's the house we moved out of."
     },
     {
+      "id": 12,
       "start": 104.95,
       "end": 113.61,
       "speaker": 0,
       "text": "That explains it. I'll update the two-factor number to your mobile ending three one eight. Is that all right?"
     },
     {
+      "id": 13,
       "start": 114.8,
       "end": 115.8,
       "speaker": 1,
       "text": "Yes please."
     },
     {
+      "id": 14,
       "start": 116.4,
       "end": 119.4,
       "speaker": null,
       "text": "[Noise]"
     },
     {
+      "id": 15,
       "start": 120.16,
       "end": 130.1,
       "speaker": 0,
       "text": "Done. Now I'm going to unlock the account and send a reset link. You should get a text in the next minute or so."
     },
     {
+      "id": 16,
       "start": 130.88,
       "end": 137.46,
       "speaker": 1,
       "text": "Hold on, I need my glasses. Yes, it's here. It says click the link."
     },
     {
+      "id": 17,
       "start": 138.68,
       "end": 144.71,
       "speaker": 0,
       "text": "Perfect. If you tap that, it'll ask you to choose a new password."
     },
     {
+      "id": 18,
       "start": 145.78,
       "end": 148.86,
       "speaker": 1,
       "text": "Okay, I'm typing one in now."
     },
     {
+      "id": 19,
       "start": 158.04,
       "end": 160.07,
       "speaker": 1,
       "text": "It says password changed."
     },
     {
+      "id": 20,
       "start": 160.86,
       "end": 167.16,
       "speaker": 0,
       "text": "Great. Now try logging in on the website with your email and the new password."
     },
     {
+      "id": 21,
       "start": 168.35,
       "end": 176.9,
       "speaker": 1,
       "text": "Okay. Margaret dot lindqvist at example dot com. And the password. It's asking for a code now."
     },
     {
+      "id": 22,
       "start": 177.38,
       "end": 182.19,
       "speaker": 0,
       "text": "That's the two-factor code. It'll come to your mobile this time."
     },
     {
+      "id": 23,
       "start": 183.4,
       "end": 192.07,
       "speaker": 1,
       "text": "Yes, here it is. Five, three, nine, one, two, zero. I'm in! I can see my bills."
     },
     {
+      "id": 24,
       "start": 193.31,
       "end": 202.31,
       "speaker": 0,
       "text": "Lovely. While you're logged in, shall I show you where to change your phone number yourself, so this doesn't happen again?"
     },
     {
+      "id": 25,
       "start": 203.49,
       "end": 206.12,
       "speaker": 1,
       "text": "Yes please, I'd never have known."
     },
     {
+      "id": 26,
       "start": 206.98,
       "end": 219.58,
       "speaker": 0,
       "text": "Click on your name at the top right, then account details, then security. The number for the codes is listed there and you can change it any time."
     },
     {
+      "id": 27,
       "start": 220.59,
       "end": 226.09,
       "speaker": 1,
       "text": "Account details, security. Yes, I can see my mobile number there now."
     },
     {
+      "id": 28,
       "start": 226.86,
       "end": 238.35,
       "speaker": 0,
       "text": "Brilliant. So to recap, the account is unlocked, your password is changed, and the security codes now go to your mobile, not the old landline."
     },
     {
+      "id": 29,
       "start": 239.24,
       "end": 245.54,
       "speaker": 1,
       "text": "Thank you so much, Jonah. I was getting really worried I'd been hacked."
     },
     {
+      "id": 30,
       "start": 246.17,
       "end": 254.11,
       "speaker": 0,
       "text": "No, nothing like that, it was just the old number. Is there anything else I can help with?"
     },
     {
+      "id": 31,
       "start": 254.77,
       "end": 256.97,
       "speaker": 1,
       "text": "No, that's lovely. Thank you."
     },
     {
+      "id": 32,
       "start": 257.59,
       "end": 260.46,
       "speaker": 0,

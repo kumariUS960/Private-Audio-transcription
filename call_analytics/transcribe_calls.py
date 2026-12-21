@@ -31,6 +31,7 @@ from .audio import CallAudio, is_silent, read_audio, require_stereo, resample, s
 from .config import REPO_ROOT, Config
 from .llm import batch_key, gateway_backend
 from .safe import logged_stage
+from .schemas import number_segments
 from .manifest import Manifest
 from .schemas import transcript_errors
 from .stats import call_stats
@@ -168,7 +169,7 @@ def build_transcript(row, audio: CallAudio, speakers: list[dict], segments: list
                        "hotwords_version": cfg.get("asr.hotwords_version"), "redaction": None,
                        "processed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
         "speakers": speakers,
-        "segments": segments,
+        "segments": number_segments(segments),
         "stats": stats,
         "redactions": {},
     }

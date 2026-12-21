@@ -180,6 +180,11 @@
         ],
         "additionalProperties": false,
         "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "the segment's number in this call: 0, 1, 2... in time order. Optional (older files have none); when present on any segment it is on all of them. Public reference: call_id plus id."
+          },
           "start": {
             "type": "number",
             "minimum": 0

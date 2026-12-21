@@ -34,186 +34,217 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.69,
       "end": 9.43,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Tom. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.77,
       "end": 12.19,
       "speaker": 1,
       "text": "It's Anil Sharma."
     },
     {
+      "id": 2,
       "start": 13.45,
       "end": 16.92,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.7,
       "end": 18.7,
       "speaker": 1,
       "text": "It's 30308541."
     },
     {
+      "id": 4,
       "start": 19.59,
       "end": 24.44,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.24,
       "end": 26.24,
       "speaker": 1,
       "text": "July."
     },
     {
+      "id": 6,
       "start": 27.21,
       "end": 30.87,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.1,
       "end": 42.56,
       "speaker": 1,
       "text": "Last time I rang I was promised a letter and nobody ever called or wrote. I'm really not happy, to be honest."
     },
     {
+      "id": 8,
       "start": 43.36,
       "end": 48.11,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 48.54,
       "end": 54.14,
       "speaker": 1,
       "text": "This is the third time I've had to ring about it."
     },
     {
+      "id": 10,
       "start": 55.5,
       "end": 58.11,
       "speaker": 0,
       "text": "What were you told would happen?"
     },
     {
+      "id": 11,
       "start": 58.68,
       "end": 63.28,
       "speaker": 1,
       "text": "That someone would write to me within five days."
     },
     {
+      "id": 12,
       "start": 63.93,
       "end": 66.58,
       "speaker": 0,
       "text": "Did you get a ticket number?"
     },
     {
+      "id": 13,
       "start": 67.12,
       "end": 71.99,
       "speaker": 1,
       "text": "I did, I wrote it on the back of an envelope."
     },
     {
+      "id": 14,
       "start": 72.84,
       "end": 75.47,
       "speaker": 0,
       "text": "Do you remember when you called?"
     },
     {
+      "id": 15,
       "start": 76.44,
       "end": 80.85,
       "speaker": 1,
       "text": "It was about two weeks ago, in the afternoon."
     },
     {
+      "id": 16,
       "start": 82.12,
       "end": 86.52,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 17,
       "start": 87.56,
       "end": 89.33,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 18,
       "start": 95.35,
       "end": 100.38,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 19,
       "start": 101.45,
       "end": 102.99,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 20,
       "start": 110.67,
       "end": 117.11,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 21,
       "start": 117.71,
       "end": 177.71,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 22,
       "start": 178.33,
       "end": 180.1,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 23,
       "start": 180.75,
       "end": 186.11,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 24,
       "start": 186.52,
       "end": 189.79,
       "speaker": 1,
       "text": "That's not really good enough, is it."
     },
     {
+      "id": 25,
       "start": 191.03,
       "end": 199.53,
       "speaker": 0,
       "text": "I've logged your feedback and sent the letter you were expecting. You should see that within a couple of days."
     },
     {
+      "id": 26,
       "start": 200.36,
       "end": 202.65,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 27,
       "start": 203.79,
       "end": 209.41,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 28,
       "start": 210.1,
       "end": 213.83,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 29,
       "start": 214.6,
       "end": 218.81,
       "speaker": 1,
       "text": "Well, that's better. Thank you for actually sorting it."
     },
     {
+      "id": 30,
       "start": 219.74,
       "end": 222.15,
       "speaker": 0,

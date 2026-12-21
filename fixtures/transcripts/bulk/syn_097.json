@@ -34,174 +34,203 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.39,
       "end": 9.86,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.39,
       "end": 11.89,
       "speaker": 1,
       "text": "It's David Mitchell."
     },
     {
+      "id": 2,
       "start": 13.18,
       "end": 16.61,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.61,
       "end": 18.61,
       "speaker": 1,
       "text": "It's 97797010."
     },
     {
+      "id": 4,
       "start": 19.19,
       "end": 24.49,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.25,
       "end": 26.25,
       "speaker": 1,
       "text": "February."
     },
     {
+      "id": 6,
       "start": 27.02,
       "end": 30.78,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.79,
       "end": 40.74,
       "speaker": 1,
       "text": "There's an item on this month's invoice that I never asked for. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 41.63,
       "end": 46.61,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 47.87,
       "end": 52.77,
       "speaker": 1,
       "text": "This is the third time I've had to ring about it."
     },
     {
+      "id": 10,
       "start": 54.0,
       "end": 57.97,
       "speaker": 0,
       "text": "Do you have the bill in front of you?"
     },
     {
+      "id": 11,
       "start": 59.2,
       "end": 63.59,
       "speaker": 1,
       "text": "Yes, I've got it open on my laptop now."
     },
     {
+      "id": 12,
       "start": 64.78,
       "end": 67.98,
       "speaker": 0,
       "text": "Which line on the bill is it?"
     },
     {
+      "id": 13,
       "start": 69.08,
       "end": 74.87,
       "speaker": 1,
       "text": "It's the one near the bottom marked as a one off service fee."
     },
     {
+      "id": 14,
       "start": 75.61,
       "end": 78.07,
       "speaker": 0,
       "text": "Has anything changed at home recently?"
     },
     {
+      "id": 15,
       "start": 78.73,
       "end": 84.38,
       "speaker": 1,
       "text": "Not that I know of, it's the same as every month."
     },
     {
+      "id": 16,
       "start": 84.81,
       "end": 88.85,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 17,
       "start": 89.88,
       "end": 93.35,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 18,
       "start": 101.82,
       "end": 108.16,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 19,
       "start": 108.76,
       "end": 151.76,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 20,
       "start": 152.94,
       "end": 154.72,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 21,
       "start": 155.39,
       "end": 160.5,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 22,
       "start": 160.97,
       "end": 164.03,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 23,
       "start": 165.26,
       "end": 169.47,
       "speaker": 0,
       "text": "I'm sorry, I can't change that from here today."
     },
     {
+      "id": 24,
       "start": 170.24,
       "end": 172.8,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 25,
       "start": 173.3,
       "end": 179.32,
       "speaker": 0,
       "text": "There's nothing more I can do on this call, though your reference is TCK-604594."
     },
     {
+      "id": 26,
       "start": 179.81,
       "end": 183.41,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 27,
       "start": 184.56,
       "end": 187.49,
       "speaker": 1,
       "text": "Great, thank you, that's a relief."
     },
     {
+      "id": 28,
       "start": 188.59,
       "end": 191.27,
       "speaker": 0,

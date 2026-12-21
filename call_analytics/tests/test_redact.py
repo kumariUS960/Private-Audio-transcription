@@ -150,6 +150,15 @@ def test_redact_transcript(redactor):
     assert doc["redactions"] == {} and "Okafor" in json.dumps(doc)              # input untouched
 
 
+def test_redaction_keeps_segment_ids_count_and_times(redactor):
+    for path in sorted((REPO_ROOT / "fixtures" / "transcripts").glob("*.json")):
+        doc = json.loads(path.read_text())
+        out, _ = redactor.redact_transcript(doc)
+        assert len(out["segments"]) == len(doc["segments"]) > 0
+        assert [s["id"] for s in out["segments"]] == [s["id"] for s in doc["segments"]] == list(range(len(doc["segments"])))
+        assert [(s["start"], s["end"]) for s in out["segments"]] == [(s["start"], s["end"]) for s in doc["segments"]]
+
+
 def test_stage_reads_raw_writes_redacted_and_resumes(make_config, redactor):
     cfg = make_config()
     with Manifest(cfg.path("manifest_db")) as m:

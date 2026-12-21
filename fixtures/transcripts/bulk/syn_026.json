@@ -34,192 +34,224 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.35,
       "end": 10.13,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Priya. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 11.38,
       "end": 12.8,
       "speaker": 1,
       "text": "It's Jessica Palmer."
     },
     {
+      "id": 2,
       "start": 13.45,
       "end": 16.95,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.59,
       "end": 18.59,
       "speaker": 1,
       "text": "It's 32028311."
     },
     {
+      "id": 4,
       "start": 19.16,
       "end": 24.49,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.86,
       "end": 26.86,
       "speaker": 1,
       "text": "July."
     },
     {
+      "id": 6,
       "start": 28.09,
       "end": 31.72,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.19,
       "end": 42.62,
       "speaker": 1,
       "text": "I can't log in to my account, it says my password is wrong every time. I'm really not happy, to be honest."
     },
     {
+      "id": 8,
       "start": 43.68,
       "end": 48.52,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 49.48,
       "end": 54.33,
       "speaker": 1,
       "text": "This is the third time I've had to ring about it."
     },
     {
+      "id": 10,
       "start": 55.68,
       "end": 58.36,
       "speaker": 0,
       "text": "Do you see an error message?"
     },
     {
+      "id": 11,
       "start": 59.36,
       "end": 62.35,
       "speaker": 1,
       "text": "It only says something went wrong."
     },
     {
+      "id": 12,
       "start": 62.96,
       "end": 66.85,
       "speaker": 0,
       "text": "Are you trying on a phone or a computer?"
     },
     {
+      "id": 13,
       "start": 67.83,
       "end": 71.72,
       "speaker": 1,
       "text": "I've tried both, it's the same on each."
     },
     {
+      "id": 14,
       "start": 72.96,
       "end": 76.43,
       "speaker": 0,
       "text": "Which email do you use to sign in?"
     },
     {
+      "id": 15,
       "start": 77.47,
       "end": 81.37,
       "speaker": 1,
       "text": "The one I gave you a moment ago."
     },
     {
+      "id": 16,
       "start": 82.11,
       "end": 84.75,
       "speaker": 0,
       "text": "I'm reading through the history now."
     },
     {
+      "id": 17,
       "start": 85.69,
       "end": 87.75,
       "speaker": 1,
       "text": "No problem, I'm here."
     },
     {
+      "id": 18,
       "start": 95.54,
       "end": 99.95,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 19,
       "start": 100.95,
       "end": 102.76,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 20,
       "start": 109.21,
       "end": 112.9,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 21,
       "start": 113.56,
       "end": 117.06,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 22,
       "start": 121.27,
       "end": 126.8,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 23,
       "start": 127.28,
       "end": 130.62,
       "speaker": 1,
       "text": "That's not really good enough, is it."
     },
     {
+      "id": 24,
       "start": 131.67,
       "end": 140.11,
       "speaker": 0,
       "text": "I've reset the security lock and sent a new link. You should see that within a couple of days."
     },
     {
+      "id": 25,
       "start": 141.01,
       "end": 143.28,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 26,
       "start": 144.48,
       "end": 149.58,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 27,
       "start": 150.51,
       "end": 153.49,
       "speaker": 0,
       "text": "Which email should the summary go to?"
     },
     {
+      "id": 28,
       "start": 154.29,
       "end": 155.67,
       "speaker": 1,
       "text": "jessica.palmer@example.com is fine."
     },
     {
+      "id": 29,
       "start": 156.67,
       "end": 160.89,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 30,
       "start": 161.86,
       "end": 164.16,
       "speaker": 1,
       "text": "Fine. Thanks, I appreciate that."
     },
     {
+      "id": 31,
       "start": 165.17,
       "end": 167.66,
       "speaker": 0,

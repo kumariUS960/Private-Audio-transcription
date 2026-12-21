@@ -34,198 +34,231 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.04,
       "end": 8.96,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Ravi. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.42,
       "end": 10.84,
       "speaker": 1,
       "text": "It's Charlotte Reed."
     },
     {
+      "id": 2,
       "start": 12.05,
       "end": 15.78,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 16.76,
       "end": 17.76,
       "speaker": 1,
       "text": "It's 21672552."
     },
     {
+      "id": 4,
       "start": 18.76,
       "end": 23.93,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 24.99,
       "end": 25.99,
       "speaker": 1,
       "text": "February."
     },
     {
+      "id": 6,
       "start": 26.82,
       "end": 30.67,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 32.05,
       "end": 38.43,
       "speaker": 1,
       "text": "My broadband keeps dropping out every evening. I'm really not happy, to be honest."
     },
     {
+      "id": 8,
       "start": 39.01,
       "end": 44.12,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 45.3,
       "end": 49.87,
       "speaker": 1,
       "text": "It still partly works, so it isn't urgent today."
     },
     {
+      "id": 10,
       "start": 50.67,
       "end": 52.98,
       "speaker": 0,
       "text": "What colour are the lights?"
     },
     {
+      "id": 11,
       "start": 54.23,
       "end": 58.07,
       "speaker": 1,
       "text": "Mostly green, but one of them blinks orange."
     },
     {
+      "id": 12,
       "start": 58.64,
       "end": 60.81,
       "speaker": 0,
       "text": "Are all your devices affected?"
     },
     {
+      "id": 13,
       "start": 62.04,
       "end": 65.93,
       "speaker": 1,
       "text": "Every one of them, phones and the laptop."
     },
     {
+      "id": 14,
       "start": 67.15,
       "end": 69.19,
       "speaker": 0,
       "text": "Have you restarted the router?"
     },
     {
+      "id": 15,
       "start": 70.47,
       "end": 75.98,
       "speaker": 1,
       "text": "Twice now, and it comes straight back to the same thing."
     },
     {
+      "id": 16,
       "start": 77.35,
       "end": 82.04,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 17,
       "start": 82.99,
       "end": 84.44,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 18,
       "start": 89.27,
       "end": 93.62,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 19,
       "start": 94.79,
       "end": 96.64,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 20,
       "start": 102.74,
       "end": 106.78,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 21,
       "start": 108.06,
       "end": 111.39,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 22,
       "start": 119.2,
       "end": 121.96,
       "speaker": 0,
       "text": "I'm reading through the history now."
     },
     {
+      "id": 23,
       "start": 122.85,
       "end": 124.68,
       "speaker": 1,
       "text": "No problem, I'm here."
     },
     {
+      "id": 24,
       "start": 129.42,
       "end": 133.35,
       "speaker": 0,
       "text": "One moment while I look into that for you."
     },
     {
+      "id": 25,
       "start": 153.16,
       "end": 158.74,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 26,
       "start": 159.55,
       "end": 162.69,
       "speaker": 1,
       "text": "That's not really good enough, is it."
     },
     {
+      "id": 27,
       "start": 163.9,
       "end": 170.93,
       "speaker": 0,
       "text": "I need to check one thing with a colleague, so I'll call you back tomorrow."
     },
     {
+      "id": 28,
       "start": 171.45,
       "end": 173.7,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 29,
       "start": 174.89,
       "end": 179.05,
       "speaker": 0,
       "text": "Expect that callback by five, and your reference is TCK-504170."
     },
     {
+      "id": 30,
       "start": 180.18,
       "end": 183.95,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 31,
       "start": 184.47,
       "end": 186.34,
       "speaker": 1,
       "text": "Unacceptable. I'm fed up."
     },
     {
+      "id": 32,
       "start": 187.45,
       "end": 190.19,
       "speaker": 0,

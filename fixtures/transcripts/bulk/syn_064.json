@@ -34,174 +34,203 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.78,
       "end": 9.14,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Marcus. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 9.6,
       "end": 11.04,
       "speaker": 1,
       "text": "It's Arjun Mehta."
     },
     {
+      "id": 2,
       "start": 12.25,
       "end": 15.46,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 16.58,
       "end": 17.58,
       "speaker": 1,
       "text": "It's 10811856."
     },
     {
+      "id": 4,
       "start": 18.94,
       "end": 23.75,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.15,
       "end": 26.15,
       "speaker": 1,
       "text": "July."
     },
     {
+      "id": 6,
       "start": 26.91,
       "end": 30.81,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.65,
       "end": 43.48,
       "speaker": 1,
       "text": "My order was meant to arrive on Monday and there's still no sign of it. I hope you can help me with it."
     },
     {
+      "id": 8,
       "start": 44.88,
       "end": 48.12,
       "speaker": 0,
       "text": "Is anyone usually home in the daytime?"
     },
     {
+      "id": 9,
       "start": 49.44,
       "end": 52.99,
       "speaker": 1,
       "text": "Yes, I work from home most days."
     },
     {
+      "id": 10,
       "start": 54.17,
       "end": 58.04,
       "speaker": 0,
       "text": "Is the delivery address the one on your account?"
     },
     {
+      "id": 11,
       "start": 59.43,
       "end": 62.64,
       "speaker": 1,
       "text": "Yes, it's the same address as always."
     },
     {
+      "id": 12,
       "start": 63.87,
       "end": 67.55,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 13,
       "start": 68.3,
       "end": 71.72,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 14,
       "start": 76.35,
       "end": 81.23,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 15,
       "start": 82.05,
       "end": 83.53,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 16,
       "start": 92.24,
       "end": 98.78,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 17,
       "start": 99.38,
       "end": 132.38,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 18,
       "start": 133.05,
       "end": 134.75,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 19,
       "start": 135.42,
       "end": 140.41,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 20,
       "start": 141.32,
       "end": 143.35,
       "speaker": 1,
       "text": "Yes, that makes sense."
     },
     {
+      "id": 21,
       "start": 144.35,
       "end": 151.73,
       "speaker": 0,
       "text": "I've booked a new delivery slot for your order. You should see that within a couple of days."
     },
     {
+      "id": 22,
       "start": 152.62,
       "end": 154.92,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 23,
       "start": 155.68,
       "end": 160.93,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 24,
       "start": 161.84,
       "end": 165.49,
       "speaker": 0,
       "text": "Is there a number we can reach you on?"
     },
     {
+      "id": 25,
       "start": 166.47,
       "end": 167.47,
       "speaker": 1,
       "text": "07700 900317."
     },
     {
+      "id": 26,
       "start": 168.44,
       "end": 172.44,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 27,
       "start": 173.48,
       "end": 175.24,
       "speaker": 1,
       "text": "Lovely, thanks a lot."
     },
     {
+      "id": 28,
       "start": 175.72,
       "end": 178.28,
       "speaker": 0,

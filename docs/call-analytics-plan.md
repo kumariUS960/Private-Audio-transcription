@@ -361,3 +361,11 @@ Errors from our own code (`SafeError`, `LLMError`, `AudioError`) keep their mess
 words. Anything else is stored as `details withheld`. At `-v`, a stack trace shows frames only. Each stage logs
 one INFO line: `stage=<name> done=N failed=N skipped=N seconds=S` (transcribe, redact, analyse, load-db).
 
+## Segment ids
+Every segment in a call analytics transcript has an optional integer `id` (0, 1, 2... in time order), written by
+`transcribe_calls.py` and `build_fixtures.py` after the segments are merged and sorted. The validator requires
+that, when present, ids are on all segments and equal the position. Redaction keeps them. `segments.idx` in the
+analytics database is this id (position, for older files without ids). The public reference to a segment is the
+call id plus the segment id. The demo's `schema.json` is not affected; the id field is only in
+`call_analytics/schemas/transcript.schema.json` and is optional.
+

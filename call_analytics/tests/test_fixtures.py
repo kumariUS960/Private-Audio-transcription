@@ -161,6 +161,9 @@ GOOD = load(FILES[0])
     (lambda d: d["segments"][0].update(speaker=None), "is not a non-speech tag"),
     (lambda d: d["segments"].reverse(), "not sorted"),
     (lambda d: d["segments"][1].update(end=0.0), "is before start"),
+    (lambda d: d["segments"][1].update(id=7), "id 7 should be 1"),
+    (lambda d: d["segments"][1].pop("id"), "some have an id and some do not"),
+    (lambda d: d["segments"][0].update(id="a"), "id"),
     (lambda d: d["segments"][-1].update(end=99999), "after the audio ends"),
     (lambda d: d["stats"].update(hold_method="guess"), "hold_method"),
     (lambda d: d["speakers"][0].update(role="supervisor"), "role"),
@@ -171,6 +174,22 @@ def test_validator_rejects(breakage, expected):
     breakage(doc)
     errors = transcript_errors(doc, TAGS)
     assert any(expected in e for e in errors), errors
+
+
+def test_segment_ids_are_numbered_in_order_everywhere():
+    from call_analytics.schemas import number_segments
+    for f in FILES + BULK:
+        segs = load(f)["segments"]
+        assert [s["id"] for s in segs] == list(range(len(segs))), f.name
+        assert list(segs[0]) == ["id", "start", "end", "speaker", "text"]
+    plain = [{"start": 1.0, "end": 2.0, "speaker": 0, "text": "a"}, {"start": 3.0, "end": 4.0, "speaker": None, "text": "[Music]"}]
+    numbered = number_segments(plain)
+    assert [s["id"] for s in numbered] == [0, 1] and "id" not in plain[0]
+    assert number_segments(numbered) == numbered                     # renumbering is stable
+    old = copy.deepcopy(GOOD)
+    for s in old["segments"]:
+        s.pop("id", None)
+    assert transcript_errors(old, TAGS) == []                        # files without ids stay valid
 
 
 # ---- --from-fixtures --------------------------------------------------------------

@@ -123,6 +123,7 @@ def test_stage_writes_valid_raw_transcripts(make_config, tmp_path):
         assert row["origin"] == "synthetic_audio" and row["synthetic"] == 1
         doc = json.loads((cfg.path("raw_transcripts") / f"{row['file_id']}.json").read_text())
         assert transcript_errors(doc, cfg.get("non_speech_tags")) == []
+        assert [s["id"] for s in doc["segments"]] == list(range(len(doc["segments"])))     # numbered after the merge
         assert doc["origin"] == "synthetic_audio" and doc["processing"]["redaction"] is None
         assert doc["processing"]["transcription_mode"] == "per_channel"
         assert doc["stats"]["hold_method"] == "both_silent"

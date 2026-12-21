@@ -90,6 +90,29 @@ def test_text_is_redacted(make_config):
     m.close()
 
 
+def test_segment_idx_is_the_transcript_segment_id(loaded):
+    cfg, m, conn, files, docs = loaded
+    for cid, doc in docs.items():
+        rows = conn.execute("SELECT idx, start_s, end_s FROM segments WHERE call_id=? ORDER BY idx", (cid,)).fetchall()
+        assert [r["idx"] for r in rows] == [s["id"] for s in doc["segments"]]
+        assert [(r["start_s"], r["end_s"]) for r in rows] == [(s["start"], s["end"]) for s in doc["segments"]]
+
+
+def test_transcripts_without_ids_fall_back_to_position(redacted_fixtures):
+    cfg, m = redacted_fixtures
+    run_analysis(cfg, m, limit=1, llm=LLMClient(cfg, client=FakeClient(), backend="mock-llm"))
+    analysed = next(cfg.path("analysis").glob("*.json")).name
+    path = cfg.path("transcripts") / analysed
+    doc = json.loads(path.read_text())
+    for s in doc["segments"]:
+        del s["id"]
+    path.write_text(json.dumps(doc))
+    load_db(cfg, m)
+    conn = connect(cfg.path("analytics_db"))
+    assert [r[0] for r in conn.execute("SELECT idx FROM segments ORDER BY idx")] == list(range(len(doc["segments"])))
+    conn.close()
+
+
 def test_calls_by_scenario(loaded):
     conn, files = loaded[2], loaded[3]
     got = {r["scenario"]: r for r in calls_by_scenario(conn)}

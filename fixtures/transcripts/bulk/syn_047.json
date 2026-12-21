@@ -34,162 +34,189 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.92,
       "end": 9.56,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Owen. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.91,
       "end": 12.4,
       "speaker": 1,
       "text": "It's Arjun Mehta."
     },
     {
+      "id": 2,
       "start": 13.53,
       "end": 17.21,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.88,
       "end": 18.9,
       "speaker": 1,
       "text": "It's 98196543."
     },
     {
+      "id": 4,
       "start": 19.85,
       "end": 24.78,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.63,
       "end": 26.63,
       "speaker": 1,
       "text": "April."
     },
     {
+      "id": 6,
       "start": 27.12,
       "end": 30.77,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.2,
       "end": 41.28,
       "speaker": 1,
       "text": "I'm just calling to check on how long my current term runs. I hope you can help me with it."
     },
     {
+      "id": 8,
       "start": 42.56,
       "end": 47.65,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 48.8,
       "end": 54.35,
       "speaker": 1,
       "text": "No rush at all, just a question while I think of it."
     },
     {
+      "id": 10,
       "start": 55.59,
       "end": 57.68,
       "speaker": 0,
       "text": "Are you going away soon?"
     },
     {
+      "id": 11,
       "start": 59.06,
       "end": 63.64,
       "speaker": 1,
       "text": "In a few weeks, so I wanted to know beforehand."
     },
     {
+      "id": 12,
       "start": 64.21,
       "end": 66.23,
       "speaker": 0,
       "text": "Would an email summary help?"
     },
     {
+      "id": 13,
       "start": 67.27,
       "end": 69.77,
       "speaker": 1,
       "text": "That would be handy, yes."
     },
     {
+      "id": 14,
       "start": 70.25,
       "end": 74.34,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 15,
       "start": 75.6,
       "end": 77.37,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 16,
       "start": 81.3,
       "end": 85.36,
       "speaker": 0,
       "text": "One moment while I look into that for you."
     },
     {
+      "id": 17,
       "start": 110.39,
       "end": 115.74,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 18,
       "start": 116.47,
       "end": 118.5,
       "speaker": 1,
       "text": "Yes, that makes sense."
     },
     {
+      "id": 19,
       "start": 118.95,
       "end": 125.98,
       "speaker": 0,
       "text": "I'm not able to finish this myself, so I've raised it with our specialist team."
     },
     {
+      "id": 20,
       "start": 127.09,
       "end": 129.3,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 21,
       "start": 130.1,
       "end": 135.46,
       "speaker": 0,
       "text": "They have your notes on TCK-404197 and they'll take it from here."
     },
     {
+      "id": 22,
       "start": 136.3,
       "end": 140.05,
       "speaker": 0,
       "text": "Is there a number we can reach you on?"
     },
     {
+      "id": 23,
       "start": 140.97,
       "end": 141.97,
       "speaker": 1,
       "text": "07700 900346."
     },
     {
+      "id": 24,
       "start": 142.91,
       "end": 146.73,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 25,
       "start": 148.07,
       "end": 150.12,
       "speaker": 1,
       "text": "Lovely, thanks a lot."
     },
     {
+      "id": 26,
       "start": 150.72,
       "end": 153.32,
       "speaker": 0,

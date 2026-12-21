@@ -34,210 +34,245 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 1.9,
       "end": 8.85,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Tom. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.21,
       "end": 11.63,
       "speaker": 1,
       "text": "It's Arjun Mehta."
     },
     {
+      "id": 2,
       "start": 12.63,
       "end": 16.18,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 17.38,
       "end": 18.4,
       "speaker": 1,
       "text": "It's 39676355."
     },
     {
+      "id": 4,
       "start": 19.31,
       "end": 24.3,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.15,
       "end": 26.15,
       "speaker": 1,
       "text": "August."
     },
     {
+      "id": 6,
       "start": 27.02,
       "end": 30.63,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.61,
       "end": 38.08,
       "speaker": 1,
       "text": "I'd like to cancel my subscription, please. I'm honestly fed up with this."
     },
     {
+      "id": 8,
       "start": 39.31,
       "end": 44.33,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 45.62,
       "end": 50.06,
       "speaker": 1,
       "text": "That money matters to me, I have rent to cover."
     },
     {
+      "id": 10,
       "start": 51.39,
       "end": 54.46,
       "speaker": 0,
       "text": "Would a lower tariff make a difference?"
     },
     {
+      "id": 11,
       "start": 55.83,
       "end": 59.31,
       "speaker": 1,
       "text": "It might, depending on what it includes."
     },
     {
+      "id": 12,
       "start": 60.37,
       "end": 63.39,
       "speaker": 0,
       "text": "May I ask what has prompted this?"
     },
     {
+      "id": 13,
       "start": 64.59,
       "end": 69.65,
       "speaker": 1,
       "text": "The price went up and it doesn't feel worth it."
     },
     {
+      "id": 14,
       "start": 71.01,
       "end": 74.17,
       "speaker": 0,
       "text": "Are you still within the minimum term?"
     },
     {
+      "id": 15,
       "start": 75.38,
       "end": 79.87,
       "speaker": 1,
       "text": "I don't think so, it's been over two years."
     },
     {
+      "id": 16,
       "start": 80.53,
       "end": 85.56,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 17,
       "start": 86.56,
       "end": 88.0,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 18,
       "start": 97.09,
       "end": 100.76,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 19,
       "start": 101.2,
       "end": 104.71,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 20,
       "start": 112.73,
       "end": 116.83,
       "speaker": 0,
       "text": "Let me just open your account notes while we talk."
     },
     {
+      "id": 21,
       "start": 117.98,
       "end": 119.75,
       "speaker": 1,
       "text": "Sure, take your time."
     },
     {
+      "id": 22,
       "start": 123.67,
       "end": 127.8,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 23,
       "start": 128.61,
       "end": 129.61,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 24,
       "start": 138.14,
       "end": 145.16,
       "speaker": 0,
       "text": "I'm going to put you on hold for a moment while I look into it."
     },
     {
+      "id": 25,
       "start": 145.76,
       "end": 175.76,
       "speaker": null,
       "text": "[Music]"
     },
     {
+      "id": 26,
       "start": 176.68,
       "end": 178.56,
       "speaker": 0,
       "text": "Thank you for holding."
     },
     {
+      "id": 27,
       "start": 179.08,
       "end": 184.09,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 28,
       "start": 184.82,
       "end": 187.49,
       "speaker": 1,
       "text": "Right. I've been through hoops already."
     },
     {
+      "id": 29,
       "start": 188.34,
       "end": 195.39,
       "speaker": 0,
       "text": "I've put the cancellation through as you asked. You should see that within a couple of days."
     },
     {
+      "id": 30,
       "start": 196.34,
       "end": 198.9,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 31,
       "start": 199.74,
       "end": 205.19,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 32,
       "start": 205.71,
       "end": 209.64,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 33,
       "start": 210.13,
       "end": 212.77,
       "speaker": 1,
       "text": "Great, thank you, that's a relief."
     },
     {
+      "id": 34,
       "start": 213.79,
       "end": 216.44,
       "speaker": 0,

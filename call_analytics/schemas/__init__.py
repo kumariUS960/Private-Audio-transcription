@@ -22,6 +22,12 @@ def schema_errors(doc: dict, name: str) -> list[str]:
             for e in sorted(validator.iter_errors(doc), key=lambda e: list(e.absolute_path))]
 
 
+def number_segments(segments: list[dict]) -> list[dict]:
+    """The same segments with "id" 0, 1, 2... in list order (call after sorting). The public reference
+    to a segment is the call id plus this id, and it is kept through redaction."""
+    return [{"id": i, **{k: v for k, v in seg.items() if k != "id"}} for i, seg in enumerate(segments)]
+
+
 def transcript_errors(doc: dict, non_speech_tags: list[str] | None = None) -> list[str]:
     """Schema errors, then consistency checks: time order, speakers, tags, durations."""
     errors = schema_errors(doc, "transcript")
@@ -33,8 +39,13 @@ def transcript_errors(doc: dict, non_speech_tags: list[str] | None = None) -> li
     duration = doc["audio"]["duration_s"]
     tags = set(non_speech_tags or [])
     prev_start = -1.0
+    with_id = [("id" in seg) for seg in doc["segments"]]
+    if any(with_id) and not all(with_id):
+        errors.append("segments: some have an id and some do not")
     for i, seg in enumerate(doc["segments"]):
         where = f"segments/{i}"
+        if "id" in seg and seg["id"] != i:
+            errors.append(f"{where}: id {seg['id']} should be {i} (ids are 0, 1, 2... in order)")
         if seg["end"] < seg["start"]:
             errors.append(f"{where}: end {seg['end']} is before start {seg['start']}")
         if seg["end"] > duration + 0.01:

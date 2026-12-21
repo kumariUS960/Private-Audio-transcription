@@ -34,180 +34,210 @@
   ],
   "segments": [
     {
+      "id": 0,
       "start": 2.24,
       "end": 10.14,
       "speaker": 0,
       "text": "Thank you for calling customer care, you're speaking with Tom. Who do I have on the line?"
     },
     {
+      "id": 1,
       "start": 10.97,
       "end": 12.36,
       "speaker": 1,
       "text": "It's Rachel Cooper."
     },
     {
+      "id": 2,
       "start": 13.69,
       "end": 17.04,
       "speaker": 0,
       "text": "Thank you. Can I take your account number?"
     },
     {
+      "id": 3,
       "start": 18.05,
       "end": 19.05,
       "speaker": 1,
       "text": "It's 43430556."
     },
     {
+      "id": 4,
       "start": 20.15,
       "end": 25.02,
       "speaker": 0,
       "text": "And to confirm it's you, what month is your date of birth?"
     },
     {
+      "id": 5,
       "start": 25.55,
       "end": 26.55,
       "speaker": 1,
       "text": "April."
     },
     {
+      "id": 6,
       "start": 27.11,
       "end": 31.33,
       "speaker": 0,
       "text": "That's confirmed, thank you. How can I help today?"
     },
     {
+      "id": 7,
       "start": 31.87,
       "end": 39.61,
       "speaker": 1,
       "text": "I'd like to cancel my subscription, please. You've been great before, so I thought I'd ring."
     },
     {
+      "id": 8,
       "start": 40.89,
       "end": 45.92,
       "speaker": 0,
       "text": "I'm sorry to hear that. How much is this affecting you?"
     },
     {
+      "id": 9,
       "start": 47.26,
       "end": 53.47,
       "speaker": 1,
       "text": "If this isn't put right I'll cancel and take it to the ombudsman."
     },
     {
+      "id": 10,
       "start": 54.28,
       "end": 57.1,
       "speaker": 0,
       "text": "Are you still within the minimum term?"
     },
     {
+      "id": 11,
       "start": 58.43,
       "end": 62.79,
       "speaker": 1,
       "text": "I don't think so, it's been over two years."
     },
     {
+      "id": 12,
       "start": 63.88,
       "end": 66.97,
       "speaker": 0,
       "text": "May I ask what has prompted this?"
     },
     {
+      "id": 13,
       "start": 68.33,
       "end": 73.12,
       "speaker": 1,
       "text": "The price went up and it doesn't feel worth it."
     },
     {
+      "id": 14,
       "start": 73.8,
       "end": 78.5,
       "speaker": 0,
       "text": "The system is a little slow this morning, bear with me."
     },
     {
+      "id": 15,
       "start": 79.46,
       "end": 80.88,
       "speaker": 1,
       "text": "That's all right."
     },
     {
+      "id": 16,
       "start": 89.78,
       "end": 93.91,
       "speaker": 0,
       "text": "Just so I have it right, this started recently?"
     },
     {
+      "id": 17,
       "start": 94.63,
       "end": 97.88,
       "speaker": 1,
       "text": "Yes, within the last couple of weeks."
     },
     {
+      "id": 18,
       "start": 102.86,
       "end": 106.86,
       "speaker": 0,
       "text": "I'm checking the dates against what you've told me."
     },
     {
+      "id": 19,
       "start": 108.13,
       "end": 109.13,
       "speaker": 1,
       "text": "Okay."
     },
     {
+      "id": 20,
       "start": 115.04,
       "end": 120.54,
       "speaker": 0,
       "text": "I understand why you called, and here's where we are with it."
     },
     {
+      "id": 21,
       "start": 121.64,
       "end": 124.18,
       "speaker": 1,
       "text": "Lovely, I appreciate you checking."
     },
     {
+      "id": 22,
       "start": 125.01,
       "end": 131.82,
       "speaker": 0,
       "text": "I've put the cancellation through as you asked. You should see that within a couple of days."
     },
     {
+      "id": 23,
       "start": 132.68,
       "end": 135.0,
       "speaker": 1,
       "text": "Okay, and what happens now?"
     },
     {
+      "id": 24,
       "start": 135.85,
       "end": 140.66,
       "speaker": 0,
       "text": "So to sum up, that's all sorted and confirmed on your account."
     },
     {
+      "id": 25,
       "start": 141.98,
       "end": 145.75,
       "speaker": 0,
       "text": "Is there a number we can reach you on?"
     },
     {
+      "id": 26,
       "start": 146.54,
       "end": 147.54,
       "speaker": 1,
       "text": "07700 900461."
     },
     {
+      "id": 27,
       "start": 148.75,
       "end": 152.62,
       "speaker": 0,
       "text": "Is there anything else I can help with today?"
     },
     {
+      "id": 28,
       "start": 153.57,
       "end": 155.9,
       "speaker": 1,
       "text": "Perfect, I'm thrilled. Thank you."
     },
     {
+      "id": 29,
       "start": 156.96,
       "end": 159.53,
       "speaker": 0,
