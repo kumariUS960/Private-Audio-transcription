@@ -235,12 +235,13 @@ def cmd_chat(args, cfg) -> int:
     import json as _json
     from .aggregates import DEFAULT_MIN_GROUP_SIZE
     from .chat import ask, make_llm
-    from .chat_tools import ChatTools
+    from .chat_tools import ChatTools, product_names
     from .db import NoDatabase
     from .llm import LLMError
     origin = args.origin or cfg.get("dashboard.default_origin", "synthetic_text")
     try:
-        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)))
+        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)),
+                          products=product_names(cfg))
     except NoDatabase:
         print("No analytics database yet. Run: python -m call_analytics load-db")
         return 1
@@ -277,12 +278,13 @@ def cmd_chat_eval(args, cfg) -> int:
     from .aggregates import DEFAULT_MIN_GROUP_SIZE
     from .chat import make_llm
     from .chat_eval import evaluate, format_report, load_questions
-    from .chat_tools import ChatTools
+    from .chat_tools import ChatTools, product_names
     from .db import NoDatabase
     from .llm import LLMError
     origin = args.origin or cfg.get("dashboard.default_origin", "synthetic_text")
     try:
-        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)))
+        tools = ChatTools(cfg.path("analytics_db"), origin, int(cfg.get("aggregates.min_group_size", DEFAULT_MIN_GROUP_SIZE)),
+                          products=product_names(cfg))
     except NoDatabase:
         print("No analytics database yet. Run: python -m call_analytics load-db")
         return 1
@@ -295,6 +297,43 @@ def cmd_chat_eval(args, cfg) -> int:
     finally:
         tools.close()
     print(format_report(report))
+    return 0
+
+
+def cmd_build_knowledge(args, cfg) -> int:
+    """Build draft training material per scenario from the analysed calls (batch key, call-analytics-llm)."""
+    from .db import NoDatabase
+    from .knowledge import KnowledgeError, build_knowledge
+    from .llm import LLMError
+    try:
+        summary = build_knowledge(cfg, args.scenario, args.origin)
+    except NoDatabase:
+        print("No analytics database yet. Run: python -m call_analytics load-db")
+        return 1
+    except (KnowledgeError, LLMError) as e:
+        print(f"Error: {e}")
+        return 1
+    for r in summary.results:
+        print(r.line())
+    print(f"Knowledge: {summary.done} scenarios built, {summary.skipped} not enough calls yet, {summary.failed} failed. "
+          "New items are drafts: review them on the dashboard Knowledge page.")
+    return 1 if summary.failed else 0
+
+
+def cmd_export_knowledge(args, cfg) -> int:
+    """Write one markdown file per scenario with the items of one status (default approved)."""
+    from .knowledge import KnowledgeError, NoKnowledge, export_markdown
+    try:
+        files = export_markdown(cfg, args.status, args.scenario, args.origin, args.out)
+    except NoKnowledge:
+        print("No knowledge base yet. Run: python -m call_analytics build-knowledge")
+        return 1
+    except KnowledgeError as e:
+        print(f"Error: {e}")
+        return 1
+    for f in files:
+        print(f"Wrote {f}")
+    print(f"Exported {len(files)} scenario file(s), status {args.status}." if files else f"No {args.status} items to export.")
     return 0
 
 
@@ -450,6 +489,21 @@ def build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--set", choices=["main", "heldout"], default="main",
                     help="Which question set: main (20, the router was built with these) or heldout (10, not tuned for)")
     pe.set_defaults(func=cmd_chat_eval, quiet_channels=True)
+
+    pk = sub.add_parser("build-knowledge", parents=[common],
+                        help="Build draft training material per scenario from the analysed calls (batch key)")
+    pk.add_argument("--scenario", action="append", help="Only this scenario (repeat for several)")
+    pk.add_argument("--origin", choices=["real", "synthetic_text", "synthetic_audio"],
+                    help="Which calls to learn from (default dashboard.default_origin); origins are never mixed")
+    pk.set_defaults(func=cmd_build_knowledge)
+
+    px = sub.add_parser("export-knowledge", parents=[common], help="Export knowledge items as markdown, one file per scenario")
+    px.add_argument("--status", choices=["approved", "draft", "all"], default="approved")
+    px.add_argument("--format", choices=["md"], default="md", help="Markdown only for now")
+    px.add_argument("--scenario", action="append")
+    px.add_argument("--origin", choices=["real", "synthetic_text", "synthetic_audio"])
+    px.add_argument("--out", help="Folder (default paths.knowledge_export, data/knowledge)")
+    px.set_defaults(func=cmd_export_knowledge)
 
     pg = sub.add_parser("check-gateway", parents=[common],
                         help="Check the gateway sees the batch key, and refuses an invalid key")

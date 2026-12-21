@@ -607,7 +607,8 @@ def test_question_file_has_the_agreed_mix_and_valid_functions():
     assert counts == chat_eval.EXPECTED_COUNTS and len(items) == 20
     from call_analytics.chat_tools import FUNCTIONS
     used = {i["function"] for i in items if i["category"] in ("answerable", "small_group")}
-    assert {i["function"] for i in items if i["category"] == "answerable"} == set(FUNCTIONS)
+    # outcome_mix came after this set was written; the held-out set asks for it
+    assert {i["function"] for i in items if i["category"] == "answerable"} == set(FUNCTIONS) - {"outcome_mix"}
 
 
 def test_evaluation_score_for_the_mock_router(built):
@@ -838,7 +839,7 @@ def walk_keys(value):
 
 def test_no_function_returns_an_identifier_field(built, tools):
     from call_analytics.chat_tools import FORBIDDEN_KEYS, FUNCTIONS
-    calls = {"count_calls": {}, "calls_by_scenario": {}, "severity_mix": {}, "resolution_rate": {}, "sentiment_change": {},
+    calls = {"count_calls": {}, "outcome_mix": {}, "calls_by_scenario": {}, "severity_mix": {}, "resolution_rate": {}, "sentiment_change": {},
              "hold_time": {}, "top_problems": {"limit": 20}, "list_calls": {"limit": 50},
              "get_call_summary": {"call_id": "syn_003"}, "search_segments": {"query": "refund", "limit": 25}}
     assert set(calls) == set(FUNCTIONS)
@@ -910,3 +911,58 @@ def test_heldout_score_of_the_mock_router_is_what_it_is(built):
     assert got == {"answerable": (2, 7), "refused": (2, 2), "cannot_answer": (1, 1), "small_group": (0, 0)}
     wrong = {r["q"] for r in report["results"] if not r["ok"]}
     assert "Which kind of call is most common?" in wrong and "What's the typical wait time for technical faults?" in wrong
+
+
+# ---- M9 review: outcome mix and product names --------------------------------------------------
+def test_outcome_mix_matches_the_database(built, tools):
+    _, db = built
+    want = {r["outcome"]: r["n"] for r in sql(db, "SELECT a.outcome, COUNT(*) n FROM call_analysis a JOIN calls c ON c.call_id=a.call_id "
+                                                 "WHERE c.origin='synthetic_text' GROUP BY 1")}
+    r = tools.call("outcome_mix")
+    assert {x["outcome"]: x["calls"] for x in r["data"]["outcomes"]} == want
+    assert r["n"] == sum(want.values()) == len(r["call_ids"])
+    assert sum(x["share"] for x in r["data"]["outcomes"]) == pytest.approx(1, abs=0.01)
+    scen = sql(db, "SELECT scenario FROM call_analysis LIMIT 1")[0]["scenario"]
+    one = tools.call("outcome_mix", {"scenario": scen})
+    assert one["n"] == tools.call("count_calls", {"scenario": scen})["n"]
+    with pytest.raises(ChatToolError, match="not an argument"):
+        tools.call("outcome_mix", {"severity": "Critical"})
+
+
+def test_outcome_mix_small_group_gives_counts_only(built):
+    cfg, db = built
+    t = ChatTools(db, "synthetic_text", min_group_size=50)
+    r = t.call("outcome_mix")
+    assert r["counts_only"] and r["small_groups"] == ["overall"]
+    assert all(x["share"] is None and x["calls"] >= 1 for x in r["data"]["outcomes"])
+    t.close()
+
+
+def test_route_step_offers_outcome_mix(built, tools):
+    cfg, _ = built
+    assert "outcome_mix" in chat_mod.route_schema()["properties"]["function"]["enum"] and "outcome_mix" in tools.catalog()["functions"]
+    route = lambda body: (json.dumps({"function": "outcome_mix", "arguments": {}})
+                          if body["response_format"]["json_schema"]["name"] == "chat_route" else load_mock_llm().respond(body))
+    a = ask("How did the calls usually end?", tools, llm_for(cfg, route))
+    assert a.status == "answered" and a.function == "outcome_mix" and a.text.startswith("Calls ended as:")
+
+
+@pytest.mark.parametrize("q", ["Compare Premium and Basic plans", "Compare Unlimited Max and Family Share",
+                               "Compare Halo Router versus Hub Two faults", "Compare Critical and High calls",
+                               "Compare Billing and Delivery calls", "Rank Fibre Fifty and Fibre Five Hundred by problems"])
+def test_product_plan_and_scenario_names_are_not_people(built, q):
+    from call_analytics.chat_tools import product_names
+    cfg, db = built
+    t = ChatTools(db, "synthetic_text", products=product_names(cfg))
+    assert refusal_reason(q, t.known_names) is None
+    t.close()
+
+
+@pytest.mark.parametrize("q", ["Compare Sam and Priya", "Compare Unlimited Max and Sam", "Rank Priya and Daniel",
+                               "Rate Sam", "Sam vs Priya on refunds"])
+def test_people_are_still_refused_with_the_product_lists(built, q):
+    from call_analytics.chat_tools import product_names
+    cfg, db = built
+    t = ChatTools(db, "synthetic_text", products=product_names(cfg))
+    assert refusal_reason(q, t.known_names) == "agent"
+    t.close()

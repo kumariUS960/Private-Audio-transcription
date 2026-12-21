@@ -58,6 +58,40 @@ def evidence(line: dict, n: int = 8) -> dict:
     return {"quote": quote(line["text"], n), "start": line["start"]}
 
 
+# Short, clean wording for the mock's problems and steps: generic keyword rules (first match wins), so the pages
+# read like sentences. Nothing here comes from the fixtures or their expected labels.
+PROBLEM_PHRASES = [
+    (["charged twice", "double charge", "taken twice"], "Charged twice for one payment"),
+    (["refund"], "Refund has not arrived"),
+    (["locked out", "log in", "login", "password", "sign in"], "Cannot sign in to the account"),
+    (["cancel", "end my contract"], "Wants to cancel the service"),
+    (["payment failed", "declined"], "Payment did not go through"),
+    (["parcel", "delivery", "courier", "order", "dispatch"], "Order or delivery is delayed"),
+    (["dropping", "drops", "broadband", "router", "signal", "internet", "not working"], "Connection is not working properly"),
+    (["bill", "invoice", "overcharged", "charge"], "Bill is higher than expected"),
+    (["upgrade", "downgrade", "switch", "add-on"], "Wants to change the plan"),
+    (["last time", "nobody", "third time", "complaint"], "Has had to chase the same issue"),
+]
+STEP_PHRASES = [
+    (["refund"], "Check the refund status and give the expected date"),
+    (["colleague", "call you back", "call you by", "callback"], "Check with a colleague and arrange a callback"),
+    (["engineer"], "Book an engineer and confirm the appointment"),
+    (["billing team", "network team", "supervisor", "escalat", "raise", "raised"], "Raise the case with the specialist team"),
+    (["credit", "goodwill"], "Apply a goodwill credit and confirm the amount"),
+    (["reset", "password", "link"], "Send a reset link and confirm the customer can sign in"),
+    (["cancel"], "Process the cancellation and confirm the end date"),
+    (["refresh", "line", "test"], "Run a line check and refresh the connection"),
+    (["order", "delivery", "courier", "parcel"], "Trace the order and give a new delivery date"),
+    (["account", "notes", "history"], "Open the account notes and review the history"),
+    (["anything else"], "Check whether the customer needs anything else"),
+]
+
+
+def phrase(text: str, table: list, default: str) -> str:
+    low = text.lower()
+    return next((words for keys, words in table if any(k in low for k in keys)), default)
+
+
 def has(text: str, words: list[str]) -> bool:
     t = text.lower()
     return any(w in t for w in words)
@@ -83,11 +117,11 @@ def analyse(prompt: str, schema: dict) -> dict:
     long = [l for l in customer[:8] if len(l["text"].split()) >= 8] or customer
     problem = next((l for l in long if has(l["text"], CRITICAL_WORDS + HIGH_WORDS)), long[0])
 
-    words = [w.strip(".,!?") for w in problem["text"].split()][:13]
-    reason = ["The", "customer", "called", "because"] + [w for w in words if w]
-    if len(reason) < 15:
-        reason += "and wanted help from customer care to sort it out".split()[: 15 - len(reason)]
-    call_reason = " ".join(reason[:20]) + "."
+    description = phrase(problem["text"], PROBLEM_PHRASES, phrase(cust_text, PROBLEM_PHRASES, "Needs help with the account"))
+    reason = f"Customer called about this issue: {description.lower()}. They asked for help to resolve it.".split()
+    if len(reason) < 15:                                    # the analysis asks for 15 to 20 words
+        reason = reason[:-1] + ["it", "during", "this", "call."]
+    call_reason = " ".join(reason[:20])
 
     level = 2
     if has(cust_text, CRITICAL_WORDS):
@@ -111,7 +145,12 @@ def analyse(prompt: str, schema: dict) -> dict:
         outcome = outcomes[0]
 
     actions = [l for l in agent if has(l["text"], ["i've", "i'll", "i can", "let me"])][:3]
-    steps = [{"action": "Agent said: " + quote(l["text"], 12), "evidence": evidence(l)} for l in actions]
+    steps, seen = [], set()
+    for l in actions:
+        action = phrase(l["text"], STEP_PHRASES, "Explain the next step to the customer")
+        if action not in seen:
+            seen.add(action)
+            steps.append({"action": action, "evidence": evidence(l)})
 
     thirds = [customer[:max(1, len(customer) // 3)],
               customer[len(customer) // 3: max(len(customer) // 3 + 1, 2 * len(customer) // 3)],
@@ -125,7 +164,7 @@ def analyse(prompt: str, schema: dict) -> dict:
 
     return {
         "call_reason": call_reason,
-        "problems": [{"description": "Customer said: " + quote(problem["text"], 12),
+        "problems": [{"description": description,
                       "severity": severity, "evidence": evidence(problem)}],
         "resolution": {
             "steps": steps,
@@ -182,6 +221,8 @@ def respond(body: dict) -> str:
     if not schema:
         return "I can only answer with a JSON schema in response_format."
     chat_step = (rf.get("json_schema") or {}).get("name")
+    if chat_step == "knowledge_items":
+        return json.dumps(knowledge_items(prompt), ensure_ascii=False)
     if chat_step == "chat_route":
         return json.dumps(route_chat(prompt), ensure_ascii=False)
     if chat_step == "chat_answer":
@@ -324,6 +365,10 @@ def answer_chat(prompt: str) -> dict:
                               f"{row.get('resolved', 'n/a')} resolved on the call.{only_counts}"}
         return {"answer": f"{round(value * 100)}% of calls{scope} were resolved on the call "
                           f"(n = {row.get('n', n)})."}
+    if f == "outcome_mix":
+        rows = d.get("outcomes", [])
+        return {"answer": f"Calls{scope} ended as: " + ", ".join(f"{str(r['outcome']).replace('_', ' ')} {r['calls']}" for r in rows)
+                          + f" (n = {n}).{only_counts}"}
     if f == "sentiment_change":
         row = (d.get("by_scenario") or [{}])[0] if arg.get("scenario") else d.get("overall", {})
         value = row.get("avg_change", row.get("value"))
@@ -350,6 +395,83 @@ def answer_chat(prompt: str) -> dict:
         calls = len({m.get("call_id") for m in d.get("matches", [])})
         return {"answer": f"{n} transcript lines match that, in {calls} different calls."}
     return {"answer": "The data cannot answer that."}
+
+
+# --------------------------------------------------------------------------- #
+# Knowledge items (M9): template items from the per-call summaries in the prompt
+# --------------------------------------------------------------------------- #
+K_START, K_END = "=== DATA START ===", "=== DATA END ==="
+
+
+def knowledge_items(prompt: str) -> dict:
+    """Items for one scenario, built only from the DATA block of the prompt: no fixtures, no expected labels."""
+    data = _between(prompt, K_START, K_END)
+    scenario = (re.search(r"^SCENARIO: (.*)$", data, re.M) or [None, "this scenario"])[1]
+    calls, cur = {}, None
+    for line in data.splitlines():
+        m = re.match(r"=== CALL (\S+) ===", line)
+        if m:
+            cur = calls[m.group(1)] = {"outcome": "", "severity": "", "reason": "", "problems": [], "steps": []}
+        elif line.startswith("=== END CALL") or line.startswith("=== EVIDENCE"):
+            cur = None
+        elif cur is not None:
+            k, _, v = line.partition(": ")
+            if k in ("outcome", "severity", "reason"):
+                cur[k] = v
+            elif k == "problem":
+                cur["problems"].append(re.sub(r"^\[[^\]]*\]\s*", "", v))
+            elif k == "step":
+                cur["steps"].append(v)
+    evidence = re.findall(r"=== EVIDENCE (e\d+) call=(\S+) segment=\d+ ===", data)
+    resolved = [c for c, r in calls.items() if r["outcome"] == "resolved_on_call"]
+    unresolved = [c for c, r in calls.items() if r["outcome"] in ("escalated", "unresolved")]
+
+    def top(pick, ids, n=3):
+        counts = {}
+        for c in ids:
+            for x in set(pick(calls[c])):
+                counts.setdefault(x, []).append(c)
+        return sorted(counts.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:n]
+
+    plain = lambda s: re.sub(r"[\"“”]", "", s).strip().rstrip(".")
+    ids = list(calls)
+    items = []
+    outcomes = {}
+    for r in calls.values():
+        outcomes[r["outcome"]] = outcomes.get(r["outcome"], 0) + 1
+    items.append({"kind": "overview", "call_ids": ids[:10], "evidence_refs": [], "text":
+                  f"{len(ids)} analysed calls about {scenario}. Outcomes: " + ", ".join(f"{n} {o.replace('_', ' ')}" for o, n in sorted(outcomes.items())) + "."})
+    seen, refs = set(), []
+    for ref, cid in evidence:
+        if cid not in seen and len(refs) < 3:
+            seen.add(cid)
+            refs.append(ref)
+    if refs:
+        items.append({"kind": "typical_customer_phrases", "call_ids": [], "evidence_refs": refs,
+                      "text": f"How customers put it when they call about {scenario}."})
+    problems = top(lambda r: r["problems"], ids)
+    for desc, cids in problems:
+        items.append({"kind": "common_problems", "call_ids": cids[:10], "evidence_refs": [], "text": f"{plain(desc)} (seen in {len(cids)} call{'' if len(cids) == 1 else 's'})."})
+    worked = top(lambda r: r["steps"], resolved)
+    if worked:
+        items.append({"kind": "resolution_paths_that_worked", "call_ids": sorted({c for _, cs in worked for c in cs})[:10], "evidence_refs": [],
+                      "text": "Steps used in calls that were resolved: " + "; ".join(plain(a) for a, _ in worked) + "."})
+    failed = top(lambda r: r["steps"] or r["problems"], unresolved)
+    if failed:
+        items.append({"kind": "what_did_not_work", "call_ids": sorted({c for _, cs in failed for c in cs})[:10], "evidence_refs": [],
+                      "text": "Steps used in calls that ended escalated or unresolved: " + "; ".join(plain(a) for a, _ in failed) + "."})
+    if problems:
+        first = plain(problems[0][0])
+        tip = f"{first}: confirm it with the customer, explain the cause and agree the next step before the call ends."
+        items.append({"kind": "tips", "call_ids": problems[0][1][:10], "evidence_refs": [], "text": tip})
+        items.append({"kind": "practice_scenario", "call_ids": ids[:10], "evidence_refs": [], "text":
+                      f"Practice scenario: a customer phones about {scenario}. The issue: {first.lower()}. In the sample, "
+                      f"{len(resolved)} of {len(ids)} such calls were resolved on the call. Practise acknowledging the problem, "
+                      "explaining the likely cause and agreeing what happens next. A good call ends with the customer knowing the next step."})
+        items.append({"kind": "quiz_question", "call_ids": ids[:10], "evidence_refs": [], "text":
+                      f"Question: a customer calls about {scenario} and wants to know what happens next. What should you cover before "
+                      "the call ends? Answer: what was found, what will be done, and when the customer will hear back."})
+    return {"items": items}
 
 
 # --------------------------------------------------------------------------- #

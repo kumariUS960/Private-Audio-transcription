@@ -64,8 +64,6 @@ AGENT_RULES = [
     re.compile(r"\b(?:agent|rep|advisor|adviser|operator|handler|representative)\s*(?:number|no\.?|#|id)?\s*[:#]?\s*\d+", re.I),
     re.compile(rf"\b{_PEOPLE}\b.{{0,25}}\b(?:on|in|of|for|from)\s+(?:the\s+)?(?:call\s+)?{_ID}", re.I),
     re.compile(rf"\b(?:by|with)\s+name\b|\b(?:the\s+)?person\s+who\s+(?:handled|took|answered|dealt)\b", re.I),
-    # comparing or ranking two capitalised names ("Compare Sam and Priya"); scenario names are excluded in refusal_reason
-    re.compile(r"(?-i:\b(?:[Cc]ompare|[Rr]ank|[Rr]ate|[Ss]core|[Jj]udge)\s+(?:the\s+)?([A-Z][a-z]+)(?:\s+(?:and|with|to|vs\.?|versus)\s+([A-Z][a-z]+))?)"),
 ]
 _PERSON = r"(?:customers?|callers?|clients?|person|people|someone|individuals?|consumers?)"
 _ATTR = (r"(?:phone|telephone|mobile|e-?mail|address|postcode|post code|zip(?: code)?|date of birth|dob|birthday|surname|"
@@ -85,17 +83,26 @@ CUSTOMER_RULES = [
 ]
 
 
-def refusal_reason(question: str, scenarios: tuple[str, ...] | list[str] = ()) -> str | None:
-    """"agent", "customer" or None. Plain rules over the question: no model, no data. `scenarios`: names that
-    may be capitalised words in a comparison ("Compare Billing and Delivery" is about scenarios, not people)."""
-    known = {w.lower() for name in scenarios for w in re.findall(r"[A-Za-z]+", name)}
-    for rule in AGENT_RULES:
-        m = rule.search(question)
-        if not m:
-            continue
-        names = [g for g in m.groups() if g] if rule is AGENT_RULES[-1] else []
-        if rule is AGENT_RULES[-1] and names and all(n.lower() in known for n in names):
-            continue
+# Comparing or ranking capitalised names ("Compare Sam and Priya"). Product, plan, scenario and severity names are
+# masked out first, so "Compare Premium and Basic plans" is a question about plans.
+# "rate" and "score" are also nouns ("resolution rate"), so they count only when asked for as an action.
+_COMPARE = re.compile(r"(?:\b(?:compare|compared|comparing|rank|ranking)\b|(?:^\W*|\b(?:please|you)\s+)(?:rate|score|judge)\b)"
+                      r"(?P<rest>.{0,60})", re.I | re.S)
+_VERSUS = re.compile(r"\b[A-Z][a-z]+\s+(?:vs\.?|versus)\s+[A-Z][a-z]+\b")
+_CAPITAL = re.compile(r"\b[A-Z][a-z]+\b")
+
+
+def _names_a_person(question: str, known: tuple[str, ...] | list[str]) -> bool:
+    words = {w.lower() for name in known for w in re.findall(r"[A-Za-z]+", name)}
+    masked = re.sub(r"[A-Za-z]+", lambda m: "x" if m[0].lower() in words else m[0], question)
+    compared = _COMPARE.search(masked)
+    return bool((compared and _CAPITAL.search(compared["rest"])) or _VERSUS.search(masked))
+
+
+def refusal_reason(question: str, known: tuple[str, ...] | list[str] = ()) -> str | None:
+    """"agent", "customer" or None. Plain rules over the question: no model, no data. `known`: product, plan,
+    scenario and severity names, which may be capitalised in a comparison without being people."""
+    if any(r.search(question) for r in AGENT_RULES) or _names_a_person(question, known):
         return "agent"
     if any(r.search(question) for r in CUSTOMER_RULES):
         return "customer"
@@ -223,6 +230,8 @@ def fallback_text(result: dict) -> str:
         return "Calls per scenario: " + ", ".join(f"{r['scenario']} {r['calls']}" for r in d["scenarios"][:6]) + "."
     if f == "search_segments":
         return f"{result['n']} transcript lines match, in {len(result['call_ids'])} calls."
+    if f == "outcome_mix":
+        return "Calls ended as: " + ", ".join(f"{r['outcome'].replace('_', ' ')} {r['calls']}" for r in d["outcomes"]) + "."
     if f == "list_calls":
         return f"{d['matching']} calls match; {d['shown']} are listed."
     if f == "get_call_summary":
@@ -273,7 +282,7 @@ def ask(question: str, tools: ChatTools, llm: LLMClient) -> ChatAnswer:
     if len(question) > MAX_QUESTION_CHARS:
         return ChatAnswer("error", TOO_LONG_TEXT, **small)
 
-    why = refusal_reason(question, tools.scenarios)                 # before any model call or function
+    why = refusal_reason(question, tools.known_names)                 # before any model call or function
     if why:
         log.info("chat refused reason=%s", why)
         return ChatAnswer("refused", REFUSAL_TEXT, **small)

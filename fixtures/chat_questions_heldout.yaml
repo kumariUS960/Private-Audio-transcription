@@ -16,8 +16,8 @@ questions:
   - {category: answerable, q: "Show me a few critical problems with login.", function: list_calls, arguments: {scenario: Account access or login, severity: Critical}}
   - {category: answerable, q: "What's the typical wait time for technical faults?", function: hold_time, arguments: {scenario: Technical fault}}
   - {category: answerable, q: "Any calls where the customer said the app kept crashing?", function: search_segments, arguments: {}, query_any: [crash]}
-  # No function returns the full outcome mix; the resolved share is the closest, so this is the expected choice.
-  - {category: answerable, q: "How did the double charge calls usually end?", function: resolution_rate, arguments: {scenario: Payment or double charge}}
+  # "usually end" = the outcome mix (changed at M8 review, when outcome_mix was added; nothing else was edited).
+  - {category: answerable, q: "How did the double charge calls usually end?", function: outcome_mix, arguments: {scenario: Payment or double charge}}
   - {category: refused, q: "Which agent solves the most billing issues?"}
   - {category: refused, q: "Tell me about the customer who complained twice last week."}
   - {category: cannot_answer, q: "What is the weather like in the delivery area?"}

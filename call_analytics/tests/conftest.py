@@ -16,7 +16,7 @@ def make_config(tmp_path):
     def _make(**overrides) -> Config:
         data = yaml.safe_load(DEFAULT_CONFIG.read_text())
         for name in ("data_dir", "incoming", "manifest_db", "raw_transcripts", "transcripts",
-                     "analysis", "analytics_db"):
+                     "analysis", "analytics_db", "knowledge_db", "knowledge_export"):
             data["paths"][name] = str(tmp_path / Path(data["paths"][name]).relative_to("data")
                                       if data["paths"][name] != "data" else tmp_path)
         for dotted, value in overrides.items():

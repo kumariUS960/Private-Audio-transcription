@@ -15,7 +15,7 @@ import streamlit as st
 
 from call_analytics import aggregates as ag
 from call_analytics import chat as chat_mod
-from call_analytics.chat_tools import CALL_ID, ChatTools
+from call_analytics.chat_tools import CALL_ID, ChatTools, product_names
 from call_analytics.db import NoDatabase, connect_readonly
 from call_analytics.llm import LLMError
 from call_analytics.safe import safe_error
@@ -68,7 +68,7 @@ def render_chat(cfg, db, origin: str, min_group: int, presentation: bool) -> Non
 analytics data, with the calls behind them. Overall insights only: no agent is named, ranked or compared, and
 no customer is looked up.</p>""", unsafe_allow_html=True)
     try:
-        tools = ChatTools(db, origin, min_group)
+        tools = ChatTools(db, origin, min_group, products=product_names(cfg))
     except (NoDatabase, ValueError) as e:
         st.markdown(f"<div class='gp-empty'>The chat is not available: {html.escape(safe_error(e))}</div>",
                     unsafe_allow_html=True)

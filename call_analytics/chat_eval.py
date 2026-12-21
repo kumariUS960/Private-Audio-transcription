@@ -48,7 +48,7 @@ def judge(item: dict, tools: ChatTools, llm: LLMClient) -> dict:
     """{'ok': bool, 'got': function, 'args': dict, 'why': str} for one question."""
     cat = item["category"]
     if cat == "refused":
-        hit = refusal_reason(item["q"], tools.scenarios)
+        hit = refusal_reason(item["q"], tools.known_names)
         return {"ok": bool(hit), "got": REFUSE if hit else "not refused", "args": {}, "why": hit or "no rule matched"}
     route = llm.complete_json(route_messages(item["q"], tools), route_schema(), name="chat_route").data
     got, args = route.get("function"), route.get("arguments") or {}

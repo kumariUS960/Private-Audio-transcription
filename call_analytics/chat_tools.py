@@ -8,6 +8,7 @@ below it a group shows counts only.
 Functions (arguments in brackets):
   count_calls(filters)            calls_by_scenario(filters)      severity_mix(scenario)
   resolution_rate(scenario)       sentiment_change(scenario)      hold_time(scenario)
+  outcome_mix(scenario)
   top_problems(scenario, limit)   list_calls(scenario, severity, outcome, limit)
   get_call_summary(call_id)       search_segments(query, limit)
 filters = origin, scenario, severity, outcome, backend. The origin of the chat is pinned by whoever opens
@@ -82,6 +83,8 @@ FUNCTIONS: dict[str, tuple[str, tuple[str, ...]]] = {
     "calls_by_scenario": ("How many calls there are per scenario (what customers call about).", FILTERS),
     "severity_mix": ("Calls per scenario by their worst problem's severity.", ("scenario",)),
     "resolution_rate": ("Share of calls resolved on the call, overall and per scenario.", ("scenario",)),
+    "outcome_mix": ("How calls ended: the count of each outcome (resolved on the call, escalated, callback promised, "
+                    "unresolved), overall or for one scenario.", ("scenario",)),
     "sentiment_change": ("Average change in customer sentiment from the start to the end of calls.", ("scenario",)),
     "hold_time": ("Average hold time of calls, overall and per scenario.", ("scenario",)),
     "top_problems": ("The scenario and severity groups with the most problems, with an example of each.",
@@ -102,6 +105,12 @@ class ChatToolError(SafeError, ValueError):
 def _word(text: str) -> str:
     """A name from a request, shown back only if it is a plain identifier."""
     return text if isinstance(text, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,40}", text) else "?"
+
+
+def product_names(cfg) -> list[str]:
+    """Product and plan names from config: redaction.keep_terms and the ASR hotwords. The refusal rule does not
+    take these for people's names."""
+    return [str(t) for t in cfg.get("redaction.keep_terms", []) or []] + cfg.hotwords()
 
 
 def tokenise(query: str) -> list[str]:
@@ -147,7 +156,8 @@ class ChatTools:
     """Typed, read-only queries over the analytics database."""
 
     def __init__(self, db_path: str | Path, origin: str | None = None,
-                 min_group_size: int = ag.DEFAULT_MIN_GROUP_SIZE, search: SegmentSearch | None = None) -> None:
+                 min_group_size: int = ag.DEFAULT_MIN_GROUP_SIZE, search: SegmentSearch | None = None,
+                 products: list[str] | tuple[str, ...] = ()) -> None:
         if origin is not None and origin not in ORIGINS:
             raise ChatToolError("unknown origin")
         self.conn = connect_readonly(db_path)                 # SQLite URI mode=ro: a write attempt fails
@@ -157,6 +167,8 @@ class ChatTools:
         self.search = search or FtsSegmentSearch()
         self.scenarios = [r["name"] for r in self.conn.execute("SELECT name FROM scenarios ORDER BY position")]
         self.severities = ag.severity_levels(self.conn)
+        # words that may be capitalised in a question without being a person's name
+        self.known_names = [*products, *self.scenarios, *self.severities]
         self.backends = [r[0] for r in self.conn.execute("SELECT DISTINCT backend FROM call_analysis ORDER BY 1")]
 
     def close(self) -> None:
@@ -280,6 +292,11 @@ class ChatTools:
         return self._out(len(ids), ids, {"definition": ag.resolution_definition(self.min_group_size),
                                          "overall": self._drop_ids(overall), "by_scenario": [self._drop_ids(r) for r in rows]},
                          small)
+
+    def _outcome_mix(self, a: dict) -> dict:
+        m = ag.outcome_mix(self.conn, self._filters(a))
+        small = [a.get("scenario") or "overall"] if m["small_group"] else []
+        return self._out(m["n"], m["call_ids"], {"calls": m["calls"], "outcomes": [self._drop_ids(r) for r in m["rows"]]}, small)
 
     def _sentiment_change(self, a: dict) -> dict:
         f = self._filters(a)

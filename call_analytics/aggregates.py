@@ -301,15 +301,43 @@ def call_detail(conn, call_id: str) -> dict:
         "SELECT idx, description, severity FROM problems WHERE call_id=? ORDER BY severity_rank, idx", (call_id,))]
     evidence = []
     for r in conn.execute(
-            "SELECT kind, ref, label, quote, match, verified, segment_id, segment_start, segment_end FROM evidence "
-            "WHERE call_id=? ORDER BY kind, CASE ref WHEN 'start' THEN 0 WHEN 'middle' THEN 1 WHEN 'end' THEN 2 "
-            "ELSE CAST(ref AS INTEGER) END", (call_id,)):
+            "SELECT e.kind, e.ref, e.label, e.quote, e.match, e.verified, e.segment_id, e.segment_start, e.segment_end, "
+            "s.text AS segment_text FROM evidence e LEFT JOIN segments s ON s.call_id = e.call_id AND s.idx = e.segment_id "
+            "WHERE e.call_id=? ORDER BY e.kind, CASE e.ref WHEN 'start' THEN 0 WHEN 'middle' THEN 1 WHEN 'end' THEN 2 "
+            "ELSE CAST(e.ref AS INTEGER) END", (call_id,)):
         e = dict(r)
+        segment_text = e.pop("segment_text")
         e["verified"] = bool(e["verified"])
         if not e["verified"]:       # the one place evidence is read: an unverified quote is never handed on
             e["quote"] = e["segment_id"] = e["segment_start"] = e["segment_end"] = None
+        else:                       # show the whole redacted line, not the model's fragment of it
+            e["quote"] = cap_text(segment_text) if segment_text else None
         evidence.append(e)
     return {"call_id": call_id, "problems": problems, "evidence": evidence}
+
+
+QUOTE_CAP = 200
+
+
+def cap_text(text: str, limit: int = QUOTE_CAP) -> str:
+    """A transcript line for display: whole if short, else cut at a word boundary and marked with ..."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1].rsplit(" ", 1)[0] if " " in text[:limit + 1] else text[:limit]
+    return cut.rstrip(" ,;:.") + " ..."
+
+
+def outcome_mix(conn, f: Filters = Filters()) -> dict:
+    """How the calls ended. Every analysed call counts once; `share` is None below min_group_size (counts only)."""
+    rows = _rows(conn, "a.call_id, a.outcome", f)
+    n = len(rows)
+    by: dict[str, list[str]] = {}
+    for r in rows:
+        by.setdefault(r["outcome"] or "unknown", []).append(r["call_id"])
+    return {"calls": n, "n": n, "small_group": f.small(n), "call_ids": sorted(r["call_id"] for r in rows),
+            "rows": [{"outcome": o, "calls": len(ids), "share": f.share(len(ids), n), "call_ids": sorted(ids)}
+                     for o, ids in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))]}
 
 
 def call_segments(conn, call_id: str) -> list[dict]:

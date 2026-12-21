@@ -445,3 +445,51 @@ and adds n and the call ids itself.
 - **No identifiers:** every result is checked for identifier keys (agent, customer, caller, name, phone, email and
   so on) and refused if one appears; e-mail addresses and 7+ digit runs left in transcript text are removed. The
   database has no such columns. A call is identified only by its call id.
+
+## M9: knowledge base and training material
+Turns the analysed calls into reviewable material per scenario. It never scores, ranks or names an agent.
+
+- **Storage:** tables `knowledge_items` (id, scenario, origin, kind, text, status, created_at, source_call_count) and
+  `knowledge_sources` (item_id, call_id, segment_id), in `data/knowledge.sqlite` (`paths.knowledge_db`). It is a
+  separate file on purpose: `load-db` rebuilds `analytics.sqlite`, and a reviewer's approvals must survive that.
+  `origin` is an extra column so real and synthetic items never mix. Kinds: overview, typical_customer_phrases,
+  common_problems, resolution_paths_that_worked, what_did_not_work, tips, practice_scenario, quiz_question.
+- **Rules in the database itself:** status is `draft` or `approved`; inserts are always draft; only the status column
+  can be updated (a trigger refuses any other change); sources cannot be edited; an item with no sources cannot be
+  approved. `add_item` refuses an item without sources.
+- **Build:** `python -m call_analytics build-knowledge [--scenario NAME] [--origin ...]`. Map step (no model): each
+  call becomes its summary, problems, resolution steps, outcome and verified customer lines. Combine step: one
+  request per scenario to `call-analytics-llm` with the batch key (never the chat key), structured output, retries as
+  in analysis; a call id or quote reference that is not in the data makes the model try again. One scenario failing
+  does not stop the others; errors go through the central sanitiser.
+- **What is kept:** resolution paths cite only resolved calls, what did not work only escalated or unresolved calls.
+  Items with quotation marks (outside typical phrases), redaction tags, e-mail or number-like text, agent numbers or
+  names, or agent ranking words are dropped. Practice scenarios and quizzes may not copy a customer line or cite call
+  ids. Quotes are never written by the model: it names a verified customer line by reference and the code copies the
+  redacted text and its segment id from the database. Unverified lines are never offered.
+- **Small groups:** a scenario with fewer calls than `aggregates.min_group_size` gets no items, only "not enough
+  calls yet" with its count (CLI and page); the model is not asked.
+- **Rebuilding:** drafts of the scenario are replaced; approved items stay, and kinds that already have an approved
+  item are not regenerated.
+- **Review:** dashboard page `?page=knowledge` (header link "Knowledge"): one card per scenario, items with their
+  call links (segment links for quotes), status, Approve and Unapprove buttons. The buttons call
+  `knowledge.set_status`, the only write path: a validated id and status, one UPDATE of the status column. There is
+  no login, so anyone who can open the page can approve.
+- **Export:** `python -m call_analytics export-knowledge --status approved --format md` writes one markdown file per
+  scenario to `data/knowledge/` (git-ignored). Files it wrote earlier that no longer apply are removed (recognised by
+  their first line); other files are left alone.
+
+## Changes from the M8 and M9 review
+- **outcome_mix(scenario):** an eleventh chat function: count per outcome, with n and call ids; below the minimum
+  group size the shares are left out. The held-out question about how double charge calls end now expects it.
+- **Product names in refusals:** the name rule is given `redaction.keep_terms`, the ASR hotwords (the product list)
+  and the scenario and severity names, so "Compare Premium and Basic plans" is allowed and "Compare Sam and Priya"
+  is refused. "Basic Plan" and "Premium Plan" were added to the placeholder keep list.
+- **Approval log:** table `knowledge_approval_log` (item_id, action approve or unapprove, reviewer, at) in
+  `data/knowledge.sqlite`. Triggers make it insert only and refuse a status change that has no log entry. The
+  Knowledge page requires a reviewer label, kept for the session. The label is typed, not verified.
+- **Quotes:** typical customer phrases and every displayed evidence quote are the whole redacted segment, read by
+  segment id and cut at a word boundary after about 200 characters. Verification and the redaction tag drop are
+  unchanged.
+- **Mock wording:** mock problems are short descriptions and mock steps are imperative sentences.
+

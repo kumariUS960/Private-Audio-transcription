@@ -9,6 +9,8 @@ paths:
   transcripts: data/transcripts          # redacted; every later stage reads only these
   analysis: data/analysis
   analytics_db: data/analytics.sqlite
+  knowledge_db: data/knowledge.sqlite    # reviewed training material (M9); kept apart so load-db never wipes approvals
+  knowledge_export: data/knowledge       # markdown, one file per scenario (git-ignored with the rest of data/)
   fixtures: fixtures/transcripts
 
 ingest:
@@ -79,6 +81,12 @@ analysis:
 aggregates:
   min_group_size: 5                  # groups smaller than this show counts only, no percentage or average
 
+# Knowledge base and training material (M9): python -m call_analytics build-knowledge
+knowledge:
+  max_calls_per_scenario: 40         # calls whose analysis goes into one generation request (worst severity first)
+  max_evidence_per_scenario: 30      # verified customer lines offered as possible quotes
+  items_per_kind: 3                  # most items of one kind kept per scenario (overview: always 1)
+
 # The dashboard (app/dashboard/dashboard.py)
 dashboard:
   presentation_mode: true            # clean page for showing: no sidebar or warnings; details under "About this data"
@@ -135,7 +143,8 @@ redaction:
   # Product, plan and add-on names that are never redacted, even when the name model reads them
   # as a person ("Unlimited Max"). Placeholder list: replace with the business's catalogue.
   keep_terms: ["Fibre Fifty", "Fibre Two Hundred", "Fibre Five Hundred", "Unlimited Max", "Family Share",
-               "Premium Sports Pass", "Cloud Backup Plus", "Halo Router", "Hub Two"]
+               "Premium Sports Pass", "Cloud Backup Plus", "Halo Router", "Hub Two",
+               "Basic Plan", "Premium Plan"]
   # Words never redacted, whatever finds them: common words that look like names after "Hi"
   # or "it's", and product words the name model mistakes for people or places.
   # (quoted, because YAML reads a bare Yes, No or Ok as true/false)
