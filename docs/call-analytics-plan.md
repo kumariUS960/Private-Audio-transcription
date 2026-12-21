@@ -394,3 +394,13 @@ run left an analysis file for it, reports how many failed (`failed` in its summa
 stores the count per stage in the `failed_recordings` table. The dashboard shows it under "About this data"
 (and as a caption when presentation mode is off). Errors stored before the sanitiser existed are not rewritten.
 
+## Chat alias and chat key
+The chat uses its own gateway alias, `call-analytics-chat-llm` (config `chat.model`), separate from
+`call-analytics-llm` (`llm.model`); both point at the mock text model for now. Its key, alias `call-analytics-chat`,
+is created with `python gateway/create_key.py --alias call-analytics-chat`, may use only the chat alias, and has
+placeholder limits (60 requests and 200k tokens a minute, `gateway/key_limits.yaml`, to confirm). The batch key
+keeps its models (`vibevoice-asr`, `call-analytics-llm`). `llm.chat_key()` reads only
+`CALL_ANALYTICS_CHAT_API_KEY` and refuses the demo, master and batch keys; a missing key is an error, never a
+fallback. `check-gateway` also checks the chat key when it is set: right alias, only the chat model, and the
+gateway refuses it for the batch text model and for ASR.
+

@@ -10,3 +10,10 @@ call-analytics-batch:
   rpm: 300
   tpm: 2000000
   models: [vibevoice-asr, call-analytics-llm]
+
+# call-analytics-chat: the chat page and the `chat` command (M8). Allowed ONLY the chat alias: it cannot
+# call the ASR model or the batch text model. PLACEHOLDER limits, to confirm with the manager.
+call-analytics-chat:
+  rpm: 60
+  tpm: 200000
+  models: [call-analytics-chat-llm]

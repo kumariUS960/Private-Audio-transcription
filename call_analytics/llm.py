@@ -78,6 +78,23 @@ def batch_key(cfg: Config) -> str:
     return key
 
 
+def chat_key(cfg: Config) -> str:
+    """The chat key (alias call-analytics-chat), from its own env var and nowhere else. It is never the
+    batch key, the demo key or the master key, and there is no fallback: a missing key is an error.
+    A person using the chat can then not run up the batch budget, and the master key is never used here."""
+    load_dotenv()
+    key_env = cfg.get("gateway.chat_api_key_env", "CALL_ANALYTICS_CHAT_API_KEY")
+    key = os.getenv(key_env)
+    if not key:
+        raise LLMError(f"Set {key_env} to the chat key: python gateway/create_key.py --alias call-analytics-chat "
+                       "(needs the gateway database, see README)")
+    for env, what in (("TRANSCRIBE_API_KEY", "the demo key"), ("LITELLM_MASTER_KEY", "the gateway master key"),
+                      (cfg.get("gateway.api_key_env", "CALL_ANALYTICS_API_KEY"), "the batch key")):
+        if env and key == os.getenv(env):
+            raise LLMError(f"{key_env} is {what} ({env}). Use the call-analytics-chat key.")
+    return key
+
+
 def gateway_backend(cfg: Config, key: str, http=None, alias: str | None = None) -> str:
     """The model behind a gateway alias (default llm.model), as the gateway reports it
     (GET /model/info): the entry's model_info.backend label if it has one (the mock ASR does),
@@ -100,8 +117,11 @@ def gateway_backend(cfg: Config, key: str, http=None, alias: str | None = None) 
 
 class LLMClient:
     def __init__(self, cfg: Config, client=None, sleep: Callable[[float], None] = time.sleep,
-                 backend: str | None = None) -> None:
-        self.model = cfg.require("llm.model")
+                 backend: str | None = None, model: str | None = None,
+                 key_getter: Callable[[Config], str] | None = None) -> None:
+        """Defaults to the analysis model with the batch key. The chat passes model=chat.model and
+        key_getter=chat_key, so it uses its own alias and its own key."""
+        self.model = model or cfg.require("llm.model")
         self.max_attempts = int(cfg.get("llm.max_attempts", 5))
         self.temperature = float(cfg.get("llm.temperature", 0.0))
         self.step = float(cfg.get("llm.temperature_step", 0.1))
@@ -112,8 +132,8 @@ class LLMClient:
         if client is None:
             from openai import OpenAI
             load_dotenv()
-            api_key = batch_key(cfg)
-            self.backend = backend or gateway_backend(cfg, api_key)
+            api_key = (key_getter or batch_key)(cfg)
+            self.backend = backend or gateway_backend(cfg, api_key, alias=self.model)
             client = OpenAI(base_url=cfg.require("gateway.base_url"), api_key=api_key,
                             timeout=float(cfg.get("llm.timeout_s", 300)), max_retries=0)
         self.client = client

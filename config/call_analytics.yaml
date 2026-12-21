@@ -26,6 +26,8 @@ gateway:
   base_url: http://localhost:4000/v1
   api_key_env: CALL_ANALYTICS_API_KEY     # the dedicated batch key (see docs/runbook.md)
   batch_key_alias: call-analytics-batch   # check-gateway verifies the key above has this alias
+  chat_api_key_env: CALL_ANALYTICS_CHAT_API_KEY   # the chat key: a different key, never the batch or master key
+  chat_key_alias: call-analytics-chat     # check-gateway verifies the chat key has this alias
 
 asr:
   model: vibevoice-asr
@@ -53,6 +55,10 @@ llm:
   timeout_s: 300
   max_rate_waits: 10                 # HTTP 429 from the gateway: wait Retry-After (not an attempt)
   workers: 2
+
+# The chat (M8): its own gateway alias, separate from llm.model above
+chat:
+  model: call-analytics-chat-llm       # gateway alias (gateway/litellm_config.yaml)
 
 # Per-call analysis (M4)
 analysis:

@@ -29,6 +29,15 @@ model_list:
       api_key: "not-needed"
       timeout: 300
 
+  # Call analytics chat (M8). Its own alias, so the chat key can be limited to it and the batch
+  # model's budget is untouched. Same mock for now; later it may be a different, smaller model.
+  - model_name: call-analytics-chat-llm
+    litellm_params:
+      model: openai/mock-llm
+      api_base: http://localhost:8002/v1
+      api_key: "not-needed"
+      timeout: 120
+
 # Rate limits (30 requests/min, 30k tokens/min per key) are enforced by our own hook,
 # gateway/rate_limit.py, registered under litellm_settings.callbacks below. LiteLLM's
 # built-in limiter did not hold the limit in tests (docs/runbook.md, 2026-12-02).

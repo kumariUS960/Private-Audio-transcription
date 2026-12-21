@@ -231,7 +231,9 @@ def cmd_aggregates(args, cfg) -> int:
 
 
 def cmd_check_gateway(args, cfg) -> int:
-    from .gateway_check import check_gateway
+    import os
+    from dotenv import load_dotenv
+    from .gateway_check import check_chat_gateway, check_gateway
     from .llm import LLMError
     try:
         result = check_gateway(cfg)
@@ -239,7 +241,19 @@ def cmd_check_gateway(args, cfg) -> int:
         print(f"FAIL  {e}")
         return 1
     print("\n".join(result.lines))
-    return 0 if result.ok else 1
+    ok = result.ok
+    load_dotenv()
+    if os.getenv(cfg.get("gateway.chat_api_key_env", "CALL_ANALYTICS_CHAT_API_KEY")):
+        try:
+            chat = check_chat_gateway(cfg)
+        except LLMError as e:
+            print(f"FAIL  {e}")
+            return 1
+        print("\n".join(chat.lines))
+        ok &= chat.ok
+    else:
+        print("      chat key not set (CALL_ANALYTICS_CHAT_API_KEY): chat checks skipped")
+    return 0 if ok else 1
 
 
 def cmd_status(args, cfg) -> int:
