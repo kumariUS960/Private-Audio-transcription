@@ -361,6 +361,55 @@ def test_call_detail(loaded):
     assert {e["kind"] for e in d["evidence"]} >= {"problem", "sentiment"}
 
 
+def test_evidence_points_at_the_exact_segment(loaded):
+    cfg, m, conn, files, docs = loaded
+    from call_analytics.analyse import normalise
+    rows = conn.execute("SELECT * FROM evidence").fetchall()
+    assert rows and any(r["verified"] for r in rows)
+    for r in rows:
+        assert r["verified"] == (r["match"] in ("exact", "normalised"))
+        if not r["verified"]:
+            assert (r["segment_id"], r["segment_start"], r["segment_end"]) == (None, None, None)
+            continue
+        seg = conn.execute("SELECT * FROM segments WHERE call_id=? AND idx=?", (r["call_id"], r["segment_id"])).fetchone()
+        assert seg and (seg["start_s"], seg["end_s"]) == (r["segment_start"], r["segment_end"])
+        assert r["segment_end"] >= r["segment_start"]
+        assert normalise(r["quote"]) in normalise(seg["text"])               # the quote really is in that segment
+
+
+def test_call_detail_never_returns_an_unverified_quote(loaded):
+    cfg, m, conn, files, docs = loaded
+    planted = "PLANTED quote nobody said, ask for the manager"
+    cid = next(c for c, a in files.items() if a["problems"])
+    conn.execute("UPDATE evidence SET quote=?, match='not_found', verified=0, segment_id=NULL, segment_start=NULL, "
+                 "segment_end=NULL WHERE call_id=? AND kind='problem' AND ref='0'", (planted, cid))
+    conn.execute("UPDATE evidence SET match='wrong_speaker', verified=0 WHERE call_id=? AND kind='resolution_step' "
+                 "AND ref='0'", (cid,))
+    conn.commit()
+    detail = call_detail(conn, cid)
+    assert planted not in json.dumps(detail)
+    bad = [e for e in detail["evidence"] if not e["verified"]]
+    assert len(bad) >= 1 and all(e["quote"] is None and e["segment_id"] is None and e["segment_end"] is None for e in bad)
+    good = [e for e in detail["evidence"] if e["verified"]]
+    assert good and all(isinstance(e["segment_id"], int) and e["segment_end"] >= e["segment_start"] and e["quote"]
+                        for e in good)
+
+
+def test_old_analysis_without_segment_ids_still_loads_with_the_segment(loaded):
+    cfg, m, conn, files, docs = loaded
+    for p in cfg.path("analysis").glob("*.json"):
+        a = json.loads(p.read_text())
+        for c in a["meta"]["evidence_checks"]:
+            c.pop("segment_id", None), c.pop("segment_end", None)
+        p.write_text(json.dumps(a))
+    load_db(cfg, m)
+    conn2 = connect(cfg.path("analytics_db"))
+    n = conn2.execute("SELECT COUNT(*) FROM evidence WHERE verified=1 AND segment_id IS NOT NULL "
+                      "AND segment_end IS NOT NULL").fetchone()[0]
+    assert n == conn2.execute("SELECT COUNT(*) FROM evidence WHERE verified=1").fetchone()[0] > 0
+    conn2.close()
+
+
 def test_transcription_backend_stored_filtered_and_reported(loaded):
     cfg, m, conn, files, docs = loaded
     assert all_aggregates(conn)["asr_backends"] == ["fixture"]

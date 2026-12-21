@@ -359,3 +359,16 @@ def test_about_expander_holds_the_warning_and_definitions(built, monkeypatch, tm
         assert words in text
     assert sum(dd.WARNING in str(m.value) for m in at.markdown) == 1      # only there
     assert [e.label for e in at.expander].index("Call ids behind the cards") > 0
+
+
+def test_unverified_evidence_is_never_shown_as_a_quote(built, monkeypatch, tmp_path):
+    cfg, db = built
+    planted = "PLANTED quote nobody said"
+    conn = connect(db)
+    conn.execute("UPDATE evidence SET quote=?, match='not_found', verified=0, segment_id=NULL, segment_start=NULL, "
+                 "segment_end=NULL WHERE call_id='syn_003' AND kind='problem' AND ref='0'", (planted,))
+    conn.commit()
+    conn.close()
+    text = page_text(run_app(cfg, monkeypatch, tmp_path))
+    assert planted not in text and "problem 1: not verified" in text
+    assert re.search(r"problem \d, segment \d+, \d+ s to \d+ s: ", text)         # verified ones link the moment

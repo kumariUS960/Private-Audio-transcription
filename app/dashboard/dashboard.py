@@ -318,11 +318,13 @@ for call in calls:
             st.text(f"[{p['severity']}] {p['description']}")
         st.caption("Evidence quotes (redacted transcript)")
         for e in call["evidence"]:
-            at = "" if e["segment_start"] is None else f" at {e['segment_start']:.0f} s"
-            unverified = "" if e["match"] in ("exact", "normalised") else f", not verified: {e['match']}"
             kind = e["kind"].replace("_", " ")
             ref = str(int(e["ref"]) + 1) if e["ref"].isdigit() else e["ref"]
-            st.text(f"{kind} {ref}{at}{unverified}: \"{e['quote']}\"")
+            if not e["verified"]:          # never shown as a quote
+                st.text(f"{kind} {ref}: not verified (the model's quote was not found in the transcript)")
+                continue
+            moment = f"segment {e['segment_id']}, {e['segment_start']:.0f} s to {e['segment_end']:.0f} s"
+            st.text(f"{kind} {ref}, {moment}: \"{e['quote']}\"")
 
 st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
             unsafe_allow_html=True)

@@ -244,10 +244,16 @@ def call_detail(conn, call_id: str) -> dict:
     """One call's problems and evidence quotes (redacted text only)."""
     problems = [dict(r) for r in conn.execute(
         "SELECT idx, description, severity FROM problems WHERE call_id=? ORDER BY severity_rank, idx", (call_id,))]
-    evidence = [dict(r) for r in conn.execute(
-        "SELECT kind, ref, label, quote, match, segment_start FROM evidence WHERE call_id=? "
-        "ORDER BY kind, CASE ref WHEN 'start' THEN 0 WHEN 'middle' THEN 1 WHEN 'end' THEN 2 ELSE CAST(ref AS INTEGER) END",
-        (call_id,))]
+    evidence = []
+    for r in conn.execute(
+            "SELECT kind, ref, label, quote, match, verified, segment_id, segment_start, segment_end FROM evidence "
+            "WHERE call_id=? ORDER BY kind, CASE ref WHEN 'start' THEN 0 WHEN 'middle' THEN 1 WHEN 'end' THEN 2 "
+            "ELSE CAST(ref AS INTEGER) END", (call_id,)):
+        e = dict(r)
+        e["verified"] = bool(e["verified"])
+        if not e["verified"]:       # the one place evidence is read: an unverified quote is never handed on
+            e["quote"] = e["segment_id"] = e["segment_start"] = e["segment_end"] = None
+        evidence.append(e)
     return {"call_id": call_id, "problems": problems, "evidence": evidence}
 
 

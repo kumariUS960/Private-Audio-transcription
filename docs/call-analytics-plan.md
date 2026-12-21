@@ -369,3 +369,11 @@ analytics database is this id (position, for older files without ids). The publi
 call id plus the segment id. The demo's `schema.json` is not affected; the id field is only in
 `call_analytics/schemas/transcript.schema.json` and is optional.
 
+## Evidence points at a segment
+Each evidence row in `analytics.sqlite` (schema version 4) has `verified`, `segment_id`, `segment_start` and
+`segment_end`, filled where the quote is matched against the redacted transcript (`analyse.check_evidence`). The
+reference to the exact moment is call id plus segment id. A quote that was not found, or was found only in the
+wrong speaker's line, has `verified = 0` and no segment. `aggregates.call_detail` is the one place evidence is
+read: for an unverified row it returns no quote and no segment, and the dashboard shows "not verified" instead.
+Rebuild after upgrading with `analyse --reanalyse` then `load-db`.
+

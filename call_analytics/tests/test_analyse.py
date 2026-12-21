@@ -74,6 +74,25 @@ def doc_with(segs):
     return {"speakers": [{"id": 0, "role": "agent"}, {"id": 1, "role": "customer"}], "segments": segs}
 
 
+def test_checks_carry_the_segment_id_and_time_range():
+    import copy
+    doc = doc_with(copy.deepcopy(SEGS))
+    for i, s in enumerate(doc["segments"]):
+        s["id"] = 10 + i                                            # ids need not equal positions
+    a = analysis_with("I'm sorry to hear that", 3.0, "My card was charged")
+    checks = {c["path"]: c for c in check_evidence(a, doc)}
+    assert checks["problems/0/evidence"]["segment_id"] == 11
+    assert checks["sentiment/start/evidence"]["segment_id"] == 10
+    for c in checks.values():
+        seg = next(s for s in doc["segments"] if s["id"] == c["segment_id"])
+        assert (c["segment_start"], c["segment_end"]) == (seg["start"], seg["end"])
+    bad = check_evidence(analysis_with("never said", 1.0, "I'm sorry to hear that"), doc)    # wrong speaker + not found
+    assert {c["match"] for c in bad} == {"not_found", "wrong_speaker"}
+    assert all("segment_id" not in c and "segment_end" not in c for c in bad)
+    plain = check_evidence(a, doc_with(copy.deepcopy(SEGS)))                      # no ids: position
+    assert {c["segment_id"] for c in plain} == {0, 1}
+
+
 def test_evidence_checks_and_flags():
     a = analysis_with()
     checks = check_evidence(a, doc_with(SEGS))

@@ -118,6 +118,7 @@ def check_evidence(result: dict, doc: dict, tolerance_s: float = 2.0) -> list[di
     """Check every quote against the REDACTED transcript the model was given."""
     roles = {s["id"]: s["role"] for s in doc["speakers"]}
     speech = [s for s in doc["segments"] if s["speaker"] is not None]
+    seg_id = {id(s): s.get("id", i) for i, s in enumerate(doc["segments"])}      # position for files without ids
     checks = []
     for path, quote, start, role in evidence_items(result):
         pool = [s for s in speech if roles.get(s["speaker"]) == role] if role else speech
@@ -128,7 +129,9 @@ def check_evidence(result: dict, doc: dict, tolerance_s: float = 2.0) -> list[di
                 match = "wrong_speaker"
         check = {"path": path, "quote": quote, "match": match}
         if seg is not None:
+            check["segment_id"] = seg_id[id(seg)]
             check["segment_start"] = seg["start"]
+            check["segment_end"] = seg["end"]
             if start is not None:
                 check["start_ok"] = abs(seg["start"] - start) <= tolerance_s
         checks.append(check)

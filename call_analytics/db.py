@@ -27,7 +27,7 @@ from .config import Config
 from .safe import logged_stage
 from .manifest import ORIGINS
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 TABLES = ("evidence", "problems", "segments", "call_analysis", "calls", "scenarios")
 
 BEHAVIOURS = ("verified_identity", "acknowledged_problem", "explained_cause", "set_expectations",
@@ -112,7 +112,10 @@ CREATE TABLE IF NOT EXISTS evidence (
     quote          TEXT NOT NULL,            -- redacted text, as the model quoted it
     claimed_start  REAL,
     match          TEXT,                     -- exact, normalised, wrong_speaker, not_found
-    segment_start  REAL,                     -- start of the transcript line it was found in
+    verified       INTEGER NOT NULL DEFAULT 0, -- 1 only if the quote was found in the right speaker's line
+    segment_id     INTEGER,                  -- the transcript segment it was found in (NULL if not verified)
+    segment_start  REAL,
+    segment_end    REAL,
     PRIMARY KEY (call_id, kind, ref)
 );
 CREATE INDEX IF NOT EXISTS calls_origin ON calls (origin);
@@ -233,22 +236,35 @@ def load_call(conn: sqlite3.Connection, analysis: dict, doc: dict, origin: str, 
         [(cid, i, p["description"], p["severity"], r) for i, (p, r) in enumerate(zip(problems, ranks))])
 
     checks = {c["path"]: c for c in meta.get("evidence_checks", [])}
+    by_start = {}                                   # old analysis files have no segment id: find it by start time
+    for i, s in enumerate(doc["segments"]):
+        by_start.setdefault(s["start"], (s.get("id", i), s["end"]))
+
+    def where(c: dict) -> tuple:
+        """(verified, segment_id, start, end). A quote that was not found in the right speaker's line
+        has no segment: the dashboard and chat never show it as a quote."""
+        if c.get("match") not in ("exact", "normalised"):
+            return 0, None, None, None
+        start = c.get("segment_start")
+        sid, end = (c["segment_id"], c["segment_end"]) if "segment_id" in c else by_start.get(start, (None, None))
+        return 1, sid, start, end
+
     rows = []
     for i, p in enumerate(problems):
         c = checks.get(f"problems/{i}/evidence", {})
         rows.append((cid, "problem", str(i), None, p["evidence"]["quote"], p["evidence"]["start"],
-                     c.get("match"), c.get("segment_start")))
+                     c.get("match"), *where(c)))
     for i, st in enumerate(res.get("steps", [])):
         c = checks.get(f"resolution/steps/{i}/evidence", {})
         rows.append((cid, "resolution_step", str(i), st["action"], st["evidence"]["quote"], st["evidence"]["start"],
-                     c.get("match"), c.get("segment_start")))
+                     c.get("match"), *where(c)))
     if sent:
         for part in ("start", "middle", "end"):
             c = checks.get(f"sentiment/{part}/evidence", {})
             rows.append((cid, "sentiment", part, str(sent[part]["score"]), sent[part]["evidence"], None,
-                         c.get("match"), c.get("segment_start")))
-    conn.executemany("INSERT INTO evidence (call_id, kind, ref, label, quote, claimed_start, match, segment_start) "
-                     "VALUES (?,?,?,?,?,?,?,?)", rows)
+                         c.get("match"), *where(c)))
+    conn.executemany("INSERT INTO evidence (call_id, kind, ref, label, quote, claimed_start, match, verified, "
+                     "segment_id, segment_start, segment_end) VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows)
 
 
 @logged_stage("load-db")
