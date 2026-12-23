@@ -11,12 +11,14 @@
 #   docker logs -f vibevoice-vllm         # wait for "Application startup complete"
 #   docker rm -f vibevoice-vllm           # stop
 #
-# Options (env vars): VIBEVOICE_DIR, VLLM_IMAGE, PORT, MAX_MODEL_LEN, GPU_MEM_UTIL, MAX_NUM_SEQS, HF_CACHE
+# Options (env vars): VIBEVOICE_DIR, VLLM_IMAGE, PORT, MAX_MODEL_LEN, GPU_MEM_UTIL, MAX_NUM_SEQS, HF_CACHE, BIND_ADDR
 set -euo pipefail
 
 VIBEVOICE_DIR="${VIBEVOICE_DIR:-$HOME/VibeVoice}"      # clone of github.com/microsoft/VibeVoice
 VLLM_IMAGE="${VLLM_IMAGE:-vllm/vllm-openai:v0.14.1}"   # version Microsoft's README uses
 NAME="${NAME:-vibevoice-vllm}"
+BIND_ADDR="${BIND_ADDR:-0.0.0.0}"                     # address to listen on; the API has no password
+LOCAL="$BIND_ADDR"; [ "$LOCAL" = "0.0.0.0" ] && LOCAL=localhost
 PORT="${PORT:-8000}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-65536}"                # start_server.py default; enough for 60 min
 GPU_MEM_UTIL="${GPU_MEM_UTIL:-0.8}"                    # start_server.py default
@@ -42,7 +44,7 @@ mkdir -p "$HF_CACHE"
 
 echo "Starting $VLLM_IMAGE as '$NAME' on port $PORT (model served as 'vibevoice')"
 docker run -d --gpus all --name "$NAME" --ipc=host \
-  -p "$PORT:$PORT" \
+  -p "$BIND_ADDR:$PORT:$PORT" \
   -v "$VIBEVOICE_DIR:/app" -w /app \
   -v "$HF_CACHE:/root/.cache/huggingface" \
   --entrypoint bash "$VLLM_IMAGE" \
@@ -53,13 +55,13 @@ docker run -d --gpus all --name "$NAME" --ipc=host \
         --max-num-seqs $MAX_NUM_SEQS"
 
 START=$(date +%s)
-echo "Waiting for http://localhost:$PORT/v1/models (first run downloads ~14 GB and installs deps)..."
-until curl -sf "http://localhost:$PORT/v1/models" >/dev/null; do
+echo "Waiting for http://$LOCAL:$PORT/v1/models (first run downloads ~14 GB and installs deps)..."
+until curl -sf "http://$LOCAL:$PORT/v1/models" >/dev/null; do
   if ! docker ps -q -f "name=^${NAME}$" | grep -q .; then
     echo "Container exited. Last log lines:"; docker logs --tail 50 "$NAME"; exit 1
   fi
   sleep 5
 done
 echo "Ready after $(( $(date +%s) - START )) s (record this as cold start in docs/runbook.md)."
-curl -s "http://localhost:$PORT/v1/models"; echo
+curl -s "http://$LOCAL:$PORT/v1/models"; echo
 command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv

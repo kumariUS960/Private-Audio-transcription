@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+from io import BytesIO
 
 
 def _clock(seconds: float, sep: str) -> str:
@@ -52,6 +53,25 @@ def to_txt(segments: list[dict]) -> str:
 
 def to_json(segments: list[dict]) -> str:
     return json.dumps(segments, indent=2, ensure_ascii=False)
+
+
+def to_docx(segments: list[dict], title: str = "Transcript") -> bytes:
+    """Word document with one paragraph per speaker turn. Binary, so it is not in EXPORTERS."""
+    from docx import Document  # python-docx; imported here so the text formats work without it
+
+    def clean(text: str) -> str:  # Word files cannot hold most control characters
+        return "".join(c for c in text if c >= " " or c in "\t\n")
+
+    doc = Document()
+    doc.add_heading(clean(title), level=1)
+    for para in to_txt(segments).strip().split("\n\n"):
+        label, _, text = para.partition(": ")
+        p = doc.add_paragraph()
+        p.add_run(clean(label) + ": ").bold = True
+        p.add_run(clean(text))
+    out = BytesIO()
+    doc.save(out)
+    return out.getvalue()
 
 
 EXPORTERS = {"json": to_json, "srt": to_srt, "vtt": to_vtt, "txt": to_txt}

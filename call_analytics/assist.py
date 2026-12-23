@@ -1,0 +1,104 @@
+"""Agent assist: approved answers for a customer's question, and a training insight per scenario.
+
+No model is called. The scenario is matched by shared words (the agent can change it), the answer is only the
+APPROVED knowledge items of that scenario, and the example conversation is the redacted transcript of a resolved call.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from . import knowledge as kn
+from .db import connect_readonly
+
+ANSWER_KINDS = ("resolution_paths_that_worked", "tips", "what_did_not_work", "common_problems")
+INSIGHT_SECTIONS = (
+    ("Common customer problem", ("common_problems",)),
+    ("What agents handled effectively", ("resolution_paths_that_worked",)),
+    ("Common mistakes or missed opportunities", ("what_did_not_work",)),
+    ("Recommended response approach", ("tips",)),
+    ("Suggested training exercise", ("practice_scenario", "quiz_question")),
+)
+_STOP = frozenset("a an and are as at be but by can do for from get got has have how i in is it me my not of on or our "
+                  "so that the their them there they this to was we were what when why will with you your customer "
+                  "call calls want wants says about please help".split())
+
+
+def _words(text: str) -> set[str]:
+    out = set()
+    for w in re.findall(r"[a-z]+", str(text).lower()):
+        if w in _STOP or len(w) < 3:
+            continue
+        w = re.sub(r"(ing|ed|es|s)$", "", w) if len(w) > 4 else w
+        out.add(w[:-1] if len(w) > 3 and w.endswith("e") else w)
+    return out
+
+
+def scenarios(analytics_db: str | Path) -> dict[str, str]:
+    """{name: description} of the real scenarios, in list order."""
+    conn = connect_readonly(analytics_db)
+    try:
+        return {r[0]: r[1] or "" for r in conn.execute(
+            "SELECT name, description FROM scenarios WHERE kind = 'scenario' ORDER BY position")}
+    finally:
+        conn.close()
+
+
+def match_scenario(question: str, names: dict[str, str]) -> str | None:
+    """The scenario sharing most words with the question (a word of the name counts double), or None."""
+    q = _words(question)
+    scores = {n: 2 * len(q & _words(n)) + len(q & (_words(d) - _words(n))) for n, d in names.items()}
+    best = max(scores, key=scores.get, default=None)
+    return best if best and scores[best] >= 2 else None
+
+
+def scenario_items(knowledge_db: str | Path, origin: str, scenario: str, approved_only: bool) -> list[dict]:
+    try:
+        conn = kn.open_readonly(knowledge_db)
+    except kn.NoKnowledge:
+        return []
+    try:
+        return kn.items(conn, origin, "approved" if approved_only else None, scenario)
+    finally:
+        conn.close()
+
+
+def has_answer(rows: list[dict]) -> bool:
+    """Something the agent can act on: an approved resolution path or tip."""
+    return any(r["status"] == "approved" and r["kind"] in ANSWER_KINDS[:2] for r in rows)
+
+
+def example_conversation(analytics_db: str | Path, origin: str, scenario: str, max_lines: int = 40) -> dict | None:
+    """A call of this scenario that was resolved: {call_id, lines: [(speaker, redacted text)], cut}, or None."""
+    conn = connect_readonly(analytics_db)
+    try:
+        call = conn.execute(
+            "SELECT a.call_id FROM call_analysis a JOIN calls c ON c.call_id = a.call_id WHERE c.origin = ? "
+            "AND a.scenario = ? AND a.resolved_on_call = 1 ORDER BY a.call_id LIMIT 1", (origin, scenario)).fetchone()
+        if not call:
+            return None
+        rows = conn.execute("SELECT role, text FROM segments WHERE call_id = ? AND is_tag = 0 ORDER BY idx",
+                            (call[0],)).fetchall()
+    finally:
+        conn.close()
+    who = {"agent": "Agent", "customer": "Customer"}
+    return {"call_id": call[0], "lines": [(who.get(r[0], "Speaker"), r[1]) for r in rows[:max_lines]],
+            "cut": len(rows) > max_lines}
+
+
+def insight_markdown(scenario: str, rows: list[dict], example: dict | None) -> str:
+    """The training insight as a text document. Draft items are marked as not reviewed."""
+    out = [f"# Training insight: {scenario}", ""]
+    for title, kinds in INSIGHT_SECTIONS:
+        out += [f"## {title}", ""]
+        mine = [r for r in rows if r["kind"] in kinds]
+        out += [f"- {r['text']}" + ("" if r["status"] == "approved" else " (draft, not reviewed)") for r in mine]
+        out += [] if mine else ["Nothing yet."]
+        out.append("")
+    out += ["## Example conversation", ""]
+    if example:
+        out += [f"Redacted transcript of {example['call_id']}" + (" (first part)" if example["cut"] else ""), ""]
+        out += [f"{who}: {text}" for who, text in example["lines"]]
+    else:
+        out.append("No resolved call for this scenario.")
+    return "\n".join(out) + "\n"

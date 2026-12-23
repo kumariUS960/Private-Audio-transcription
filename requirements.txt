@@ -5,7 +5,8 @@ python-dotenv>=1.0
 soundfile>=0.12          # reads audio length for the prompt (wav/flac/ogg/mp3); m4a needs ffmpeg
 fastapi>=0.110
 uvicorn>=0.29
-streamlit>=1.35
+streamlit>=1.43
+python-docx>=1.1          # transcript download as a Word document
 litellm[proxy]>=1.50
 prisma>=0.15            # LiteLLM virtual keys (Postgres); run `prisma generate` once, see docs/runbook.md
 

@@ -1,7 +1,7 @@
 """Call analytics dashboard: insights across customer care calls, never per agent.
 
 Reads only data/analytics.sqlite (read-only); every number comes from call_analytics/aggregates.py,
-so it matches `python -m call_analytics aggregates`. Separate from the demo app.
+so it matches `python -m call_analytics aggregates`. The Transcribe page (?page=transcribe) is shared with the demo app.
 
 Loads nothing from the internet: system fonts, local images, and its own Streamlit config in
 .streamlit/ next to this file (bundled theme font, localhost only, no usage statistics).
@@ -79,8 +79,10 @@ calls only: no agent is named or ranked.</p>""")
 def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
     demo = '<span class="gp-pill">Demo data</span>' if demo_tag else ""
     links = "".join(f'<a class="gp-navlink{" on" if active == key else ""}" href="{href}" target="_self">{name}</a>'
-                    for key, href, name in (("dashboard", "?", "Dashboard"), ("chat", "?page=chat", "Chat"),
-                                            ("knowledge", "?page=knowledge", "Knowledge")))
+                    for key, href, name in (("transcribe", "?page=transcribe", "Transcribe"),
+                                            ("dashboard", "?", "Dashboard"), ("chat", "?page=chat", "Chat"),
+                                            ("knowledge", "?page=knowledge", "Knowledge"),
+                                            ("assist", "?page=assist", "Agent assist")))
     st.markdown(f'<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">'
                 f'<span class="gp-pills">{links}{demo}<span class="gp-pill"><span class="dot"></span>Private by design'
                 '</span></span></div>', unsafe_allow_html=True)
@@ -101,6 +103,16 @@ def start_empty(message: str, *args) -> None:
     empty(message, *args)
 
 
+# ---- Transcribe page: needs no analytics database, so it comes before the database checks ----
+if st.query_params.get("page") == "transcribe":
+    sys.path.insert(0, str(APP_DIR))
+    import transcribe_page  # noqa: E402
+    nav(active="transcribe")
+    transcribe_page.render()
+    st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                unsafe_allow_html=True)
+    st.stop()
+
 try:
     origins, default_origin = dd.origin_options(DB)
 except NoDatabase:
@@ -110,7 +122,7 @@ if not origins:
 
 # ---- Chat page and call view (query parameters, so there is no sidebar to add) ----
 PAGE, CALL = st.query_params.get("page"), st.query_params.get("call")
-if PAGE in ("chat", "knowledge") or CALL:
+if PAGE in ("chat", "knowledge", "assist") or CALL:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import chat_page  # noqa: E402
     if UI.presentation_mode:
@@ -137,6 +149,9 @@ if PAGE in ("chat", "knowledge") or CALL:
     elif PAGE == "knowledge":
         import knowledge_page  # noqa: E402
         knowledge_page.render(cfg, DB, cfg.path("knowledge_db"), origin, MIN_GROUP)
+    elif PAGE == "assist":
+        import assist_page  # noqa: E402
+        assist_page.render(cfg, DB, cfg.path("knowledge_db"), origin)
     else:
         chat_page.render_chat(cfg, DB, origin, MIN_GROUP, UI.presentation_mode)
     st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
