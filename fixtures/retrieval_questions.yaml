@@ -1,0 +1,36 @@
+# Test questions for the call search (call_analytics/retrieval.py), over synthetic calls syn_001 to syn_011.
+# `calls` lists every call that answers the question; an empty list means no call does, so the search should refuse.
+# Written from the scripts before any scores were seen. A person should still check them.
+- {q: "Someone was billed for a sports add-on they never ordered", calls: [syn_001]}
+- {q: "How do I stop children buying things on the TV box?", calls: [syn_001]}
+- {q: "A monthly bill was paid and the money left the bank account two times", calls: [syn_002, syn_009]}
+- {q: "Who can approve a refund back to a card?", calls: [syn_002]}
+- {q: "How much goodwill credit is given for a billing mistake?", calls: [syn_002]}
+- {q: "Parcel with a router is stuck at the courier depot", calls: [syn_003]}
+- {q: "Could the delivery have been left with a neighbour?", calls: [syn_003]}
+- {q: "Locked out of the online account because the reset code never arrives", calls: [syn_004]}
+- {q: "Change the phone number that receives security codes", calls: [syn_004]}
+- {q: "Where is the money for a phone that was sent back?", calls: [syn_005]}
+- {q: "Can an opened screen protector be returned?", calls: [syn_005]}
+- {q: "Upgrade to faster internet for a family with teenagers", calls: [syn_006]}
+- {q: "How long do I have to change my mind after the new router arrives?", calls: [syn_006]}
+- {q: "Customer wants to leave because the price went up", calls: [syn_007]}
+- {q: "What loyalty rate was offered to stop a cancellation?", calls: [syn_007]}
+- {q: "Internet connection keeps dropping several times a day", calls: [syn_008]}
+- {q: "Could an old splitter cause the broadband to disconnect?", calls: [syn_008]}
+- {q: "Compensation for days when the service was faulty", calls: [syn_008]}
+- {q: "What is a pending authorisation after a failed payment?", calls: [syn_009]}
+- {q: "How to set up a direct debit in the app", calls: [syn_009]}
+- {q: "A tablet was never dispatched and the customer has rung three times", calls: [syn_010]}
+- {q: "Customer says they will go to the ombudsman", calls: [syn_010]}
+- {q: "Cancel a parent's contract after they moved into a care home", calls: [syn_011]}
+- {q: "Is power of attorney needed to close someone else's account?", calls: [syn_011]}
+# no call answers these
+- {q: "How do I unlock a SIM to use another network?", calls: []}
+- {q: "What are the roaming charges in Japan?", calls: []}
+- {q: "Can I keep my old number when porting from another provider?", calls: []}
+- {q: "Student discount on mobile plans", calls: []}
+- {q: "The smartphone screen arrived cracked", calls: []}
+- {q: "How do I block spam and nuisance calls?", calls: []}
+- {q: "Is there a shop near me that repairs laptops?", calls: []}
+- {q: "Set up voicemail greeting on a new handset", calls: []}

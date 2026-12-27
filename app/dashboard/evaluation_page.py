@@ -9,7 +9,9 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+import yaml
 
+from call_analytics import retrieval
 from call_analytics.config import REPO_ROOT
 
 sys.path.insert(0, str(REPO_ROOT / "eval"))
@@ -41,6 +43,46 @@ def _scores() -> list[dict]:
     return score(RUN, REPO_ROOT / "fixtures" / "transcripts")
 
 
+@st.cache_data(show_spinner="Testing the call search...")
+def _retrieval() -> list[dict]:
+    """The same test questions on the scripts, the model's transcripts and the redacted copies of the same calls."""
+    asr = retrieval.load(RUN / "restricted" / "raw")
+    if not asr:
+        return []
+    questions = yaml.safe_load((REPO_ROOT / "fixtures" / "retrieval_questions.yaml").read_text(encoding="utf-8"))
+    out = []
+    for label, docs in (("Original scripts", retrieval.load(REPO_ROOT / "fixtures" / "transcripts", set(asr))),
+                        ("Speech model transcripts", asr),
+                        ("Redacted transcripts", retrieval.load(RUN / "transcripts", set(asr)))):
+        if set(docs) == set(asr):       # compare only like with like
+            out.append({"searched": label, **retrieval.evaluate(docs, questions)})
+    return out
+
+
+def _search_section() -> None:
+    _heading("Call search (the retrieval step of RAG)")
+    rows = _retrieval()
+    if not rows:
+        st.info("The saved transcripts are not on this machine, so the search cannot be tested.")
+        return
+    st.table([{"Searched": r["searched"], "Right call first": f"{r['hit1']:.0%}",
+               "Right calls in top 3": f"{r['recall3']:.0%}", "MRR": f"{r['mrr']:.2f}",
+               "Refused when no answer": f"{r['refused']} of {r['unanswerable']}"} for r in rows])
+    st.caption(f"{rows[0]['questions']} questions with an answer and {rows[0]['unanswerable']} without, on 11 "
+               "synthetic calls with keyword search (BM25). This is a small, easy test: read it as an early sign. "
+               "No answer is written by a model yet, so faithfulness and answer relevance are not measured.")
+    question = st.text_input("Ask the calls", placeholder="Internet connection keeps dropping")
+    docs = retrieval.load(RUN / "transcripts")     # redacted copies only
+    if question and docs:
+        hits = retrieval.Index(docs).search(question, top=3)
+        if not hits:
+            st.warning("No call covers this, so there is no answer to show.")
+        for hit in hits:
+            with st.container(border=True):
+                st.caption(f"Evidence from call {hit['call']}")
+                st.text(hit["text"])
+
+
 def _heading(text: str) -> None:
     st.markdown(f"<div class='gp-h3'>{text}</div>", unsafe_allow_html=True)
 
@@ -65,6 +107,8 @@ differently.</p>""", unsafe_allow_html=True)
                    "WER": f"{r['wer']:.1%}", "cpWER": f"{r['cpwer']:.1%}"} for r in rows])
         st.caption("Lower is better. Capitals and punctuation are ignored; silence markers are left out. "
                    "Numbers written as digits instead of words count as errors.")
+
+    _search_section()
 
     _heading("Redaction, on the test scripts")
     a, b, c = st.columns(3)
