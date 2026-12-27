@@ -89,7 +89,7 @@ def render() -> None:
     _heading("Measured so far")
     _grid([f"<div class='ov-card ov-stat'><strong>{value}</strong><span>{label}</span></div>"
            for value, label in (("11 of 12", "synthetic test calls transcribed on the DGX Spark"),
-                                ("4.2%", "word error rate on 10 scored calls, silence markers left out"),
+                                ("4.1%", "average word error rate on 11 scored calls, silence markers left out"),
                                 ("114 of 114", "planted personal details removed from the test scripts"))])
 
     _heading("Who uses it")
@@ -107,4 +107,4 @@ def render() -> None:
 
     with st.expander("Architecture"):
         st.graphviz_chart(FLOW)
-    st.caption("Figures as of 24 December 2026, on synthetic calls.")
+    st.caption("Figures as of 27 December 2026, on synthetic calls.")

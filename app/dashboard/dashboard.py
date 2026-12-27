@@ -58,7 +58,7 @@ header[data-testid="stHeader"] { height: auto; top: var(--gp-nav-h); }
   border-bottom: 2px solid transparent; align-self: center; white-space: nowrap; }
 .gp-pills .gp-pill { white-space: nowrap; }
 /* on a narrow window the links move to a second row instead of being cut off */
-@media (max-width: 1000px) {
+@media (max-width: 1150px) {
   :root { --gp-nav-h: 104px; }
   .gp-nav { flex-direction: column; justify-content: center; gap: 8px; }
   .gp-nav .gp-pills { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 2px; }
@@ -92,7 +92,8 @@ def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
                                             ("transcribe", "?page=transcribe", "Transcribe"),
                                             ("dashboard", "?page=dashboard", "Dashboard"), ("chat", "?page=chat", "Chat"),
                                             ("knowledge", "?page=knowledge", "Knowledge"),
-                                            ("assist", "?page=assist", "Agent assist")))
+                                            ("assist", "?page=assist", "Agent assist"),
+                                            ("evaluation", "?page=evaluation", "Evaluation")))
     st.markdown(f'<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">'
                 f'<span class="gp-pills">{links}{demo}<span class="gp-pill"><span class="dot"></span>Private by design'
                 '</span></span></div>', unsafe_allow_html=True)
@@ -133,12 +134,25 @@ if st.query_params.get("page") == "redaction":
                 unsafe_allow_html=True)
     st.stop()
 
+# ---- Evaluation page: scores saved test transcripts, no analytics database needed ----
+if st.query_params.get("page") == "evaluation":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import evaluation_page  # noqa: E402
+    nav(active="evaluation")
+    evaluation_page.render()
+    st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                unsafe_allow_html=True)
+    st.stop()
+
 # ---- Transcribe page: needs no analytics database, so it comes before the database checks ----
 if st.query_params.get("page") == "transcribe":
     sys.path.insert(0, str(APP_DIR))
     import transcribe_page  # noqa: E402
     nav(active="transcribe")
     transcribe_page.render()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sample_calls  # noqa: E402
+    sample_calls.render()
     st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
                 unsafe_allow_html=True)
     st.stop()
