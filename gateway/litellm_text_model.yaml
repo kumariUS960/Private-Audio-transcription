@@ -1,0 +1,35 @@
+# Gateway with the real text model (serving/start_text_model.sh) in place of the mock. Not tested against it yet.
+# Set TEXT_MODEL_API_BASE, for example http://<spark-tailscale-address>:8003/v1, then
+#   litellm --config gateway/litellm_text_model.yaml --port 4000 --num_workers 1
+# Transcription is not served here: the speech model is stopped while the text model runs.
+
+model_list:
+  - model_name: call-analytics-llm
+    litellm_params:
+      model: openai/gpt-oss-20b
+      api_base: os.environ/TEXT_MODEL_API_BASE
+      api_key: "not-needed"
+      timeout: 300
+
+  - model_name: call-analytics-chat-llm
+    litellm_params:
+      model: openai/gpt-oss-20b
+      api_base: os.environ/TEXT_MODEL_API_BASE
+      api_key: "not-needed"
+      timeout: 120
+
+# Rate limits (30 requests/min, 30k tokens/min per key) are enforced by our own hook,
+# gateway/rate_limit.py, registered under litellm_settings.callbacks below. LiteLLM's
+# built-in limiter did not hold the limit in tests (docs/runbook.md, 2026-12-02).
+# Per-key limits need virtual keys, which need Postgres: set DATABASE_URL, then
+# `python gateway/create_key.py --alias <name>`. Without a DB, every caller uses the
+# master key and shares one 30/30k budget.
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # Virtual keys: LiteLLM reads DATABASE_URL from the environment when it is set.
+
+litellm_settings:
+  callbacks: rate_limit.limiter            # gateway/rate_limit.py
+  drop_params: true
+  request_timeout: 3600
