@@ -756,7 +756,7 @@ def test_call_view_never_shows_unverified_evidence_and_checks_origin(built, monk
 
 def test_dashboard_page_is_unchanged_and_links_to_chat(built, monkeypatch, tmp_path):
     cfg, db = built
-    at = run_page(cfg, monkeypatch, tmp_path, True)
+    at = run_page(cfg, monkeypatch, tmp_path, True, {"page": "dashboard"})
     assert not at.exception
     assert any('href="?page=chat"' in str(m.value) for m in at.markdown)
     assert "Drill-down" in page_text(at) and "Ask the data" not in page_text(at)

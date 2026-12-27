@@ -1,7 +1,7 @@
 """Call analytics dashboard: insights across customer care calls, never per agent.
 
 Reads only data/analytics.sqlite (read-only); every number comes from call_analytics/aggregates.py,
-so it matches `python -m call_analytics aggregates`. The Transcribe page (?page=transcribe) is shared with the demo app.
+so it matches `python -m call_analytics aggregates`. The home page is the static Overview; the charts are at ?page=dashboard, the Redaction page (?page=redaction) compares test transcripts. The Transcribe page (?page=transcribe) is shared with the demo app.
 
 Loads nothing from the internet: system fonts, local images, and its own Streamlit config in
 .streamlit/ next to this file (bundled theme font, localhost only, no usage statistics).
@@ -55,7 +55,15 @@ header[data-testid="stHeader"] { height: auto; top: var(--gp-nav-h); }
 .gp-warn small { display: block; font-weight: 400; font-size: 13px; margin-top: 4px; }
 .gp-pills { display: flex; gap: 8px; align-items: center; }
 .gp-navlink { color: var(--gp-navy); font: 600 14px var(--gp-font); text-decoration: none; padding: 6px 10px;
-  border-bottom: 2px solid transparent; align-self: center; }
+  border-bottom: 2px solid transparent; align-self: center; white-space: nowrap; }
+.gp-pills .gp-pill { white-space: nowrap; }
+/* on a narrow window the links move to a second row instead of being cut off */
+@media (max-width: 1000px) {
+  :root { --gp-nav-h: 104px; }
+  .gp-nav { flex-direction: column; justify-content: center; gap: 8px; }
+  .gp-nav .gp-pills { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .gp-nav .gp-pill { display: none; }
+}
 .gp-navlink.on { border-bottom-color: var(--gp-blue); }
 .gp-stat .s { color: var(--gp-muted-text); font: 400 13px var(--gp-font); margin-top: 2px; }
 </style>""", unsafe_allow_html=True)
@@ -79,8 +87,10 @@ calls only: no agent is named or ranked.</p>""")
 def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
     demo = '<span class="gp-pill">Demo data</span>' if demo_tag else ""
     links = "".join(f'<a class="gp-navlink{" on" if active == key else ""}" href="{href}" target="_self">{name}</a>'
-                    for key, href, name in (("transcribe", "?page=transcribe", "Transcribe"),
-                                            ("dashboard", "?", "Dashboard"), ("chat", "?page=chat", "Chat"),
+                    for key, href, name in (("overview", "?page=overview", "Overview"),
+                                            ("redaction", "?page=redaction", "Redaction"),
+                                            ("transcribe", "?page=transcribe", "Transcribe"),
+                                            ("dashboard", "?page=dashboard", "Dashboard"), ("chat", "?page=chat", "Chat"),
                                             ("knowledge", "?page=knowledge", "Knowledge"),
                                             ("assist", "?page=assist", "Agent assist")))
     st.markdown(f'<div class="gp-nav"><img src="data:image/png;base64,{logo}" alt="genai protos">'
@@ -102,6 +112,26 @@ def start_empty(message: str, *args) -> None:
     st.markdown(INTRO, unsafe_allow_html=True)
     empty(message, *args)
 
+
+# ---- Overview page: static text, so it also comes before the database checks ----
+if st.query_params.get("page") in (None, "overview") and "call" not in st.query_params:   # the home page
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import overview_page  # noqa: E402
+    nav(active="overview")
+    overview_page.render()
+    st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                unsafe_allow_html=True)
+    st.stop()
+
+# ---- Redaction page: reads the saved Spark test transcripts, no analytics database needed ----
+if st.query_params.get("page") == "redaction":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import compare_page  # noqa: E402
+    nav(active="redaction")
+    compare_page.render()
+    st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                unsafe_allow_html=True)
+    st.stop()
 
 # ---- Transcribe page: needs no analytics database, so it comes before the database checks ----
 if st.query_params.get("page") == "transcribe":

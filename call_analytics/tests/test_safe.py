@@ -238,7 +238,9 @@ def test_dashboard_says_how_many_failed(redacted_fixtures, monkeypatch, tmp_path
         path = tmp_path / f"cfg_{presentation}.yaml"
         path.write_text(yaml.safe_dump(cfg.data))
         monkeypatch.setenv("CALL_ANALYTICS_CONFIG", str(path))
-        at = AppTest.from_file(str(REPO_ROOT / "app" / "dashboard" / "dashboard.py"), default_timeout=60).run()
+        at = AppTest.from_file(str(REPO_ROOT / "app" / "dashboard" / "dashboard.py"), default_timeout=60)
+        at.query_params["page"] = "dashboard"
+        at.run()
         assert not at.exception
         return "\n".join(str(e.value) for kind in (at.markdown, at.caption) for e in kind)
     pres, normal = text(True), text(False)

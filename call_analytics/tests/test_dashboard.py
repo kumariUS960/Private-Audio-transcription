@@ -37,7 +37,9 @@ def run_app(cfg, monkeypatch, tmp_path, presentation=False, **dashboard):
     path = tmp_path / "dashboard_config.yaml"
     path.write_text(yaml.safe_dump(cfg.data))
     monkeypatch.setenv("CALL_ANALYTICS_CONFIG", str(path))
-    return AppTest.from_file(APP, default_timeout=60).run()
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["page"] = "dashboard"      # with no page the app opens the Overview
+    return at.run()
 
 
 def page_text(at) -> str:

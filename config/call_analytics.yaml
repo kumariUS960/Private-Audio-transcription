@@ -140,6 +140,18 @@ redaction:
     - {entity: PERSON, score: 0.75, pattern: '\b(?:Mr|Mrs|Ms|Miss|Dr)\.? (?P<v>[A-Z][a-z]+)'}
     - {entity: PERSON, score: 0.75, pattern: '(?P<v>\b[A-Z][a-z]+) speaking\b'}
     - {entity: PERSON, score: 0.75, pattern: "(?:\\b(?:Hi|Hello|Thanks|Thank you|welcome|Bye)(?: (?:so|very) much)?,? )(?P<v>[A-Z][a-z]+)\\b"}
+    # forms the speech model writes on real audio (found on the Spark test transcripts)
+    # a phone number run together as 9 or more digits
+    - {entity: PHONE_NUMBER, score: 0.8, pattern: '(?<![\w.,])\+?\d{9,}\b'}
+    # spoken: "O seven seven double O ...", "zero seven ... nine hundred thousand two hundred and six"
+    - {entity: PHONE_NUMBER, score: 0.85, pattern: '(?i:\b(?:zero|oh|o)[ ,-]+(?:double[ -]+)?seven\b(?:[ ,-]+(?:{digit_word}|o\b|double\b|triple\b)){3,}(?:[ -]+(?:and[ -]+)?(?:{num_word}|hundred\b|thousand\b))*)'}
+    # spoken with a country code: "plus ninety-one ninety-eight thousand seven hundred ..."
+    - {entity: PHONE_NUMBER, score: 0.85, pattern: '(?i:\bplus (?:(?:{num_word}|hundred\b|thousand\b|and\b)[ ,-]+){6,}(?:{num_word}|hundred\b|thousand\b))'}
+    # a house number and street written in lower case: "14 large close"
+    - {entity: ADDRESS, score: 0.85, pattern: '(?i:\b\d{1,4},? (?!price\b|to\b)[a-z]+ (?:close|lane|road|street|avenue|crescent|terrace))\b'}
+    # order numbers as heard: "Ord419937", "order number is 419937", "ordered 772051"
+    - {entity: ORDER_ID, score: 0.95, pattern: '(?i:\bord[ -]?\d{6})\b'}
+    - {entity: ORDER_ID, score: 0.9, pattern: '(?i:\border(?:ed)?(?: number)?(?: is)?:?) (?P<v>\d{6})\b'}
   # Product, plan and add-on names that are never redacted, even when the name model reads them
   # as a person ("Unlimited Max"). Placeholder list: replace with the business's catalogue.
   keep_terms: ["Fibre Fifty", "Fibre Two Hundred", "Fibre Five Hundred", "Unlimited Max", "Family Share",

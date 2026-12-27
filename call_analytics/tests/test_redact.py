@@ -29,6 +29,16 @@ def red(redactor, text, prev=""):
 
 
 @pytest.mark.parametrize("text,expected", [
+    # forms the speech model writes on real audio
+    ("The order number is Ord419937.", "The order number is <ORDER_ID>."),
+    ("The order was ordered 772051.", "The order was ordered <ORDER_ID>."),
+    ("Call 07700900000193.", "Call <PHONE_NUMBER>."),
+    ("It is O seven seven double O nine double O three one eight.", "It is <PHONE_NUMBER>."),
+    ("It is zero seven seven zero zero nine hundred thousand two hundred and fifty six.", "It is <PHONE_NUMBER>."),
+    ("We have plus ninety-one ninety-eight thousand seven hundred and sixty-five forty-three thousand two "
+     "hundred and ten.", "We have <PHONE_NUMBER>."),
+    ("I live at 14 large close.", "I live at <ADDRESS>."),
+    ("That is one hundred and sixty-nine pounds.", "That is one hundred and sixty-nine pounds."),
     # ids from config patterns
     ("The order was ORD-583214.", "The order was <ORDER_ID>."),
     ("Your reference is TCK-204417.", "Your reference is <TICKET_ID>."),
