@@ -13,6 +13,15 @@ from exports import EXPORTERS, MIME as EXPORT_MIME, to_docx  # noqa: E402
 from highlight import highlight_hotwords  # noqa: E402
 
 SPEAKER_STYLES = 6  # number of brand speaker tag styles (.gp-spk.c0 to .c5 in brand.css)
+HOTWORDS_FILE = Path(__file__).resolve().parents[1] / "config" / "hotwords.txt"   # also used by batch runs
+
+
+def saved_hotwords(path: Path = HOTWORDS_FILE) -> str:
+    """The saved hotwords, one per line. Blank lines and # comments are left out; no file gives ""."""
+    if not path.is_file():
+        return ""
+    lines = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return "\n".join(line for line in lines if line and not line.startswith("#"))
 
 
 def fmt_time(sec: float) -> str:
@@ -76,7 +85,12 @@ they said. Audio is processed on our own infrastructure and never sent to a publ
                                  label_visibility="collapsed")
         if audio:
             st.audio(audio)
-        hotwords_raw = st.text_area("Hotwords", height=110,
+        # A new recording fills an empty box from the saved list; anything typed is left alone.
+        if audio and st.session_state.get("hotwords_for") != audio.file_id:
+            st.session_state["hotwords_for"] = audio.file_id
+            if not st.session_state.get("hotwords", "").strip():
+                st.session_state["hotwords"] = saved_hotwords()
+        hotwords_raw = st.text_area("Hotwords", height=110, key="hotwords",
                                     placeholder="Acme Corp\nDGX Spark\nKubernetes",
                                     help="Names and terms the model should spell exactly. One per line or comma-separated.")
         run = st.button("Transcribe  →", type="primary", disabled=audio is None, use_container_width=True)
