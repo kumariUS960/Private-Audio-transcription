@@ -1,7 +1,7 @@
 """Call analytics dashboard: insights across customer care calls, never per agent.
 
 Reads only data/analytics.sqlite (read-only); every number comes from call_analytics/aggregates.py,
-so it matches `python -m call_analytics aggregates`. The home page is the static Overview; the charts are at ?page=dashboard, the Redaction page (?page=redaction) compares test transcripts. The Transcribe page (?page=transcribe) is shared with the demo app.
+so it matches `python -m call_analytics aggregates`. The home page is a static landing page; the charts are at ?page=dashboard, the Redaction page (?page=redaction) compares test transcripts. The Transcribe page (?page=transcribe) is shared with the demo app.
 
 Loads nothing from the internet: system fonts, local images, and its own Streamlit config in
 .streamlit/ next to this file (bundled theme font, localhost only, no usage statistics).
@@ -87,7 +87,7 @@ calls only: no agent is named or ranked.</p>""")
 def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
     demo = '<span class="gp-pill">Demo data</span>' if demo_tag else ""
     links = "".join(f'<a class="gp-navlink{" on" if active == key else ""}" href="{href}" target="_self">{name}</a>'
-                    for key, href, name in (("overview", "?page=overview", "Overview"),
+                    for key, href, name in (("overview", "?page=overview", "Home"),
                                             ("redaction", "?page=redaction", "Redaction"),
                                             ("transcribe", "?page=transcribe", "Transcribe"),
                                             ("dashboard", "?page=dashboard", "Dashboard"), ("chat", "?page=chat", "Chat"),
@@ -114,7 +114,7 @@ def start_empty(message: str, *args) -> None:
     empty(message, *args)
 
 
-# ---- Overview page: static text, so it also comes before the database checks ----
+# ---- Landing page: static text, so it also comes before the database checks ----
 if st.query_params.get("page") in (None, "overview") and "call" not in st.query_params:   # the home page
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import overview_page  # noqa: E402

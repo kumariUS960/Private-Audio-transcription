@@ -1,110 +1,115 @@
-"""The Overview (home) page: the problem, the four steps, who uses them and what is real so far.
+"""The landing (home) page: what the product does, how one call moves through it, and why it is more than a transcript.
 
-Static text only, so it works without any database or model. Update the figures when they are measured again.
+Static text only, so it works without any database or model. The sample lines are made up.
 """
 import streamlit as st
 
-# (name, one line, state, detail)
+# One made-up call followed through the four steps: (number, name, what happens, example of the result)
 STEPS = (
-    ("1. Transcribe", "A recording becomes text with speakers and times.", "Real model tested",
-     "VibeVoice-ASR on the company DGX Spark transcribed 11 of 12 synthetic test calls. "
-     "The Transcribe page uses a practice (mock) model unless it is connected to the Spark."),
-    ("2. Redact", "Personal details are removed from the text.", "Tested on synthetic calls",
-     "On the synthetic test scripts all 114 planted details were removed, 113 with the right label. "
-     "Misses found on 11 transcripts from the speech model were fixed. New recordings still need checking."),
-    ("3. Analyse", "Each call gets a scenario, problem, severity, outcome and sentiment.", "Text model not chosen",
-     "The dashboard figures come from synthetic text calls. No real text model is connected yet, "
-     "and analysis accuracy is not measured."),
-    ("4. Coach", "Recurring problems become training material and agent help.", "Drafts only",
-     "Knowledge items were drafted with a mock text model. Agent assist shows only items a reviewer approved."),
+    ("1", "Transcribe", "The recording becomes text, showing who spoke and when.",
+     "00:05 Customer: It's Sam Lee. There's a charge I never ordered."),
+    ("2", "Redact", "Names, numbers and addresses are replaced with tags.",
+     "00:05 Customer: It's &lt;PERSON&gt;. There's a charge I never ordered."),
+    ("3", "Analyse", "The call is labelled, so similar calls are counted together.",
+     "Scenario: billing dispute · Outcome: resolved · Sentiment: frustrated, then satisfied"),
+    ("4", "Coach", "Calls like this become a lesson that a person approves.",
+     "Check the order history, explain the charge, refund it, then show how to block repeats."),
 )
 
-USERS = (
-    ("Team lead", "Sees what customers call about and approves training items.", "Dashboard, Knowledge"),
-    ("Support agent", "Types a customer's question and gets an approved answer.", "Agent assist"),
-    ("Trainer", "Builds exercises from recurring problems.", "Knowledge, Agent assist"),
+# (what is compared, transcript-only tool, this app)
+DIFFERENCE = (
+    ("What you get", "A transcript", "Transcripts, call insights and training material"),
+    ("Where audio is processed", "Often a cloud service", "On your own hardware"),
+    ("Personal details", "Often left in the text", "Replaced with tags"),
+    ("Where advice comes from", "No advice", "Your own calls, with the source calls listed"),
+    ("Before agents see it", "Nothing to check", "A person approves it"),
+    ("How good is it", "Take it on trust", "Accuracy and redaction are measured and shown"),
 )
 
-FLOW = """
-digraph {
-  rankdir=LR; bgcolor="transparent";
-  node [shape=box, style="rounded,filled", fillcolor="#E0ECFF", color="#1F5BF0", fontname="Segoe UI", fontsize=11];
-  edge [color="#94A3B8"];
-  "Call recordings" -> "Transcribe" -> "Redact" -> "Analyse" -> "Database";
-  "Database" -> "Dashboard and Chat";
-  "Database" -> "Knowledge (reviewed)" -> "Agent assist";
-}
-"""
-
+# (page, title, line, link text)
+FEATURES = (
+    ("transcribe", "Call transcripts", "Play a sample call and read it line by line.", "Try a sample call"),
+    ("redaction", "Private by default", "Compare a transcript before and after redaction.", "See redaction"),
+    ("dashboard", "Call insights", "See what customers call about and how calls end.", "Open the dashboard"),
+    ("assist", "Agent assist", "Type a customer's question and get approved answers.", "Ask a question"),
+    ("knowledge", "Training material", "Review draft lessons and approve the good ones.", "Review lessons"),
+    ("evaluation", "Measured quality", "Check accuracy, redaction and search scores.", "See the scores"),
+)
 
 CSS = """<style>
-.ov-hero { background: #EAF2FF; border: 1px solid var(--gp-secondary); border-radius: 12px;
-  padding: 48px 44px; margin: 0 0 20px; color: var(--gp-charcoal); font-family: var(--gp-font); }
-.stApp .ov-hero h1 { color: var(--gp-navy); font: 700 40px/1.15 var(--gp-font); margin: 0 0 14px; padding: 0; max-width: 760px; }
-.stApp .ov-hero p { color: var(--gp-muted-text); font: 400 18px/1.6 var(--gp-font); max-width: 640px; margin: 0 0 26px; }
-.ov-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.stApp .ov-btns a { border-radius: 8px; padding: 11px 22px; font: 600 15px var(--gp-font); text-decoration: none;
+.lp { font-family: var(--gp-font); color: var(--gp-charcoal); }
+.lp-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;
+  background: linear-gradient(135deg, #EAF2FF 0%, #F7FAFF 100%); border-radius: 20px; padding: 56px 48px; }
+.stApp .lp-hero h1 { color: var(--gp-navy); font: 700 46px/1.1 var(--gp-font); margin: 0 0 18px; padding: 0; }
+.stApp .lp p { color: var(--gp-muted-text); font: 400 18px/1.6 var(--gp-font); margin: 0 0 28px; }
+.lp-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.stApp .lp-btns a { border-radius: 999px; padding: 13px 28px; font: 600 16px var(--gp-font); text-decoration: none;
   border: 1px solid var(--gp-blue); color: var(--gp-blue); background: #FFFFFF; }
-.stApp .ov-btns a.main { background: var(--gp-blue); color: #FFFFFF; }
-.ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 12px 0 36px;
-  font-family: var(--gp-font); }
-.ov-card { border: 1px solid var(--gp-slate-200); border-radius: 12px; padding: 20px; background: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(15,23,42,0.05); display: flex; flex-direction: column; gap: 10px; }
-.ov-card b { color: var(--gp-charcoal); font-size: 17px; }
-.ov-card span { color: var(--gp-muted-text); font-size: 15px; line-height: 1.5; }
-.ov-card .tag { align-self: flex-start; background: var(--gp-muted); color: var(--gp-blue); border-radius: 999px;
-  padding: 3px 12px; font: 600 12px var(--gp-font); }
-.ov-card summary { color: var(--gp-blue); font-size: 14px; cursor: pointer; }
-.ov-card details span { display: block; margin-top: 8px; font-size: 14px; }
-.ov-stat strong { color: var(--gp-blue); font-size: 34px; line-height: 1.1; }
+.stApp .lp-btns a.main { background: var(--gp-blue); color: #FFFFFF; }
+.lp-demo { background: #FFFFFF; border-radius: 16px; padding: 22px; box-shadow: 0 18px 40px rgba(31,91,240,0.12);
+  display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; }
+.lp-demo b { display: block; color: var(--gp-blue); font-size: 12px; }
+.lp-demo i { font-style: normal; background: #E0ECFF; color: var(--gp-blue); border-radius: 5px; padding: 1px 6px; }
+.lp-demo small { color: var(--gp-muted-text); }
+.stApp .lp h2 { color: var(--gp-navy); font: 700 28px var(--gp-font); text-align: center; margin: 56px 0 24px; padding: 0; }
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.lp-cards { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .lp-cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+.lp-step { text-align: center; padding: 8px; }
+.lp-step q { display: block; quotes: none; background: #F1F6FF; border-radius: 10px; padding: 12px; margin-top: 12px;
+  text-align: left; font-size: 14px; line-height: 1.5; color: var(--gp-navy); }
+.stApp .lp-table { width: 100%; border-collapse: collapse; font-size: 15px; background: #FFFFFF; }
+.stApp .lp-table th, .stApp .lp-table td { border: 0; border-bottom: 1px solid var(--gp-slate-200); padding: 14px 16px;
+  text-align: left; color: var(--gp-muted-text); }
+.stApp .lp-table th { color: var(--gp-charcoal); }
+.stApp .lp-table .ours { background: #EAF2FF; color: var(--gp-navy); font-weight: 600; }
+.lp-step em { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gp-blue); color: #FFFFFF; font: 700 18px var(--gp-font); font-style: normal; }
+.lp-step b, .lp-grid a b { display: block; font-size: 18px; margin: 12px 0 6px; color: var(--gp-charcoal); }
+.lp-step span, .lp-grid a span { display: block; color: var(--gp-muted-text); font-size: 15px; line-height: 1.5; }
+.stApp .lp-grid a { display: block; background: #FFFFFF; border: 1px solid var(--gp-slate-200); border-radius: 14px;
+  padding: 10px 22px 22px; text-decoration: none; }
+.stApp .lp-grid a:hover { border-color: var(--gp-blue); box-shadow: 0 8px 24px rgba(31,91,240,0.10); }
+.lp-grid a u { display: block; margin-top: 14px; text-decoration: none; color: var(--gp-blue); font: 600 15px var(--gp-font); }
+.lp-end { background: #EAF2FF; border-radius: 20px; text-align: center; padding: 40px 24px; margin-top: 56px; }
+.stApp .lp-end h2 { margin: 0 0 10px; }
+.lp-end .lp-btns { justify-content: center; }
+.stApp .lp .lp-note { font-size: 13px; text-align: center; margin: 18px 0 0; }
 </style>"""
 
-HERO = """<div class="ov-hero">
-<h1>Turn customer calls into team learning</h1>
-<p>Teams record many calls but can listen to only a few. This proof of concept turns recordings into transcripts,
-insights and training material, without sending audio to a public service.</p>
-<div class="ov-btns"><a class="main" href="?page=dashboard" target="_self">Open the dashboard</a>
-<a href="?page=redaction" target="_self">See a real transcript</a>
-<a href="?page=assist" target="_self">Try agent assist</a></div>
-</div>"""
 
-
-def _heading(text: str) -> None:
-    st.markdown(f"<div class='gp-h3'>{text}</div>", unsafe_allow_html=True)
-
-
-def _grid(cards: list[str]) -> None:
-    st.markdown(f"<div class='ov-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
+def _page() -> str:
+    steps = "".join(f"<div class='lp-step'><em>{n}</em><b>{name}</b><span>{line}</span><q>{example}</q></div>"
+                    for n, name, line, example in STEPS)
+    rows = "".join(f"<tr><th>{what}</th><td>{other}</td><td class='ours'>{ours}</td></tr>"
+                   for what, other, ours in DIFFERENCE)
+    features = "".join(f"<a href='?page={page}' target='_self'><b>{title}</b><span>{line}</span><u>{link} →</u></a>"
+                       for page, title, line, link in FEATURES)
+    # One line per block: a blank or indented line would make Markdown show the HTML as text.
+    return "".join((
+        "<div class='lp'><div class='lp-hero'><div>",
+        "<h1>Turn customer calls into team learning</h1>",
+        "<p>Transcripts, insights and training material from your recordings, on your own hardware. "
+        "No audio goes to a public service.</p>",
+        "<div class='lp-btns'><a class='main' href='?page=transcribe' target='_self'>Try a sample call</a>",
+        "<a href='?page=dashboard' target='_self'>Open the dashboard</a></div></div>",
+        "<div class='lp-demo'><div><b>AGENT · 00:00</b>Thank you for calling. Can I take your name?</div>",
+        "<div><b>CUSTOMER · 00:05</b>It's <i>&lt;PERSON&gt;</i>. There's a charge on my bill I never ordered.</div>",
+        "<div><b>AGENT · 00:14</b>I'm sorry about that. What is your account number?</div>",
+        "<div><b>CUSTOMER · 00:19</b>It's <i>&lt;ACCOUNT_ID&gt;</i>.</div>",
+        "<small>Example with made-up details</small></div></div>",
+        f"<h2>Follow one call through</h2><div class='lp-grid'>{steps}</div>",
+        "<h2>More than a transcript</h2><table class='lp-table'>",
+        "<tr><th></th><th>Transcript-only tool</th><th class='ours'>This app</th></tr>",
+        f"{rows}</table>",
+        f"<h2>What you can do</h2><div class='lp-grid lp-cards'>{features}</div>",
+        "<div class='lp-end'><h2>Hear it for yourself</h2><p>Start with one call and follow it through.</p>",
+        "<div class='lp-btns'><a class='main' href='?page=transcribe' target='_self'>Try a sample call</a></div></div>",
+        "<p class='lp-note'>Proof of concept, tested on synthetic calls only. The example call above is made up. "
+        "Call analysis and training drafts currently come from a practice model.</p></div>",
+    ))
 
 
 def render() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    st.markdown(HERO, unsafe_allow_html=True)
-
-    _heading("How it works")
-    _grid([f"<div class='ov-card'><b>{name}</b><span>{line}</span><span class='tag'>{state}</span>"
-           f"<details><summary>Details</summary><span>{detail}</span></details></div>"
-           for name, line, state, detail in STEPS])
-
-    _heading("Measured so far")
-    _grid([f"<div class='ov-card ov-stat'><strong>{value}</strong><span>{label}</span></div>"
-           for value, label in (("11 of 12", "synthetic test calls transcribed on the DGX Spark"),
-                                ("4.1%", "average word error rate on 11 scored calls, silence markers left out"),
-                                ("114 of 114", "planted personal details removed from the test scripts"))])
-
-    _heading("Who uses it")
-    _grid([f"<div class='ov-card'><b>{who}</b><span>{what}</span><span class='tag'>{where}</span></div>"
-           for who, what, where in USERS])
-
-    _heading("Not done yet")
-    st.markdown("""
-- Check redaction on transcripts it was not tuned on.
-- Choose a real text model for analysis, training drafts and chat.
-- Test on real customer recordings, only after written compliance approval.
-- Fetch recordings automatically from SharePoint.
-- Get a reliable slot on the shared Spark: the speech model needs about 36 GB of its memory.
-""")
-
-    with st.expander("Architecture"):
-        st.graphviz_chart(FLOW)
-    st.caption("Figures as of 27 December 2026, on synthetic calls.")
+    st.markdown(_page(), unsafe_allow_html=True)
