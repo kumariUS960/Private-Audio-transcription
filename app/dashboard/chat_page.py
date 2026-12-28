@@ -7,14 +7,18 @@ call id pattern.
 
 Chat answers come from call_analytics.chat.ask: refusals before any model call, fixed read-only queries,
 errors reduced by the central sanitiser (call_analytics/safe.py). Unverified evidence is never shown.
+With no chat model (not set up, or it fails), the page shows matching lines from the redacted transcripts
+instead (call_analytics.retrieval), after the same refusal rules. No answer is written then.
 """
 import html
 import re
+from pathlib import Path
 
 import streamlit as st
 
 from call_analytics import aggregates as ag
 from call_analytics import chat as chat_mod
+from call_analytics import retrieval
 from call_analytics.chat_tools import CALL_ID, ChatTools, product_names
 from call_analytics.db import NoDatabase, connect_readonly
 from call_analytics.llm import LLMError
@@ -22,6 +26,9 @@ from call_analytics.safe import safe_error
 
 MAX_LINKS = 60
 FALLBACK_QUESTIONS = ["How many calls are there, and what are they about?"]
+SEARCH_QUESTIONS = ["Internet connection keeps dropping", "I was charged twice", "My order is late",
+                    "I want to cancel my plan", "I cannot log in to my account", "Where is my refund"]
+NO_MATCH = "No call covers this, so there is nothing to show. Counts and rates are on the Dashboard."
 
 
 def link(call_id: str, seg: int | None = None, label: str | None = None) -> str:
@@ -41,6 +48,27 @@ def question_buttons(questions: list[str]) -> str | None:
         if cols[i % 3].button(q, key=f"suggest_{i}", width="stretch"):
             picked = q
     return picked
+
+
+@st.cache_resource(show_spinner="Reading the calls", max_entries=4)
+def _index(db: str, origin: str, modified: float) -> retrieval.Index:
+    """modified: the database's time stamp, so a reload of the data rebuilds the index."""
+    conn = connect_readonly(Path(db))
+    try:
+        return retrieval.Index(retrieval.from_db(conn, origin))
+    finally:
+        conn.close()
+
+
+def show_hits(hits: list[dict]) -> None:
+    st.markdown("<div class='gp-h3'>Matching lines from past calls</div>", unsafe_allow_html=True)
+    st.caption("Question: " + st.session_state.get("chat_question", ""))
+    if not hits:
+        st.warning(NO_MATCH)
+    for hit in hits:
+        with st.container(border=True):
+            st.markdown(link(hit["call"], label="Open call " + hit["call"]), unsafe_allow_html=True)
+            st.text(hit["text"])                           # redacted transcript: never markdown or HTML
 
 
 def show_answer(answer: chat_mod.ChatAnswer) -> None:
@@ -63,17 +91,30 @@ def show_answer(answer: chat_mod.ChatAnswer) -> None:
 
 
 def render_chat(cfg, db, origin: str, min_group: int, presentation: bool) -> None:
-    st.markdown("""<h1 class="gp-eyebrow">Ask the data</h1>
-<p class="gp-lead">Ask about the calls in plain words. Answers come from fixed read-only queries over the
-analytics data, with the calls behind them. Overall insights only: no agent is named, ranked or compared, and
-no customer is looked up.</p>""", unsafe_allow_html=True)
+    try:
+        llm, why_no_model = chat_mod.make_llm(cfg), None
+    except LLMError as e:                                  # no chat key: say how to fix it, never use another key
+        llm, why_no_model = None, safe_error(e)
+    how = ("Ask about the calls in plain words. Answers come from fixed read-only queries over the analytics data, "
+           "with the calls behind them." if llm is not None else
+           "Search past calls in plain words and read what was said, with a link to each call.")
+    st.markdown(f"""<h1 class="gp-eyebrow">Ask the data</h1>
+<p class="gp-lead">{how} Overall insights only: no agent is named, ranked or compared, and no customer is
+looked up.</p>""", unsafe_allow_html=True)
     try:
         tools = ChatTools(db, origin, min_group, products=product_names(cfg))
     except (NoDatabase, ValueError) as e:
         st.markdown(f"<div class='gp-empty'>The chat is not available: {html.escape(safe_error(e))}</div>",
                     unsafe_allow_html=True)
         return
-    questions = list(cfg.get("chat.suggested_questions", FALLBACK_QUESTIONS))
+    if llm is None:
+        st.info("No chat model is connected yet, so this page searches past calls and shows the matching lines. "
+                "It does not write an answer or work out counts.")
+        with st.expander("Why the chat model is not connected"):
+            st.text(f"The chat is not set up: {why_no_model}")
+        questions = SEARCH_QUESTIONS
+    else:
+        questions = list(cfg.get("chat.suggested_questions", FALLBACK_QUESTIONS))
     picked = question_buttons(questions)
     with st.form("ask", clear_on_submit=False):
         typed = st.text_input("Your question", max_chars=chat_mod.MAX_QUESTION_CHARS, key="chat_text")
@@ -81,13 +122,16 @@ no customer is looked up.</p>""", unsafe_allow_html=True)
     question = picked or (typed if sent else None)
     try:
         if question:
-            try:
-                llm = chat_mod.make_llm(cfg)
-            except LLMError as e:                           # no chat key: say how to fix it, never fall back
-                st.session_state["chat_answer"] = chat_mod.ChatAnswer("error", f"The chat is not set up: {safe_error(e)}")
-            else:
+            answer, hits = None, None
+            if llm is not None:
                 with st.spinner("Looking at the calls"):
-                    st.session_state["chat_answer"] = chat_mod.ask(question, tools, llm)
+                    answer = chat_mod.ask(question, tools, llm)
+            elif chat_mod.refusal_reason(question, tools.known_names):      # same rules as with a model
+                answer = chat_mod.ChatAnswer("refused", chat_mod.REFUSAL_TEXT, min_group_size=min_group)
+            if answer is None or answer.status == "error":
+                if not chat_mod.refusal_reason(question, tools.known_names):
+                    hits = _index(str(db), origin, Path(db).stat().st_mtime).search(question, top=3)
+            st.session_state["chat_answer"], st.session_state["chat_hits"] = answer, hits
             st.session_state["chat_question"] = question
     finally:
         tools.close()
@@ -96,6 +140,8 @@ no customer is looked up.</p>""", unsafe_allow_html=True)
         st.markdown("<div class='gp-h3'>Answer</div>", unsafe_allow_html=True)
         st.caption("Question: " + st.session_state.get("chat_question", ""))
         show_answer(answer)
+    if st.session_state.get("chat_hits") is not None:
+        show_hits(st.session_state["chat_hits"])
 
 
 def render_call(db, call_id: str, seg: int | None, origin: str | None) -> None:

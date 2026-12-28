@@ -93,6 +93,17 @@ def evaluate(docs: dict[str, dict], questions: list[dict]) -> dict:
             "wrongly_refused": wrongly_refused, "refused": refused, "unanswerable": unanswerable}
 
 
+def from_db(conn, origin: str) -> dict[str, dict]:
+    """The redacted transcripts in the analytics database for one origin, keyed by call id."""
+    out: dict[str, dict] = {}
+    rows = conn.execute("SELECT s.call_id, s.role, s.is_tag, s.text FROM segments s JOIN calls c "
+                        "ON c.call_id = s.call_id WHERE c.origin = ? ORDER BY s.call_id, s.idx", (origin,))
+    for r in rows:
+        segment = {"speaker": None if r["is_tag"] else r["role"], "text": r["text"]}
+        out.setdefault(r["call_id"], {"segments": []})["segments"].append(segment)
+    return out
+
+
 def load(folder: Path, names: set[str] | None = None) -> dict[str, dict]:
     """Synthetic transcripts in a folder, keyed by the recording's name ("syn_001")."""
     out = {}

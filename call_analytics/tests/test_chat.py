@@ -722,8 +722,11 @@ def test_chat_page_without_a_chat_key_says_how_to_set_it_up(built, monkeypatch, 
     for name in ("CALL_ANALYTICS_API_KEY", "LITELLM_MASTER_KEY", "TRANSCRIBE_API_KEY", "CALL_ANALYTICS_CHAT_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     at = run_page(cfg, monkeypatch, tmp_path, True, {"page": "chat"}, patch=False)
-    next(b for b in at.button if b.label == "What is the average hold time?").click().run()
-    assert not at.exception and "The chat is not set up" in page_text(at) and "CALL_ANALYTICS_CHAT_API_KEY" in page_text(at)
+    next(b for b in at.button if b.label == "I was charged twice").click().run()
+    note = "\n".join(str(i.value) for i in at.info)
+    assert not at.exception and "searches past calls" in note
+    assert "The chat is not set up" in page_text(at) and "CALL_ANALYTICS_CHAT_API_KEY" in page_text(at)
+    assert "Matching lines from past calls" in page_text(at)      # lines from the calls, no written answer
 
 
 def test_call_view_highlights_the_cited_segment(built, monkeypatch, tmp_path):
