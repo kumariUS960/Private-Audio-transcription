@@ -23,6 +23,12 @@ def _turns(doc: dict) -> dict[int, dict]:
     return {s["id"]: s for s in doc["segments"] if s["speaker"] is not None}   # skips [Silence] and the like
 
 
+def _clock(seconds: float) -> str:
+    """Minutes:seconds, as an audio player shows it: 177.26 -> "2:57.26"."""
+    minutes, rest = divmod(round(seconds * 100), 6000)
+    return f"{minutes}:{rest // 100:02d}.{rest % 100:02d}"
+
+
 def render() -> None:
     st.markdown("""<h1 class="gp-eyebrow">Redaction</h1>
 <p class="gp-lead">What the speech model on the DGX Spark wrote for a synthetic test call, and the same text after
@@ -53,5 +59,5 @@ personal details were removed. All names and numbers are invented.</p>""", unsaf
         left, right = st.columns(2)
         for column, text in ((left, original), (right, turn["text"])):
             with column.container(border=True):
-                st.caption(f"{who} · {turn['start']:.0f}s")
+                st.caption(f"{who} · {_clock(turn['start'])} to {_clock(turn['end'])}")   # exactly as the model gave them
                 st.markdown(f"<div class='gp-turn'>{html.escape(text)}</div>", unsafe_allow_html=True)
