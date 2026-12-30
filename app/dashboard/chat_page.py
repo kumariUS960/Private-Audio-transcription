@@ -16,6 +16,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from call_analytics import add_call
 from call_analytics import aggregates as ag
 from call_analytics import chat as chat_mod
 from call_analytics import retrieval
@@ -25,7 +26,7 @@ from call_analytics.llm import LLMError
 from call_analytics.safe import safe_error
 
 MAX_LINKS = 60
-FALLBACK_QUESTIONS = ["How many calls are there, and what are they about?"]
+FALLBACK_QUESTIONS = ["What do customers call about?"]
 SEARCH_QUESTIONS = ["Internet connection keeps dropping", "I was charged twice", "My order is late",
                     "I want to cancel my plan", "I cannot log in to my account", "Where is my refund"]
 NO_MATCH = "No call covers this, so there is nothing to show. Counts and rates are on the Dashboard."
@@ -85,7 +86,8 @@ def show_answer(answer: chat_mod.ChatAnswer) -> None:
         st.markdown(f"**Calls behind this answer** ({len(answer.call_ids)})")
         shown = answer.call_ids[:MAX_LINKS]
         more = f" and {len(answer.call_ids) - MAX_LINKS} more" if len(answer.call_ids) > MAX_LINKS else ""
-        st.markdown(" · ".join(link(i) for i in shown) + more, unsafe_allow_html=True)
+        with st.expander("Show the call numbers"):
+            st.markdown(" · ".join(link(i) for i in shown) + more, unsafe_allow_html=True)
     with st.expander("How this was answered"):
         st.text(f"Function: {answer.function}\nArguments: {answer.arguments}")
 
@@ -95,8 +97,10 @@ def render_chat(cfg, db, origin: str, min_group: int, presentation: bool) -> Non
         llm, why_no_model = chat_mod.make_llm(cfg), None
     except LLMError as e:                                  # no chat key: say how to fix it, never use another key
         llm, why_no_model = None, safe_error(e)
+    # with chat.stand_in, keyword rules answer when no model is connected; the numbers still come from the queries
+    stand_in = add_call.stand_in_llm(cfg) if cfg.get("chat.stand_in", False) else None
     how = ("Ask about the calls in plain words. Answers come from fixed read-only queries over the analytics data, "
-           "with the calls behind them." if llm is not None else
+           "with the calls behind them." if llm or stand_in else
            "Search past calls in plain words and read what was said, with a link to each call.")
     st.markdown(f"""<h1 class="gp-eyebrow">Ask the data</h1>
 <p class="gp-lead">{how} Overall insights only: no agent is named, ranked or compared, and no customer is
@@ -107,7 +111,12 @@ looked up.</p>""", unsafe_allow_html=True)
         st.markdown(f"<div class='gp-empty'>The chat is not available: {html.escape(safe_error(e))}</div>",
                     unsafe_allow_html=True)
         return
-    if llm is None:
+    if stand_in is not None:
+        if llm is None:
+            st.info("No AI chat model is connected yet. A stand-in that follows keyword rules picks the query, so "
+                    "simple wording works best. The numbers come from the 102 sample calls, not from your uploads.")
+        questions = list(cfg.get("chat.suggested_questions", FALLBACK_QUESTIONS))
+    elif llm is None:
         st.info("No chat model is connected yet, so this page searches past calls and shows the matching lines. "
                 "It does not write an answer or work out counts.")
         with st.expander("Why the chat model is not connected"):
@@ -123,12 +132,14 @@ looked up.</p>""", unsafe_allow_html=True)
     try:
         if question:
             answer, hits = None, None
-            if llm is not None:
+            if llm is not None or stand_in is not None:
                 with st.spinner("Looking at the calls"):
-                    answer = chat_mod.ask(question, tools, llm)
+                    answer = chat_mod.ask(question, tools, llm or stand_in)
+                    if llm is not None and stand_in is not None and answer.status == "error":     # model down
+                        answer = chat_mod.ask(question, tools, stand_in)
             elif chat_mod.refusal_reason(question, tools.known_names):      # same rules as with a model
                 answer = chat_mod.ChatAnswer("refused", chat_mod.REFUSAL_TEXT, min_group_size=min_group)
-            if answer is None or answer.status == "error":
+            if answer is None or answer.status == "error" or (stand_in and answer.status == "cannot_answer"):
                 if not chat_mod.refusal_reason(question, tools.known_names):
                     hits = _index(str(db), origin, Path(db).stat().st_mtime).search(question, top=3)
             st.session_state["chat_answer"], st.session_state["chat_hits"] = answer, hits
@@ -140,7 +151,7 @@ looked up.</p>""", unsafe_allow_html=True)
         st.markdown("<div class='gp-h3'>Answer</div>", unsafe_allow_html=True)
         st.caption("Question: " + st.session_state.get("chat_question", ""))
         show_answer(answer)
-    if st.session_state.get("chat_hits") is not None:
+    if st.session_state.get("chat_hits") or (answer is None and st.session_state.get("chat_hits") is not None):
         show_hits(st.session_state["chat_hits"])
 
 

@@ -1,0 +1,27 @@
+# Every term the Transcribe page may pick as a hotword. Only the terms heard in an audio are used for it.
+# One per line. Other spellings can follow a colon, separated by commas: "log in: login, sign in".
+# Never put customer or staff names here.
+# Placeholder list: replace with the business's real product, plan and service names.
+direct debit
+refund: refunded, refunds
+chargeback
+two-factor authentication: two factor authentication, two step verification
+broadband
+router
+account number
+password: passwords
+log in: login, logging in, sign in
+verification code
+order number
+delivery: deliveries, delivered
+courier
+parcel
+invoice: invoices
+subscription
+contract
+cancellation fee
+monthly plan
+upgrade: upgraded
+engineer
+connection
+payment: payments

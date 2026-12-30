@@ -8,8 +8,10 @@ from pathlib import Path
 
 import streamlit as st
 
+from call_analytics.add_call import saved_raw_doc
 from call_analytics.config import REPO_ROOT
 
+from results_flow import SAVED_NOTE, analyse
 from transcribe_page import segment_html
 
 RUN = REPO_ROOT / "data" / "spark_run"
@@ -30,7 +32,7 @@ def samples(run: Path) -> dict[str, tuple[Path, list[dict]]]:
     return dict(sorted(found.items()))
 
 
-def render() -> None:
+def render(cfg=None) -> None:
     calls = samples(RUN)
     if not calls:          # another machine: the saved results are not in the repository
         return
@@ -48,3 +50,6 @@ def render() -> None:
     with st.container(height=420):
         for turn in turns:
             st.markdown(segment_html(turn, styles.setdefault(turn["speaker"], len(styles))), unsafe_allow_html=True)
+    if cfg is not None:
+        if st.button("Analyse this call  →", type="primary", key=f"analyse_{name}"):
+            analyse(cfg, lambda: saved_raw_doc(RUN, name), audio.read_bytes(), SAVED_NOTE)

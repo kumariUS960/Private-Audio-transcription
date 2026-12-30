@@ -60,11 +60,12 @@ llm:
 
 # The chat (M8): its own gateway alias, separate from llm.model above
 chat:
+  stand_in: true                     # no chat model: answer with the keyword-rule stand-in (not AI)
   model: call-analytics-chat-llm       # gateway alias (gateway/litellm_config.yaml)
   questions_file: fixtures/chat_questions.yaml   # evaluation questions: read only by `chat-eval`
   heldout_questions_file: fixtures/chat_questions_heldout.yaml   # 10 questions the mock router was not tuned for
   suggested_questions:                 # buttons on the dashboard's Chat page
-    - How many calls are there, and what are they about?
+    - What do customers call about?
     - What is the resolution rate for Technical fault?
     - What are the most common problems?
     - Show me the Critical calls that were escalated
@@ -91,6 +92,7 @@ knowledge:
 dashboard:
   presentation_mode: true            # clean page for showing: no sidebar or warnings; details under "About this data"
   default_origin: synthetic_text     # presentation mode shows only this origin: real, synthetic_audio, synthetic_text
+  added_calls_only: true             # the Dashboard counts the calls added in the app; false: the sample data
   show_demo_tag: false               # true: a small "Demo data" pill when the data is synthetic or a model is mock
 
 # Redaction (M3): Microsoft Presidio plus our own recognisers. Found details are replaced by

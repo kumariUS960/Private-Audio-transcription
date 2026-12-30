@@ -28,7 +28,7 @@ DIFFERENCE = (
 
 # (page, title, line, link text)
 FEATURES = (
-    ("transcribe", "Call transcripts", "Play a sample call and read it line by line.", "Try a sample call"),
+    ("dashboard", "Analyse a call", "Upload a recording and read its transcript and results.", "Upload a call"),
     ("redaction", "Private by default", "Compare a transcript before and after redaction.", "See redaction"),
     ("dashboard", "Call insights", "See what customers call about and how calls end.", "Open the dashboard"),
     ("assist", "Agent assist", "Type a customer's question and get approved answers.", "Ask a question"),
@@ -91,8 +91,8 @@ def _page() -> str:
         "<h1>Turn customer calls into team learning</h1>",
         "<p>Transcripts, insights and training material from your recordings, on your own hardware. "
         "No audio goes to a public service.</p>",
-        "<div class='lp-btns'><a class='main' href='?page=transcribe' target='_self'>Try a sample call</a>",
-        "<a href='?page=dashboard' target='_self'>Open the dashboard</a></div></div>",
+        "<div class='lp-btns'><a class='main' href='?page=dashboard' target='_self'>Upload a call</a>",
+        "<a href='?page=redaction' target='_self'>See redaction</a></div></div>",
         "<div class='lp-demo'><div><b>AGENT · 00:00</b>Thank you for calling. Can I take your name?</div>",
         "<div><b>CUSTOMER · 00:05</b>It's <i>&lt;PERSON&gt;</i>. There's a charge on my bill I never ordered.</div>",
         "<div><b>AGENT · 00:14</b>I'm sorry about that. What is your account number?</div>",
@@ -103,8 +103,8 @@ def _page() -> str:
         "<tr><th></th><th>Transcript-only tool</th><th class='ours'>This app</th></tr>",
         f"{rows}</table>",
         f"<h2>What you can do</h2><div class='lp-grid lp-cards'>{features}</div>",
-        "<div class='lp-end'><h2>Hear it for yourself</h2><p>Start with one call and follow it through.</p>",
-        "<div class='lp-btns'><a class='main' href='?page=transcribe' target='_self'>Try a sample call</a></div></div>",
+        "<div class='lp-end'><h2>Try it yourself</h2><p>Start with one call and follow it through.</p>",
+        "<div class='lp-btns'><a class='main' href='?page=dashboard' target='_self'>Upload a call</a></div></div>",
         "<p class='lp-note'>Proof of concept, tested on synthetic calls only. The example call above is made up. "
         "Call analysis and training drafts currently come from a practice model.</p></div>",
     ))

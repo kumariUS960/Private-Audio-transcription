@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "client"))
 from transcribe import AUDIO_FORMATS, loop_buffer_setting, transcribe_bytes  # noqa: E402
 from exports import EXPORTERS, MIME as EXPORT_MIME, to_docx  # noqa: E402
 from highlight import highlight_hotwords  # noqa: E402
+from hotword_picker import load_terms, pick  # noqa: E402
 
 SPEAKER_STYLES = 6  # number of brand speaker tag styles (.gp-spk.c0 to .c5 in brand.css)
 HOTWORDS_FILE = Path(__file__).resolve().parents[1] / "config" / "hotwords.txt"   # also used by batch runs
@@ -54,7 +55,9 @@ def stats_html(segments: list, speakers: int, seconds: float) -> str:
     return f"<div class='gp-stats'>{cells}</div>"
 
 
-def render() -> None:
+def render(flow=None) -> None:
+    """flow: what happens with a finished recording (the dashboard moves on to its results). None: just show the
+    transcript."""
     st.markdown(
         """<h1 class="gp-eyebrow">Private audio intelligence</h1>
 <p class="gp-lead">Long recordings turned into structured transcripts: who spoke, when, and what
@@ -85,12 +88,15 @@ they said. Audio is processed on our own infrastructure and never sent to a publ
                                  label_visibility="collapsed")
         if audio:
             st.audio(audio)
-        # A new recording fills an empty box from the saved list; anything typed is left alone.
-        if audio and st.session_state.get("hotwords_for") != audio.file_id:
+        auto = st.toggle("Pick hotwords from the audio", value=True, key="auto_hotwords",
+                         help="Listens twice: first to find which company terms are said, then to transcribe "
+                              "with them. Takes about twice as long.")
+        # With picking off, a new recording fills an empty box from the saved list; typed text is left alone.
+        if not auto and audio and st.session_state.get("hotwords_for") != audio.file_id:
             st.session_state["hotwords_for"] = audio.file_id
             if not st.session_state.get("hotwords", "").strip():
                 st.session_state["hotwords"] = saved_hotwords()
-        hotwords_raw = st.text_area("Hotwords", height=110, key="hotwords",
+        hotwords_raw = st.text_area("Extra hotwords" if auto else "Hotwords", height=110, key="hotwords",
                                     placeholder="Acme Corp\nDGX Spark\nKubernetes",
                                     help="Names and terms the model should spell exactly. One per line or comma-separated.")
         run = st.button("Transcribe  →", type="primary", disabled=audio is None, use_container_width=True)
@@ -100,17 +106,21 @@ they said. Audio is processed on our own infrastructure and never sent to a publ
                     "<div class='gp-sub'>Segments appear as soon as the model produces them.</div>",
                     unsafe_allow_html=True)
         status = st.empty()
+        picked_note = st.empty()
         stats = st.empty()
         box = st.container()
 
-        if not run:
+        saved = flow.saved(audio.getvalue()) if run and flow else None
+        if saved:          # a known sample recording: no speech model needed
+            flow.from_saved(saved, audio.getvalue())
+        elif not run:
             box.markdown("<div class='gp-empty'>Upload a recording and press <b>Transcribe</b>.<br>"
                          "Each speaker gets a label and every segment gets a start and end time.</div>",
                          unsafe_allow_html=True)
         else:
             hotwords = [h.strip() for h in hotwords_raw.replace("\n", ",").split(",") if h.strip()]
             fmt = AUDIO_FORMATS[Path(audio.name).suffix.lower()]
-            segments, styles = [], {}
+            segments, styles, done = [], {}, False
             status.markdown(status_box("info", "Transcribing… segments appear as they're ready."),
                             unsafe_allow_html=True)
             t0 = time.time()
@@ -121,8 +131,26 @@ they said. Audio is processed on our own infrastructure and never sent to a publ
                                 unsafe_allow_html=True)
 
             try:
-                for seg in transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
-                                            on_recover=on_recover, loop_buffer=loop_buffer):
+                if auto:
+                    status.markdown(status_box("info", "First pass: listening for company terms…"),
+                                    unsafe_allow_html=True)
+                    first = list(transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
+                                                  on_recover=on_recover, loop_buffer=loop_buffer))
+                    picked = pick(" ".join(seg["text"] for seg in first), load_terms())
+                    new = [term for term in picked if term.lower() not in {h.lower() for h in hotwords}]
+                    hotwords = hotwords + new
+                    picked_note.markdown(status_box("info", "Hotwords picked from this audio: " + ", ".join(picked)
+                                                    if picked else "No company terms were heard in this audio."),
+                                         unsafe_allow_html=True)
+                    status.markdown(status_box("info", "Second pass: transcribing with the hotwords…"),
+                                    unsafe_allow_html=True)
+                # Nothing new to add: the first pass is already the result.
+                if auto and not new:
+                    source = first
+                else:
+                    source = transcribe_bytes(audio.getvalue(), fmt, hotwords, base_url, api_key, model,
+                                              on_recover=on_recover, loop_buffer=loop_buffer)
+                for seg in source:
                     segments.append(seg)
                     idx = styles.setdefault(seg["speaker"], len(styles) % SPEAKER_STYLES)
                     box.markdown(segment_html(seg, idx, hotwords), unsafe_allow_html=True)
@@ -130,8 +158,12 @@ they said. Audio is processed on our own infrastructure and never sent to a publ
                 status.markdown(status_box("success", f"Done: {len(segments)} segments, {len(styles)} speakers."),
                                 unsafe_allow_html=True)
                 stats.markdown(stats_html(segments, len(styles), elapsed), unsafe_allow_html=True)
+                done = True
             except Exception as e:  # show connection/model errors in the UI
                 status.markdown(status_box("error", f"Transcription failed: {e}"), unsafe_allow_html=True)
+
+            if flow and done and segments:
+                flow.done(audio.name, audio.getvalue(), segments)
 
             if segments:
                 st.download_button(

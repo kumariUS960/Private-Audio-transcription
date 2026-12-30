@@ -677,7 +677,7 @@ def test_chat_page_in_presentation_mode(built, monkeypatch, tmp_path):
     for word in ("mock", "synthetic", "Synthetic", "fixture", "Demo data", "default_origin", ".json", ".wav"):
         assert word not in text
     buttons = [b.label for b in at.button]
-    assert len(buttons) >= 6 and "How many calls are there, and what are they about?" in buttons
+    assert len(buttons) >= 6 and "What do customers call about?" in buttons
     next(b for b in at.button if b.label == "What is the average hold time?").click().run()
     assert not at.exception
     text = page_text(at)

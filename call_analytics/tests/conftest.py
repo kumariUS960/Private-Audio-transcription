@@ -19,6 +19,8 @@ def make_config(tmp_path):
                      "analysis", "analytics_db", "knowledge_db", "knowledge_export"):
             data["paths"][name] = str(tmp_path / Path(data["paths"][name]).relative_to("data")
                                       if data["paths"][name] != "data" else tmp_path)
+        data.setdefault("dashboard", {})["added_calls_only"] = False   # page tests use the loaded data
+        data.setdefault("chat", {})["stand_in"] = False                # and test the chat without a model
         for dotted, value in overrides.items():
             node = data
             *parents, last = dotted.split(".")

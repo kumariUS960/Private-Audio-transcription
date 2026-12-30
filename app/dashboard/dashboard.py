@@ -1,7 +1,7 @@
 """Call analytics dashboard: insights across customer care calls, never per agent.
 
 Reads only data/analytics.sqlite (read-only); every number comes from call_analytics/aggregates.py,
-so it matches `python -m call_analytics aggregates`. The home page is a static landing page; the charts are at ?page=dashboard, the Redaction page (?page=redaction) compares test transcripts. The Transcribe page (?page=transcribe) is shared with the demo app.
+so it matches `python -m call_analytics aggregates`. The home page is a static landing page; the charts are at ?page=dashboard, the Redaction page (?page=redaction) compares test transcripts. Recordings are uploaded on the Dashboard; ?page=result shows one call.
 
 Loads nothing from the internet: system fonts, local images, and its own Streamlit config in
 .streamlit/ next to this file (bundled theme font, localhost only, no usage statistics).
@@ -26,6 +26,7 @@ import streamlit as st
 APP_DIR = Path(__file__).resolve().parents[1]          # app/: assets and brand.css shared with the demo
 ASSETS = APP_DIR / "assets"
 sys.path.insert(0, str(APP_DIR.parent))                 # repo root
+from call_analytics import add_call  # noqa: E402
 from call_analytics import dashboard_data as dd  # noqa: E402
 from call_analytics.aggregates import DEFAULT_MIN_GROUP_SIZE  # noqa: E402
 from call_analytics.config import load_config  # noqa: E402
@@ -89,7 +90,6 @@ def nav(demo_tag: bool = False, active: str = "dashboard") -> None:
     links = "".join(f'<a class="gp-navlink{" on" if active == key else ""}" href="{href}" target="_self">{name}</a>'
                     for key, href, name in (("overview", "?page=overview", "Home"),
                                             ("redaction", "?page=redaction", "Redaction"),
-                                            ("transcribe", "?page=transcribe", "Transcribe"),
                                             ("dashboard", "?page=dashboard", "Dashboard"), ("chat", "?page=chat", "Chat"),
                                             ("knowledge", "?page=knowledge", "Knowledge"),
                                             ("assist", "?page=assist", "Agent assist"),
@@ -144,25 +144,32 @@ if st.query_params.get("page") == "evaluation":
                 unsafe_allow_html=True)
     st.stop()
 
-# ---- Transcribe page: needs no analytics database, so it comes before the database checks ----
+# ---- the old Transcribe page: uploading is on the Dashboard now ----
 if st.query_params.get("page") == "transcribe":
+    st.query_params.from_dict({"page": "dashboard"})
+    st.rerun()
+
+# ---- Results page: one call added on the Dashboard ----
+if st.query_params.get("page") == "result":
     sys.path.insert(0, str(APP_DIR))
-    import transcribe_page  # noqa: E402
-    nav(active="transcribe")
-    transcribe_page.render()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import sample_calls  # noqa: E402
-    sample_calls.render()
+    import results_flow  # noqa: E402
+    nav(active="dashboard")
+    results_flow.render_result(cfg)
     st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
                 unsafe_allow_html=True)
     st.stop()
 
-try:
-    origins, default_origin = dd.origin_options(DB)
-except NoDatabase:
-    start_empty("No analytics database yet.")
-if not origins:
-    start_empty("The analytics database has no calls yet.")
+# the Dashboard of added calls needs no sample database; every other page below does
+ADDED_ONLY = bool(cfg.get("dashboard.added_calls_only", False))
+if (not ADDED_ONLY or st.query_params.get("page") in ("chat", "knowledge", "assist")
+        or "call" in st.query_params):
+    try:
+        origins, default_origin = dd.origin_options(DB)
+    except NoDatabase:
+        start_empty("No analytics database yet.")
+    if not origins:
+        start_empty("The analytics database has no calls yet.")
 
 # ---- Chat page and call view (query parameters, so there is no sidebar to add) ----
 PAGE, CALL = st.query_params.get("page"), st.query_params.get("call")
@@ -202,9 +209,30 @@ if PAGE in ("chat", "knowledge", "assist") or CALL:
                 unsafe_allow_html=True)
     st.stop()
 
+# ---- the Dashboard counts the calls added in the app, not the sample data ----
+mine = ADDED_ONLY
+if mine:
+    for folder in (APP_DIR, Path(__file__).resolve().parent):
+        sys.path.insert(0, str(folder))
+    import results_flow  # noqa: E402
+    DB = add_call.db_path(cfg)
+    try:
+        origins, default_origin = dd.origin_options(DB)
+    except NoDatabase:
+        origins, default_origin = [], None
+    if not origins:
+        nav()
+        st.markdown(INTRO, unsafe_allow_html=True)
+        st.markdown("<div class='gp-h3'>No calls yet. Upload a recording to see its results.</div>",
+                    unsafe_allow_html=True)
+        results_flow.upload_box(cfg)
+        st.markdown("<div class='gp-foot'>GenAI Protos · call analytics PoC · everything runs locally</div>",
+                    unsafe_allow_html=True)
+        st.stop()
+
 if UI.presentation_mode:
     # ---- pinned origin, scenario filter beside the title --------------------
-    origin = UI.default_origin
+    origin = add_call.ORIGIN if mine else UI.default_origin
     if origin not in origins:
         start_empty(f"There are no calls of the origin this dashboard shows ({dd.ORIGIN_LABELS[origin]}).",
                     "Change <b>dashboard.default_origin</b> in config/call_analytics.yaml.")
@@ -212,6 +240,9 @@ if UI.presentation_mode:
     nav(UI.show_demo_tag and bool(dd.warning_reasons(base)))
     title, pick = st.columns([4, 1], vertical_alignment="bottom")
     title.markdown(INTRO, unsafe_allow_html=True)
+    if mine:
+        with st.container(border=True):
+            results_flow.upload_box(cfg)
     scenario = pick.selectbox("Scenario", [ALL] + base.scenarios, key=f"scenario_{origin}")
     view = base if scenario == ALL else dd.load_view(DB, origin, scenario, MIN_GROUP)
 else:
@@ -413,6 +444,9 @@ if ids:
 for call in calls:
     label = f"{call['call_id']} · {call['scenario']} · {call['worst_severity']} · {call['outcome'].replace('_', ' ')}"
     with st.expander(label):
+        if mine:
+            st.markdown(f'<a href="?page=result&id={html.escape(call["call_id"])}" target="_self">Open full results</a>',
+                        unsafe_allow_html=True)
         # Model output is shown with st.text only: never interpreted as markdown or HTML.
         st.caption("Summary")
         st.text(call["call_reason"] or "none")
