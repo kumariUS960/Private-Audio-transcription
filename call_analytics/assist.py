@@ -75,6 +75,11 @@ def scenario_items(knowledge_db: str | Path, origin: str, scenario: str, approve
         conn.close()
 
 
+def readable(rows: list[dict]) -> list[dict]:
+    """Drop drafts that are only a cut-off customer line. The Knowledge page still lists them for review."""
+    return [r for r in rows if r["status"] == "approved" or not r["text"].startswith("Customer said:")]
+
+
 def has_answer(rows: list[dict]) -> bool:
     """Something the agent can act on: an approved resolution path or tip."""
     return any(r["status"] == "approved" and r["kind"] in ANSWER_KINDS[:2] for r in rows)

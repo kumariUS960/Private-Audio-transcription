@@ -46,7 +46,7 @@ pass the question to your team lead. Do not promise a refund or a policy that is
     if not scenario:
         return
 
-    rows = assist.scenario_items(knowledge_db, origin, scenario, approved_only=False)
+    rows = assist.readable(assist.scenario_items(knowledge_db, origin, scenario, approved_only=False))
     approved = [r for r in rows if r["status"] == "approved"]
     st.markdown("<div class='gp-h3'>Approved answer</div>", unsafe_allow_html=True)
     if assist.has_answer(approved):

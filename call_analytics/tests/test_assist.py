@@ -36,3 +36,10 @@ def test_only_approved_items_answer(tmp_path):
 
 def test_no_knowledge_database_means_no_answer(tmp_path):
     assert assist.scenario_items(tmp_path / "none.sqlite", "real", "Refund status", approved_only=True) == []
+
+
+def test_readable_drops_cut_off_drafts():
+    rows = [{"text": "Customer said: Hi, I ordered a (seen in 1 call).", "status": "draft"},
+            {"text": "Customer said: kept after review", "status": "approved"},
+            {"text": "Connection is not working.", "status": "draft"}]
+    assert assist.readable(rows) == rows[1:]
