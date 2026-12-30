@@ -22,6 +22,17 @@ INSIGHT_SECTIONS = (
 _STOP = frozenset("a an and are as at be but by can do for from get got has have how i in is it me my not of on or our "
                   "so that the their them there they this to was we were what when why will with you your customer "
                   "call calls want wants says about please help".split())
+# words customers use that a scenario's name and description do not contain
+CUSTOMER_WORDS = {
+    "Billing dispute": "bill charge overcharged expensive price",
+    "Payment or double charge": "payment paid charged twice card money taken",
+    "Delivery or order delay": "delivery parcel order arrived late tracking engineer",
+    "Refund status": "refund money back returned",
+    "Account access or login": "login password locked sign reset",
+    "Plan or product change": "upgrade downgrade package plan switch",
+    "Cancellation request": "cancel cancellation leave close contract",
+    "Technical fault": "internet broadband router wifi signal slow drop dropping connection",
+}
 
 
 def _words(text: str) -> set[str]:
@@ -45,9 +56,10 @@ def scenarios(analytics_db: str | Path) -> dict[str, str]:
 
 
 def match_scenario(question: str, names: dict[str, str]) -> str | None:
-    """The scenario sharing most words with the question (a word of the name counts double), or None."""
+    """The scenario sharing most words with the question (a word of the name or a customer word counts double), or None."""
     q = _words(question)
-    scores = {n: 2 * len(q & _words(n)) + len(q & (_words(d) - _words(n))) for n, d in names.items()}
+    strong = {n: _words(n) | _words(CUSTOMER_WORDS.get(n, "")) for n in names}
+    scores = {n: 2 * len(q & strong[n]) + len(q & (_words(d) - strong[n])) for n, d in names.items()}
     best = max(scores, key=scores.get, default=None)
     return best if best and scores[best] >= 2 else None
 
@@ -69,12 +81,17 @@ def has_answer(rows: list[dict]) -> bool:
 
 
 def example_conversation(analytics_db: str | Path, origin: str, scenario: str, max_lines: int = 40) -> dict | None:
-    """A call of this scenario that was resolved: {call_id, lines: [(speaker, redacted text)], cut}, or None."""
+    """A resolved call with the scenario's most common problem: {call_id, lines: [(speaker, redacted text)], cut},
+    or None."""
     conn = connect_readonly(analytics_db)
     try:
+        # calls whose problem is only a copied customer line go last: they are the least certain to fit the scenario
         call = conn.execute(
-            "SELECT a.call_id FROM call_analysis a JOIN calls c ON c.call_id = a.call_id WHERE c.origin = ? "
-            "AND a.scenario = ? AND a.resolved_on_call = 1 ORDER BY a.call_id LIMIT 1", (origin, scenario)).fetchone()
+            "WITH r AS (SELECT a.call_id, p.description FROM call_analysis a JOIN calls c ON c.call_id = a.call_id "
+            "LEFT JOIN problems p ON p.call_id = a.call_id AND p.description NOT LIKE 'Customer said:%' "
+            "WHERE c.origin = ? AND a.scenario = ? AND a.resolved_on_call = 1) "
+            "SELECT call_id FROM r ORDER BY (SELECT COUNT(*) FROM r x WHERE x.description = r.description) DESC, "
+            "call_id LIMIT 1", (origin, scenario)).fetchone()
         if not call:
             return None
         rows = conn.execute("SELECT role, text FROM segments WHERE call_id = ? AND is_tag = 0 ORDER BY idx",

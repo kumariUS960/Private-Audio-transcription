@@ -12,6 +12,11 @@ def test_question_is_matched_to_a_scenario():
     assert assist.match_scenario("hello there", NAMES) is None
 
 
+def test_match_uses_customer_words():
+    names = {"Technical fault": "A service or device is not working properly.", "Refund status": "Where is a refund."}
+    assert assist.match_scenario("My internet keeps dropping", names) == "Technical fault"
+
+
 def test_only_approved_items_answer(tmp_path):
     db = tmp_path / "knowledge.sqlite"
     conn = kn.open_db(db)
