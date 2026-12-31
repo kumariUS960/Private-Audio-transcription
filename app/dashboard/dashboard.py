@@ -28,6 +28,7 @@ ASSETS = APP_DIR / "assets"
 sys.path.insert(0, str(APP_DIR.parent))                 # repo root
 from call_analytics import add_call  # noqa: E402
 from call_analytics import dashboard_data as dd  # noqa: E402
+from call_analytics import wording  # noqa: E402
 from call_analytics.aggregates import DEFAULT_MIN_GROUP_SIZE  # noqa: E402
 from call_analytics.config import load_config  # noqa: E402
 from call_analytics.db import NoDatabase  # noqa: E402
@@ -449,10 +450,10 @@ for call in calls:
                         unsafe_allow_html=True)
         # Model output is shown with st.text only: never interpreted as markdown or HTML.
         st.caption("Summary")
-        st.text(call["call_reason"] or "none")
+        st.text(wording.summary(call["scenario"], call["call_reason"]))
         st.caption("Problems")
         for p in call["problems"]:
-            st.text(f"[{p['severity']}] {p['description']}")
+            st.text(f"[{p['severity']}] {wording.problem(call['scenario'], p['description'])}")
         st.caption("Evidence quotes (redacted transcript)")
         for e in call["evidence"]:
             kind = e["kind"].replace("_", " ")

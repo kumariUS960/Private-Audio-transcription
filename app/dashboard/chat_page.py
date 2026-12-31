@@ -20,6 +20,7 @@ from call_analytics import add_call
 from call_analytics import aggregates as ag
 from call_analytics import chat as chat_mod
 from call_analytics import retrieval
+from call_analytics import wording
 from call_analytics.chat_tools import CALL_ID, ChatTools, product_names
 from call_analytics.db import NoDatabase, connect_readonly
 from call_analytics.llm import LLMError
@@ -180,10 +181,10 @@ def render_call(db, call_id: str, seg: int | None, origin: str | None) -> None:
     st.markdown(f"**{call_id}** · {html.escape(row['scenario'])} · {row['worst_severity']} · "
                 f"{str(row['outcome']).replace('_', ' ')}")
     st.caption("Summary")
-    st.text(row["call_reason"] or "none")
+    st.text(wording.summary(row["scenario"], row["call_reason"]))
     st.caption("Problems")
     for p in detail["problems"]:
-        st.text(f"[{p['severity']}] {p['description']}")
+        st.text(f"[{p['severity']}] {wording.problem(row['scenario'], p['description'])}")
     st.caption("Evidence quotes (redacted transcript)")
     shown = 0
     for e in detail["evidence"]:
