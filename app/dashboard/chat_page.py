@@ -73,11 +73,26 @@ def show_hits(hits: list[dict]) -> None:
             st.text(hit["text"])                           # redacted transcript: never markdown or HTML
 
 
-def show_answer(answer: chat_mod.ChatAnswer) -> None:
+def show_groups(groups: list[dict]) -> None:
+    """One button per topic and severity; the picked one is highlighted and its calls are listed."""
+    st.markdown("**Click a group to see its calls**")
+    by_label = {f"{g['scenario']} · {g['severity']} ({len(g['call_ids'])})": g for g in groups}
+    pick = st.pills("Groups", list(by_label), key="chat_group_" + st.session_state.get("chat_question", ""),
+                    label_visibility="collapsed")
+    if pick:
+        ids = sorted(by_label[pick]["call_ids"])
+        st.markdown("<div style='border-left:4px solid #1F5BF0;padding:8px 12px;background:#EEF4FF'>"
+                    f"<b>{html.escape(pick.rsplit(' (', 1)[0])}: {len(ids)} call{'' if len(ids) == 1 else 's'}</b><br>"
+                    + " · ".join(link(i) for i in ids) + "</div>", unsafe_allow_html=True)
+
+
+def show_answer(answer: chat_mod.ChatAnswer, groups: list[dict] | None = None) -> None:
     st.text(answer.text)                                   # model text: never markdown or HTML
     if answer.status != "answered":
         return
     st.caption(answer.footer(ids=False).replace("\n", " "))
+    if groups:
+        show_groups(groups)
     if answer.cites:
         st.markdown("**Where it is said**")
         rows = [f"{link(c['call_id'], c['segment_id'], c['call_id'])} · segment {int(c['segment_id'])}, "
@@ -149,7 +164,14 @@ looked up.</p>""", unsafe_allow_html=True)
     if answer is not None:
         st.markdown("<div class='gp-h3'>Answer</div>", unsafe_allow_html=True)
         st.caption("Question: " + st.session_state.get("chat_question", ""))
-        show_answer(answer)
+        groups = None
+        if answer.status == "answered" and answer.function == "top_problems":
+            tools = ChatTools(db, origin, min_group, products=product_names(cfg))
+            try:
+                groups = tools.problem_groups(answer.arguments)
+            finally:
+                tools.close()
+        show_answer(answer, groups)
     if st.session_state.get("chat_hits") or (answer is None and st.session_state.get("chat_hits") is not None):
         show_hits(st.session_state["chat_hits"])
 

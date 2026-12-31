@@ -316,9 +316,15 @@ class ChatTools:
         return self._out(len(ids), ids, {"overall": self._drop_ids(h["overall"]),
                                          "by_scenario": [self._drop_ids(r) for r in h["by_scenario"]]}, small)
 
+    def problem_groups(self, a: dict) -> list[dict]:
+        """The topic and severity groups behind a top_problems answer, biggest first, each with its call ids."""
+        a = {"limit": MAX_LIMIT["top_problems"], **a}
+        rows = ag.problem_counts(self.conn, self._filters(a))["by_scenario_severity"]
+        return sorted(rows, key=lambda r: (-r["n_problems"], r["scenario"], r["severity"]))[:a["limit"]]
+
     def _top_problems(self, a: dict) -> dict:
         pc = ag.problem_counts(self.conn, self._filters(a))
-        rows = sorted(pc["by_scenario_severity"], key=lambda r: (-r["n_problems"], r["scenario"], r["severity"]))[:a["limit"]]
+        rows = self.problem_groups(a)
         out, ids = [], set()
         for r in rows:
             example = self.conn.execute(
