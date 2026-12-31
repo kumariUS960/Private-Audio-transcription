@@ -85,10 +85,8 @@ def show_answer(answer: chat_mod.ChatAnswer) -> None:
         st.markdown("<br>".join(rows), unsafe_allow_html=True)
     if answer.call_ids:
         st.markdown(f"**Calls behind this answer** ({len(answer.call_ids)})")
-        shown = answer.call_ids[:MAX_LINKS]
-        more = f" and {len(answer.call_ids) - MAX_LINKS} more" if len(answer.call_ids) > MAX_LINKS else ""
         with st.expander("Show the call numbers"):
-            st.markdown(" · ".join(link(i) for i in shown) + more, unsafe_allow_html=True)
+            st.markdown(" · ".join(link(i) for i in answer.call_ids), unsafe_allow_html=True)
     with st.expander("How this was answered"):
         st.text(f"Function: {answer.function}\nArguments: {answer.arguments}")
 
