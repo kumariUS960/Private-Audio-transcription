@@ -15,6 +15,9 @@ def test_question_is_matched_to_a_scenario():
 def test_match_uses_customer_words():
     names = {"Technical fault": "A service or device is not working properly.", "Refund status": "Where is a refund."}
     assert assist.match_scenario("My internet keeps dropping", names) == "Technical fault"
+    assert assist.match_scenario("My network is not working", names) == "Technical fault"
+    assert assist.label("Technical fault") == "Technical fault (internet and network)"
+    assert assist.label("Refund status") == "Refund status"
 
 
 def test_only_approved_items_answer(tmp_path):

@@ -31,8 +31,16 @@ CUSTOMER_WORDS = {
     "Account access or login": "login password locked sign reset",
     "Plan or product change": "upgrade downgrade package plan switch",
     "Cancellation request": "cancel cancellation leave close contract",
-    "Technical fault": "internet broadband router wifi signal slow drop dropping connection",
+    "Technical fault": "internet broadband router wifi network signal slow drop dropping connection",
 }
+
+
+# shown to the agent instead of the stored name, where the name alone does not say what it covers
+LABELS = {"Technical fault": "Technical fault (internet and network)"}
+
+
+def label(scenario: str) -> str:
+    return LABELS.get(scenario, scenario)
 
 
 def _words(text: str) -> set[str]:

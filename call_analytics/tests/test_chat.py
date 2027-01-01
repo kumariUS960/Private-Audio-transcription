@@ -679,6 +679,9 @@ def test_chat_page_in_presentation_mode(built, monkeypatch, tmp_path):
     buttons = [b.label for b in at.button]
     assert len(buttons) >= 6 and "What do customers call about?" in buttons
     next(b for b in at.button if b.label == "What is the average hold time?").click().run()
+    assert at.text_input[0].value == "What is the average hold time?"      # filled in, not yet answered
+    assert "The average hold time is" not in page_text(at)
+    next(b for b in at.button if b.label == "Ask").click().run()
     assert not at.exception
     text = page_text(at)
     assert "The average hold time" in text and "Calls behind this answer" in text
@@ -723,6 +726,7 @@ def test_chat_page_without_a_chat_key_says_how_to_set_it_up(built, monkeypatch, 
         monkeypatch.delenv(name, raising=False)
     at = run_page(cfg, monkeypatch, tmp_path, True, {"page": "chat"}, patch=False)
     next(b for b in at.button if b.label == "I was charged twice").click().run()
+    next(b for b in at.button if b.label == "Ask").click().run()
     note = "\n".join(str(i.value) for i in at.info)
     assert not at.exception and "searches past calls" in note
     assert "The chat is not set up" in page_text(at) and "CALL_ANALYTICS_CHAT_API_KEY" in page_text(at)

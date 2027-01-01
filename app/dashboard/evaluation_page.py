@@ -11,8 +11,10 @@ from pathlib import Path
 import streamlit as st
 import yaml
 
-from call_analytics import retrieval
-from call_analytics.config import REPO_ROOT
+from call_analytics import add_call, chat_eval, retrieval
+from call_analytics.chat_tools import ChatTools, product_names
+from call_analytics.config import REPO_ROOT, load_config
+from call_analytics.db import NoDatabase
 
 sys.path.insert(0, str(REPO_ROOT / "eval"))
 import evaluate  # noqa: E402
@@ -83,6 +85,40 @@ def _search_section() -> None:
                 st.text(hit["text"])
 
 
+@st.cache_data(show_spinner="Testing how Chat reads questions...")
+def _chat_routing() -> list[dict]:
+    """Both question sets through the keyword-rule stand-in: does each question reach the right query?"""
+    cfg = load_config()
+    llm = add_call.stand_in_llm(cfg)
+    try:
+        tools = ChatTools(cfg.path("analytics_db"), "synthetic_text", 5, products=product_names(cfg))
+    except NoDatabase:
+        return []
+    try:
+        out = []
+        for label, key in (("Questions the rules were built with", "chat.questions_file"),
+                           ("New questions, not tuned for", "chat.heldout_questions_file")):
+            report = chat_eval.evaluate(chat_eval.load_questions(cfg.resolve(cfg.require(key))), tools, llm)
+            right = sum(c["right"] for c in report["by_category"].values())
+            refused = report["by_category"]["refused"]
+            out.append({"Question set": label, "Reached the right query": f"{right} of {len(report['results'])}",
+                        "Refused when it must": f"{refused['right']} of {refused['total']}"})
+        return out
+    finally:
+        tools.close()
+
+
+def _chat_section() -> None:
+    _heading("Chat: does a question reach the right query?")
+    rows = _chat_routing()
+    if not rows:
+        st.info("No analytics database on this machine, so Chat cannot be tested.")
+        return
+    st.table(rows)
+    st.caption("Measured with the keyword-rule stand-in, not an AI model. Read the second row as the honest figure: "
+               "the rules miss many questions worded in a new way. The written answers are not scored.")
+
+
 def _heading(text: str) -> None:
     st.markdown(f"<div class='gp-h3'>{text}</div>", unsafe_allow_html=True)
 
@@ -110,6 +146,8 @@ differently.</p>""", unsafe_allow_html=True)
 
     _search_section()
 
+    _chat_section()
+
     _heading("Redaction, on the test scripts")
     a, b, c = st.columns(3)
     a.metric("Planted details removed", "114 of 114")
@@ -128,6 +166,9 @@ differently.</p>""", unsafe_allow_html=True)
         ("Speaker timing (DER)", "The test audio does not follow the script's timestamps"),
         ("Scenario, severity, outcome, sentiment accuracy", "No real text model is connected"),
         ("Chat answer accuracy", "No real text model is connected"),
+        ("Start-up time, GPU memory, longest audio, time to first line", "Needs the DGX Spark or another GPU"),
+        ("Accuracy against labels set by two people", "Needs 50 to 100 calls labelled by hand"),
+        ("Scale: 1,000 calls", "Not run yet"),
         ("Usefulness of training material", "Needs real drafts and human reviewers"),
         ("Anything on real customer calls", "Needs written compliance approval"),
     )])

@@ -38,10 +38,10 @@ pass the question to your team lead. Do not promise a refund or a policy that is
                              placeholder="For example: I was charged twice this month")
     found = assist.match_scenario(question, names) if question else None
     if question:
-        st.caption(f"Matched scenario: {found}" if found else "No scenario matched. Choose one below.")
+        st.caption(f"Matched scenario: {assist.label(found)}" if found else "No scenario matched. Choose one below.")
     # a new question resets the picker to its own match, so an old choice is never carried over
     options = list(names)
-    scenario = st.selectbox("Scenario", options, index=options.index(found) if found else None,
+    scenario = st.selectbox("Scenario", options, format_func=assist.label, index=options.index(found) if found else None,
                             key=f"assist_scenario_{question}", placeholder="Choose a scenario")
     if not scenario:
         return

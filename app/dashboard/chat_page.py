@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from call_analytics import add_call
 from call_analytics import aggregates as ag
@@ -41,15 +42,28 @@ def link(call_id: str, seg: int | None = None, label: str | None = None) -> str:
     return f'<a href="{query}" target="_blank" rel="noopener">{html.escape(label or call_id)}</a>'
 
 
-def question_buttons(questions: list[str]) -> str | None:
-    picked = None
+def _fill(question: str) -> None:
+    """A suggested question goes into the box; it is answered when the user presses Enter."""
+    st.session_state["chat_text"] = question
+    for key in ("chat_answer", "chat_hits", "chat_question"):
+        st.session_state.pop(key, None)
+    st.session_state["chat_focus"] = st.session_state["chat_focus_count"] = st.session_state.get("chat_focus_count", 0) + 1
+
+
+def _focus_box(count: int) -> None:
+    """Puts the cursor in the question box, so Enter sends the question. count makes each run new."""
+    components.html(f"""<script>/* {count} */
+const box = window.parent.document.querySelector('input[aria-label="Your question"]');
+if (box) {{ box.focus(); box.setSelectionRange(box.value.length, box.value.length); }}
+</script>""", height=0)
+
+
+def question_buttons(questions: list[str]) -> None:
     st.markdown("<style>.stButton button { height: auto; min-height: 44px; } "
                 ".stButton button p { white-space: normal; }</style>", unsafe_allow_html=True)
     cols = st.columns(3)
     for i, q in enumerate(questions):
-        if cols[i % 3].button(q, key=f"suggest_{i}", width="stretch"):
-            picked = q
-    return picked
+        cols[i % 3].button(q, key=f"suggest_{i}", width="stretch", on_click=_fill, args=(q,))
 
 
 @st.cache_resource(show_spinner="Reading the calls", max_entries=4)
@@ -138,11 +152,14 @@ looked up.</p>""", unsafe_allow_html=True)
         questions = SEARCH_QUESTIONS
     else:
         questions = list(cfg.get("chat.suggested_questions", FALLBACK_QUESTIONS))
-    picked = question_buttons(questions)
+    question_buttons(questions)
     with st.form("ask", clear_on_submit=False):
         typed = st.text_input("Your question", max_chars=chat_mod.MAX_QUESTION_CHARS, key="chat_text")
         sent = st.form_submit_button("Ask")
-    question = picked or (typed if sent else None)
+    question = typed if sent else None
+    focus = st.session_state.pop("chat_focus", None)
+    if focus:
+        _focus_box(focus)
     try:
         if question:
             answer, hits = None, None
